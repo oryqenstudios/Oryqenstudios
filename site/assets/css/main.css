@@ -608,6 +608,16 @@ em { color: var(--text); font-style: italic; font-weight: 600; }
   .phead { min-height: 70svh; }
 }
 
+/* the ghost wordmark is sized by script to span the screen exactly (see fitGhosts in main.js) */
+.ghostword span, .curtain__ghost span { display: inline-block; text-align: center; }
+.curtain__ghost { display: flex; justify-content: center; text-align: center; }
+.curtain__ghost span { white-space: nowrap; }
+.gbr { display: none; }
+@media (max-width: 900px) {
+  .gbr { display: inline; }
+  .ghostword span, .curtain__ghost span { white-space: normal; line-height: 0.88; }
+}
+
 /* ---------- interactive layer ---------- */
 .progress { position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 70; pointer-events: none; }
 .progress i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }

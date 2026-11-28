@@ -30,6 +30,22 @@
     gsap.defaults({ ease: 'expo.out', duration: 1.1 });
   }
 
+  /* ---------- ghost wordmark: scale the type so the whole name spans the screen ---------- */
+  function fitGhosts() {
+    $$('[data-fit]').forEach(function (el) {
+      var box = el.parentElement.clientWidth || window.innerWidth;
+      if (!box) return;
+      el.style.fontSize = '100px';
+      var w = el.getBoundingClientRect().width;
+      var share = parseFloat(el.getAttribute('data-fit')) || 0.95; // share of the width to fill
+      if (w > 0) el.style.fontSize = (100 * (box * share) / w).toFixed(1) + 'px';
+    });
+  }
+  fitGhosts();
+  window.addEventListener('resize', fitGhosts);
+  window.addEventListener('load', fitGhosts);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitGhosts);
+
   /* ---------- smooth scroll ---------- */
   if (motion && typeof window.Lenis !== 'undefined') {
     lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 });
@@ -98,7 +114,8 @@
 
     // ghost words drift sideways with the scroll
     $$('[data-drift]').forEach(function (el, i) {
-      gsap.fromTo(el, { x: i % 2 ? -60 : 60 }, { x: i % 2 ? 80 : -120, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
+      var wide = !!el.closest('.ghostword'); // the fitted wordmark only drifts slightly, so it stays on screen
+      gsap.fromTo(el, { x: wide ? 0 : (i % 2 ? -60 : 60) }, { x: wide ? 0 : (i % 2 ? 80 : -120), yPercent: wide ? 18 : 0, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
     });
 
     // single elements and staggered groups

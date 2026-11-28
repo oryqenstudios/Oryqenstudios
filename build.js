@@ -96,7 +96,7 @@ const phead = ({ eyebrow, title, lead, crumbs, actions = '', cls = '' }) => `
   <section class="phead ${cls}">
     <div class="beam" aria-hidden="true"></div>
     <div class="phead__shade" aria-hidden="true"></div>
-    <div class="ghostword" aria-hidden="true"><span data-drift>ORYQEN STUDIOS</span></div>
+    <div class="ghostword" aria-hidden="true"><span data-drift data-fit>ORYQEN<br class="gbr"> STUDIOS</span></div>
     <canvas class="gl" data-gl="ring" aria-hidden="true"></canvas>
     <div class="wrap">
       ${crumbs ? `<nav class="crumbs" aria-label="Breadcrumb" data-reveal>${crumbs.map(([l, h]) => (h ? `<a href="${h}">${esc(l)}</a>` : `<span aria-current="page">${esc(l)}</span>`)).join('<i>/</i>')}</nav>` : ''}
@@ -181,7 +181,7 @@ const footer = () => `
 <a class="wa" href="${site.whatsapp}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">${waIcon}</a>
 <div class="progress" aria-hidden="true"><i data-progress></i></div>
 <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
-<div class="curtain" aria-hidden="true"><div class="curtain__panel"></div><div class="curtain__ghost">ORYQEN STUDIOS</div><div class="curtain__card"><b data-count>0%</b><span>Loading…</span></div></div>`;
+<div class="curtain" aria-hidden="true"><div class="curtain__panel"></div><div class="curtain__ghost"><span data-fit="0.86">ORYQEN<br class="gbr"> STUDIOS</span></div><div class="curtain__card"><b data-count>0%</b><span>Loading…</span></div></div>`;
 
 function page({ url, title, desc = site.description, body, cls = '', ld = [], noindex = false, file }) {
   const canonical = site.url + url;
@@ -252,7 +252,7 @@ function buildHome() {
   <section class="hero" data-scene="hero">
     <div class="beam" aria-hidden="true"></div>
     <div class="hero__shade" aria-hidden="true"></div>
-    <div class="ghostword" aria-hidden="true"><span data-drift>ORYQEN STUDIOS</span></div>
+    <div class="ghostword" aria-hidden="true"><span data-drift data-fit>ORYQEN<br class="gbr"> STUDIOS</span></div>
     <div class="wrap hero__inner">
       <h1 class="hero__title" data-chars aria-label="Design with clarity. Build with purpose."><span class="l1">Design with <b>Clarity.</b></span><span class="l2"><b>Build</b> with Purpose.</span></h1>
       <p class="hero__tag" data-reveal>Web design · Singapore</p>
