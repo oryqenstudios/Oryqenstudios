@@ -649,6 +649,7 @@ function buildContact() {
         <div class="tile"><h3>Email</h3><p><a class="link-arrow" href="mailto:${site.email}"><span>${site.email}</span>${arrowUR}</a></p></div>
       </aside>
       <form class="form" data-form novalidate>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <div class="form__grid">
           <label class="field"><span>Name</span><input name="name" autocomplete="name" required></label>
           <label class="field"><span>Company name</span><input name="company" autocomplete="organization" required></label>

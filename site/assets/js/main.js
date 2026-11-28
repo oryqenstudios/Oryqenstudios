@@ -8,8 +8,11 @@
      to receive enquiries by POST. Leave empty to open the visitor's
      email app with the enquiry pre-filled instead.
   ------------------------------------------------------------------ */
-  var FORM_ENDPOINT = '';
   var CONTACT_EMAIL = 'oryqenstudios@gmail.com';
+  // Enquiries are delivered to CONTACT_EMAIL by FormSubmit (formsubmit.co), a form-to-email service.
+  // The very first submission makes FormSubmit email an activation link to that address; click it once.
+  // To use another service, replace this URL with its endpoint. Set it to '' to fall back to the visitor's email app.
+  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/' + CONTACT_EMAIL;
   var WHATSAPP_NUMBER = '6586839176';
 
   var root = document.documentElement;
@@ -596,10 +599,24 @@
       var c = compose();
       if (FORM_ENDPOINT) {
         var button = $('button[type=submit]', form); button.disabled = true;
-        var payload = {}; c.data.forEach(function (v, k) { payload[k] = v; });
+        if ((c.data.get('_honey') || '').toString()) { finish('Thank you.'); return; } // filled only by bots
+        // send under readable labels, so the email arrives as a tidy table
+        var payload = {};
+        Object.keys(labels).forEach(function (k) { var v = (c.data.get(k) || '').toString().trim(); if (v) payload[labels[k]] = v; });
+        payload.email = (c.data.get('email') || '').toString().trim();   // lets you reply straight to the sender
+        payload._replyto = payload.email;
+        payload._subject = 'Website enquiry — ' + (c.data.get('company') || c.data.get('name'));
+        payload._template = 'table';
+        payload._captcha = 'false';
+        delete payload[labels.email];
         fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
-          .then(function (r) { if (!r.ok) throw new Error('send failed'); form.reset(); finish('Your enquiry has been sent. We’ll review it and get back to you to arrange a discovery consultation.'); })
-          .catch(function () { err.hidden = false; err.textContent = 'Sorry, the enquiry could not be sent. Please email ' + CONTACT_EMAIL + ' or use WhatsApp instead.'; })
+          .then(function (r) { if (!r.ok) throw new Error('send failed'); return r.json().catch(function () { return {}; }); })
+          .then(function (res) {
+            if (res && String(res.success) === 'false') throw new Error('send refused');
+            form.reset(); meter();
+            finish('Your enquiry has been sent. We’ll review it and get back to you to arrange a discovery consultation.');
+          })
+          .catch(function () { err.hidden = false; err.textContent = 'Sorry, the enquiry could not be sent. Please email ' + CONTACT_EMAIL + ' or use the WhatsApp button instead.'; })
           .then(function () { button.disabled = false; });
       } else {
         window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Website enquiry — ' + (c.data.get('company') || c.data.get('name'))) + '&body=' + encodeURIComponent(c.text);
