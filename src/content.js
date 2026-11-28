@@ -490,8 +490,7 @@ const legal = {
     ['9. Privacy', ['Our [Privacy Policy] explains how we handle personal data and forms part of these terms.']],
     ['10. Limitation of liability', ['This website is provided “as is”. To the extent permitted by law, ORYQEN STUDIOS is not liable for any loss or damage arising from the use of, or inability to use, this website or its content. Nothing in these terms excludes liability that cannot be excluded under Singapore law.']],
     ['11. Changes to these terms', ['We may update these terms from time to time. The latest version will always be on this page, with its effective date. Continued use of the website means you accept the updated terms.']],
-    ['12. Governing law', ['These terms are governed by the laws of Singapore, and the courts of Singapore have jurisdiction over any dispute arising from them.']],
-    ['13. Contact', ['Questions about these terms can be sent to oryqenstudios@gmail.com.']],
+    ['12. Contact', ['Questions about these terms can be sent to oryqenstudios@gmail.com.']],
   ],
 };
 
