@@ -630,7 +630,7 @@ function buildFaq() {
   ${phead({ eyebrow: 'FAQ', title: 'Frequently asked *questions*', lead: 'Direct answers on working with ORYQEN STUDIOS and building a business website in Singapore.', cls: 'phead--short' })}
   <section class="section section--flush">
     <div class="wrap">
-      <label class="search" data-reveal><span class="eyebrow">Search the questions</span><input type="search" id="faq-search" placeholder="Try “cost”, “SEO” or “mobile”" autocomplete="off" data-faq-search></label>
+      <label class="search" data-reveal><span class="eyebrow">Search the questions</span><input type="search" id="faq-search" placeholder="Try “cost”, “SEO” or “payment”" autocomplete="off" data-faq-search></label>
       <p class="note" data-faq-empty hidden>No questions match that search. <a class="link-arrow" href="/contact/"><span>Ask us directly</span>${arrow}</a></p>
     </div>
     <div class="wrap faq-groups">

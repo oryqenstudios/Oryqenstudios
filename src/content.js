@@ -22,28 +22,31 @@ const processSteps = [
 ];
 
 const faq = {
-  cost: { q: 'How much does a website cost in Singapore?', a: 'Cost depends on the number of pages, the content, the features and any integrations. We provide a quotation once we understand your requirements.' },
-  time: { q: 'How long does website development take?', a: 'Timelines depend on the scope and on how quickly content and feedback are provided. A schedule is agreed during planning.' },
-  mobile: { q: 'Will my website work on mobile devices?', a: 'Yes. Every website is designed mobile-first and tested on phones, tablets and desktops.' },
-  seo: { q: 'Is SEO included in website development?', a: 'Yes, on-page and technical SEO foundations are included: metadata, headings, URLs, sitemap, structured data and performance. Ongoing SEO campaigns are separate.' },
-  who: { q: 'Who does ORYQEN STUDIOS work with?', a: 'We work with Singapore businesses — especially SMEs, F&B brands, interior design firms and professional service providers.' },
-  info: { q: 'What information do I need before starting a project?', a: 'A short description of your business, your goals for the website, any existing branding and examples of websites you admire. We guide the rest during discovery.' },
-  custom: { q: 'Do you design custom websites or use templates?', a: 'Every website is designed for the specific business. We do not reuse templates.' },
-  extra: { q: 'Are there additional costs besides design and development?', a: 'Possible additional costs include domain registration, hosting, third-party subscriptions, photography, copywriting and ongoing maintenance.' },
-  geo: { q: 'How do you prepare content for modern search?', a: 'We organise accurate content, descriptive headings and direct answers so search systems can understand your business. Placement in search results is never guaranteed.' },
-  domain: { q: 'Do you provide domain and hosting assistance?', a: 'Yes. We help you connect a domain and set up hosting as part of launch.' },
-  update: { q: 'Can I update my website after launch?', a: 'Yes. We can set up an update workflow for you, or handle updates through an optional maintenance arrangement.' },
-  fixed: { q: "Why don't you list fixed prices?", a: 'Requirements vary widely between businesses. We provide a quotation once we understand your pages, content and features.' },
+  start: { q: 'What do you need from me to start?', a: 'A short description of your business, what you want the website to achieve, any existing branding, and a few websites you admire. We guide the rest during discovery.' },
+  templates: { q: 'Do you use templates?', a: 'No. Every website is designed for the specific business, its content and its customers.' },
+  onepage: { q: 'What is the difference between a one-page website and a full website?', a: 'A one-page website presents your business, your offer and a way to get in touch on a single page. A full website has separate pages for services, work, about and contact, and suits businesses with more to explain or more to rank for in search.' },
+  cost: { q: 'How much does a website cost?', a: 'Cost depends on the number of pages, the content, the features and any integrations. We provide a quotation once we understand your requirements.' },
+  payment: { q: 'How does payment work?', a: 'A 50% deposit begins the project, and the remaining 50% is due before launch.' },
+  extra: { q: 'Are there costs beyond design and development?', a: 'Possibly: domain registration, hosting, third-party subscriptions, photography, copywriting and ongoing maintenance. We list what applies in your quotation.' },
+  time: { q: 'How long does a website take?', a: 'It depends on the scope and on how quickly content and feedback are provided. A schedule is agreed during planning.' },
+  process: { q: 'How does the process work?', a: 'Six stages: Discover, Plan, Design, Develop, Test and Refine, Launch and Handover. Each has defined inputs and deliverables, so you always know what happens next.' },
+  revisions: { q: 'How many rounds of revisions are included?', a: 'Revision stages are defined in your proposal before work begins.' },
+  mobile: { q: 'Will my website work on phones?', a: 'Yes. Every website is designed for the phone first and tested on phones, tablets and desktops.' },
+  seo: { q: 'Is SEO included?', a: 'On-page and technical foundations are included: metadata, headings, page addresses, sitemap, structured data and performance. Ongoing SEO campaigns are separate.' },
+  rank: { q: 'Will my website rank first on Google?', a: 'No one can guarantee rankings, which also depend on competition, content and time. We build the foundations that make ranking possible.' },
+  care: { q: 'What does the website care plan cover?', a: 'Hosting, content updates and technical checks after launch, scoped to what your website needs.' },
+  update: { q: 'Can I update the website myself?', a: 'Yes. We can set up an update workflow suited to how often you make changes, or handle updates for you under the care plan.' },
+  own: { q: 'Who owns the website?', a: 'You do. You hold the access, and we provide guidance for long-term ownership at handover.' },
+  domain: { q: 'Do you help with domains and hosting?', a: 'Yes. We help you connect a domain and set up hosting as part of launch.' },
 };
 
 const faqGroups = [
-  { title: 'General Questions', items: [faq.who, faq.info] },
-  { title: 'Website Design', items: [faq.mobile, faq.custom] },
-  { title: 'Pricing', items: [faq.cost, faq.extra] },
-  { title: 'Project Timeline', items: [faq.time] },
-  { title: 'Search Foundations', items: [faq.seo, faq.geo] },
-  { title: 'Domain and Hosting', items: [faq.domain] },
-  { title: 'Website Maintenance', items: [faq.update] },
+  { title: 'General', items: [faq.start, faq.templates] },
+  { title: 'Services', items: [faq.onepage] },
+  { title: 'Pricing', items: [faq.cost, faq.payment, faq.extra] },
+  { title: 'Timeline and process', items: [faq.time, faq.process, faq.revisions] },
+  { title: 'Search and performance', items: [faq.mobile, faq.seo, faq.rank] },
+  { title: 'After launch', items: [faq.care, faq.update, faq.own, faq.domain] },
 ];
 
 const services = [
@@ -364,7 +367,7 @@ const pricing = {
   ],
   extras: ['Domain registration and renewal', 'Website hosting', 'Third-party software or plugin subscriptions', 'Professional photography or copywriting', 'Additional pages or features beyond the agreed scope'],
   maintenance: 'Optional maintenance covers content updates, technical checks and minor improvements after launch. Scope and pricing are agreed separately, according to your needs.',
-  faqs: [faq.cost, faq.extra, faq.fixed],
+  faqs: [faq.cost, faq.payment, faq.extra],
 };
 
 const articles = [
