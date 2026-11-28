@@ -13,7 +13,7 @@ const site = {
     ['TikTok', '@oryqenstudiosg', 'https://www.tiktok.com/@oryqenstudiosg', 'qr-tiktok.png'],
   ],
   whatsapp: 'https://wa.me/6586839176?text=Hi%20Oryqen%20Studio%2C%20I%27d%20like%20to%20enquire%20about%20a%20website.',
-  description: 'ORYQEN STUDIOS, a division of Oryqen Labs, designs clear, professional websites and purposeful digital experiences for Singapore businesses.',
+  description: 'ORYQEN STUDIOS, a division of Oryqen Labs. Web design and development for Singapore businesses, from strategy to launch.',
   footerLine: 'Web design and development for Singapore businesses, from strategy to launch.',
 };
 

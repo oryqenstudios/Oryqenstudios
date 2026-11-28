@@ -439,7 +439,7 @@ function buildHome() {
   ${cta()}`;
 
   page({
-    url: '/', title: 'ORYQEN STUDIOS | Purposeful Website Design in Singapore', body, cls: 'home',
+    url: '/', title: 'ORYQEN STUDIOS | Web Design and Development in Singapore', body, cls: 'home',
     ld: [
       { '@context': 'https://schema.org', '@graph': [
         { '@type': 'Organization', name: 'ORYQEN STUDIOS', description: 'Singapore website design and digital-experience division of Oryqen Labs.', areaServed: 'Singapore', parentOrganization: { '@type': 'Organization', name: 'Oryqen Labs' }, url: site.url, email: site.email },
