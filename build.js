@@ -218,7 +218,7 @@ const footer = () => `
     </div>
   </div>
 </footer>
-<a class="wa" href="${site.whatsapp}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">${waIcon}</a>
+<div class="float">${site.socials.map(([name, handle, href]) => `<a class="float__s" href="${href}" target="_blank" rel="noopener" aria-label="ORYQEN STUDIOS on ${name} (${handle})">${socialIcons[name]}</a>`).join('')}<a class="wa" href="${site.whatsapp}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">${waIcon}</a></div>
 <div class="progress" aria-hidden="true"><i data-progress></i></div>
 <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
 <div class="curtain" aria-hidden="true"><div class="curtain__panel"></div><div class="curtain__ghost"><span data-fit="0.86">ORYQEN<br class="gbr"> STUDIOS</span></div><div class="curtain__card"><b data-count>0%</b><span>Loading…</span></div></div>`;
