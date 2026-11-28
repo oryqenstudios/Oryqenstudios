@@ -6,12 +6,22 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/restaurant-website-design/:path*",
+      "source": "/restaurant-website-design",
       "destination": "/website-design/",
       "permanent": true
     },
     {
-      "source": "/interior-design-websites/:path*",
+      "source": "/restaurant-website-design/",
+      "destination": "/website-design/",
+      "permanent": true
+    },
+    {
+      "source": "/interior-design-websites",
+      "destination": "/website-design/",
+      "permanent": true
+    },
+    {
+      "source": "/interior-design-websites/",
       "destination": "/website-design/",
       "permanent": true
     }
