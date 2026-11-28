@@ -3,5 +3,17 @@
   "buildCommand": "",
   "installCommand": "",
   "outputDirectory": "site",
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/restaurant-website-design/:path*",
+      "destination": "/website-design/",
+      "permanent": true
+    },
+    {
+      "source": "/interior-design-websites/:path*",
+      "destination": "/website-design/",
+      "permanent": true
+    }
+  ]
 }
