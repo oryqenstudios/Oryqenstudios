@@ -970,3 +970,7 @@ legend { padding: 0; font: 500 0.7rem var(--mono); letter-spacing: 0.12em; text-
 .about-fig { width: min(84vh, 92vw, 800px); transform: translate(-50%, -50%); }
 .about-fig__cap { bottom: 4%; }
 @media (max-width: 900px) { .about-fig { width: min(96vw, 60vh); } .about-fig__cap { bottom: -14%; } .phead--about .wrap { padding-bottom: 0; } }
+
+/* header figures size themselves to the header they sit in, so they also fit the shorter headers */
+.about-fig { width: auto; height: min(104%, 800px); max-width: 94vw; }
+@media (max-width: 900px) { .about-fig { width: auto; height: auto; inline-size: min(96vw, 58vh); } }

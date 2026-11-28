@@ -130,6 +130,8 @@ const cta = (title = 'Ready for a *clearer* digital presence?', text = 'Share yo
     </div>
   </section>`;
 
+const pageFig = (pairs) => `<div class="about-fig" aria-hidden="true"><canvas data-fig="${pairs.map((p) => p[0]).join(',')}" data-caps="${esc(pairs.map((p) => p[1]).join('|'))}" data-dot="1.7" data-turn="0.3"></canvas><p class="about-fig__cap"><b data-fig-cap>${esc(pairs[0][1])}</b><span>${pairs.map((p, i) => `<i${i ? '' : ' class="is-on"'}></i>`).join('')}</span></p></div>`;
+
 const phead = ({ eyebrow, title, lead, crumbs, actions = '', cls = '', art = '' }) => `
   <section class="phead ${cls}">
     <div class="beam" aria-hidden="true"></div>
@@ -396,9 +398,9 @@ function buildHome() {
 
   <section class="section section--tight">
     <div class="wrap">
-      ${sectionHead('05 · Sectors', 'Industries we *serve*')}
+      ${sectionHead('05 · Included', 'In *every project*', 'Whatever the size of the website, these come as standard.')}
       <ul class="rows" data-stagger>
-        ${c.home.industries.map(([h, p], i) => `<li class="row"><span class="num">${pad(i + 1)}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}
+        ${c.home.included.map(([h, p], i) => `<li class="row"><span class="num">${pad(i + 1)}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}
       </ul>
     </div>
   </section>
@@ -451,7 +453,7 @@ function buildHome() {
 /* ---------- PORTFOLIO ---------- */
 function buildPortfolio() {
   const body = `
-  ${phead({ eyebrow: 'Our work', title: 'Thoughtful design, *in practice.*', lead: 'Internal work and independent website concepts, across industries.' })}
+  ${phead({ art: pageFig([['frames', 'Selected projects'], ['window', 'Built for desktop'], ['phone', 'And for mobile']]), cls: 'phead--about', eyebrow: 'Our work', title: 'Thoughtful design, *in practice.*', lead: 'Internal work and independent website concepts, across industries.' })}
   <section class="section section--flush">
     <div class="wrap">
       <div class="filters" role="group" aria-label="Filter projects" data-filters>
@@ -583,7 +585,7 @@ function buildServices() {
 /* ---------- PROCESS ---------- */
 function buildProcess() {
   const body = `
-  ${phead({ eyebrow: 'Our process', title: 'A clear path from first call *to launch*', lead: 'Six stages, each with defined inputs and deliverables. You always know what happens next.' })}
+  ${phead({ art: pageFig([['steps', 'Six clear stages'], ['pencil', 'Designed with care'], ['check', 'Tested, then launched']]), cls: 'phead--about', eyebrow: 'Our process', title: 'A clear path from first call *to launch*', lead: 'Six stages, each with defined inputs and deliverables. You always know what happens next.' })}
   <section class="section section--flush">
     <div class="wrap">
       <nav class="stagenav" aria-label="Process stages" data-stagenav>
@@ -610,7 +612,7 @@ function buildProcess() {
 /* ---------- ABOUT ---------- */
 function buildAbout() {
   const body = `
-  ${phead({ art: `<div class="about-fig" aria-hidden="true"><canvas data-about-fig data-dot="1.7" data-turn="0.3"></canvas><p class="about-fig__cap"><b data-about-cap>Who we are</b><span><i class="is-on"></i><i></i><i></i></span></p></div>`, cls: 'phead--about', eyebrow: 'About us', title: 'Clear thinking. *Considered design.*', lead: 'The website and digital-experience division of Oryqen Labs.' })}
+  ${phead({ art: pageFig([['mark', 'Who we are'], ['pin', 'Based in Singapore'], ['window', 'What we make']]), cls: 'phead--about', eyebrow: 'About us', title: 'Clear thinking. *Considered design.*', lead: 'The website and digital-experience division of Oryqen Labs.' })}
   <section class="section section--flush statement">
     <div class="wrap">
       <p class="eyebrow" data-reveal>Our mission</p>
@@ -649,7 +651,7 @@ function buildContact() {
   const opts = (arr, ph) => `<option value="">${ph}</option>` + arr.map((x) => `<option>${esc(x)}</option>`).join('');
   const chipField = (label, name, arr) => `<fieldset class="field field--full field--chips"><legend>${esc(label)}</legend><div class="chipset">${arr.map((x) => `<label class="chip"><input type="radio" name="${name}" value="${esc(x)}" required><span>${esc(x)}</span></label>`).join('')}</div></fieldset>`;
   const body = `
-  ${phead({ eyebrow: 'Contact', title: 'Tell us about *your project*', lead: 'Share a few details and we will reply with next steps. Optional fields can be left blank.', cls: 'phead--short' })}
+  ${phead({ art: pageFig([['envelope', 'Send an enquiry'], ['chat', 'Start a conversation'], ['phone', 'Or message us on WhatsApp']]), eyebrow: 'Contact', title: 'Tell us about *your project*', lead: 'Share a few details and we will reply with next steps. Optional fields can be left blank.', cls: 'phead--short phead--about' })}
   <section class="section section--flush">
     <div class="wrap contact">
       <aside class="contact__side" data-stagger>
@@ -723,7 +725,7 @@ function buildPricing() {
   const p = c.pricing;
   const mark = (v) => (v ? '<span class="yes" aria-label="Included">●</span>' : '<span class="no" aria-label="Not included">—</span>');
   const body = `
-  ${phead({ eyebrow: 'Pricing & packages', title: 'Website packages for *every stage* of business', lead: 'Three starting points, each scoped to your requirements. Request a quotation and we will recommend the right fit.', cls: 'phead--short' })}
+  ${phead({ art: pageFig([['tiers', 'Three starting points'], ['tag', 'Scoped to your needs'], ['doc', 'A clear quotation']]), eyebrow: 'Pricing & packages', title: 'Website packages for *every stage* of business', lead: 'Three starting points, each scoped to your requirements. Request a quotation and we will recommend the right fit.', cls: 'phead--short phead--about' })}
   <section class="section section--flush">
     <div class="wrap">
       <div class="plans" data-stagger>

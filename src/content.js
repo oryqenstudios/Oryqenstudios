@@ -14,7 +14,7 @@ const site = {
   ],
   whatsapp: 'https://wa.me/6586839176?text=Hi%20Oryqen%20Studio%2C%20I%27d%20like%20to%20enquire%20about%20a%20website.',
   description: 'ORYQEN STUDIOS, a division of Oryqen Labs, designs clear, professional websites and purposeful digital experiences for Singapore businesses.',
-  footerLine: 'Clear, purposeful websites and digital experiences for businesses in Singapore.',
+  footerLine: 'A Singapore web design and development studio, delivering considered, high-performing websites for businesses.',
 };
 
 const processSteps = [
@@ -319,6 +319,14 @@ const home = {
     ['Discoverability', 'Clear structure helps visitors and search engines understand exactly what you offer.', 'search', ['Descriptive headings', 'Metadata and structured data', 'Sitemap and clean page addresses']],
     ['Mobile first', 'Most local searches happen on a phone. Your website has to perform there first.', 'phone', ['Designed for the phone first', 'Tap-friendly navigation', 'Tested on phones, tablets and desktops']],
     ['A channel you own', 'Unlike social feeds and listing apps, your website is entirely under your control.', 'key', ['Your own domain', 'Your content, your way', 'Enquiries that come straight to you']],
+  ],
+  // Home page, section 05: what comes with every website, whichever package
+  included: [
+    ['Mobile-first design', 'Designed for the phone first, then refined for tablet and desktop.'],
+    ['Enquiry form', 'A contact form that delivers enquiries straight to you.'],
+    ['On-page SEO setup', 'Metadata, headings, page addresses, sitemap and structured data.'],
+    ['Testing before launch', 'Checked across devices and browsers, including forms and speed.'],
+    ['Launch and handover', 'Domain connection, go-live checks and guidance on updates.'],
   ],
   industries: [
     ['Restaurants & F&B', 'Cafés, restaurants, bakeries and food brands.'],

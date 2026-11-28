@@ -90,6 +90,16 @@
       mark: function (c) { for (var i = 0; i < 12; i++) { var a = (57 + i * 30.3) * Math.PI / 180, R = i === 0 ? 92 : 74; c.beginPath(); c.arc(110 + Math.cos(a) * R, 114 - Math.sin(a) * R, 15 - i * 0.95, 0, 7); c.fill(); } },
       pin: function (c) { c.lineWidth = 14; c.beginPath(); c.arc(110, 84, 58, Math.PI * 0.8, Math.PI * 0.2); c.lineTo(110, 206); c.closePath(); c.stroke(); c.beginPath(); c.arc(110, 84, 20, 0, 7); c.fill(); },
       window: function (c) { c.lineWidth = 11; c.strokeRect(16, 40, 188, 144); c.beginPath(); c.moveTo(16, 74); c.lineTo(204, 74); c.stroke(); [36, 54, 72].forEach(function (x) { c.beginPath(); c.arc(x, 57, 5, 0, 7); c.fill(); }); c.fillRect(36, 96, 74, 12); c.fillRect(36, 118, 52, 12); c.fillRect(36, 150, 44, 16); c.lineWidth = 7; c.strokeRect(128, 96, 58, 70); },
+      // work, process, pricing and contact pages
+      frames: function (c) { c.lineWidth = 9; c.strokeRect(62, 26, 140, 104); c.lineWidth = 12; c.fillStyle = '#000'; c.fillRect(18, 74, 150, 118); c.fillStyle = '#fff'; c.clearRect(18, 74, 150, 118); c.strokeRect(18, 74, 150, 118); c.fillRect(38, 96, 66, 11); c.fillRect(38, 118, 44, 11); c.fillRect(38, 158, 40, 14); },
+      steps: function (c) { var p = [[24, 184], [58, 152], [94, 124], [130, 92], [166, 62], [198, 30]]; c.lineWidth = 7; c.beginPath(); p.forEach(function (q, i) { if (i) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); }); c.stroke(); p.forEach(function (q, i) { c.beginPath(); c.arc(q[0], q[1], 10 + i * 1.4, 0, 7); c.fill(); }); },
+      pencil: function (c) { c.save(); c.translate(112, 108); c.rotate(-Math.PI / 4); c.lineWidth = 12; c.strokeRect(-62, -19, 132, 38); c.beginPath(); c.moveTo(-62, -19); c.lineTo(-104, 0); c.lineTo(-62, 19); c.stroke(); c.beginPath(); c.moveTo(42, -19); c.lineTo(42, 19); c.stroke(); c.beginPath(); c.arc(-98, 0, 6, 0, 7); c.fill(); c.restore(); },
+      check: function (c) { c.lineWidth = 13; c.beginPath(); c.arc(110, 110, 86, 0, 7); c.stroke(); c.lineWidth = 17; c.beginPath(); c.moveTo(66, 114); c.lineTo(98, 146); c.lineTo(156, 80); c.stroke(); },
+      tiers: function (c) { c.lineWidth = 11; c.strokeRect(22, 132, 50, 64); c.strokeRect(85, 88, 50, 108); c.strokeRect(148, 36, 50, 160); },
+      tag: function (c) { c.lineWidth = 12; c.beginPath(); c.moveTo(18, 110); c.lineTo(78, 48); c.lineTo(202, 48); c.lineTo(202, 172); c.lineTo(78, 172); c.closePath(); c.stroke(); c.lineWidth = 8; c.beginPath(); c.arc(82, 110, 13, 0, 7); c.stroke(); c.fillRect(116, 92, 62, 11); c.fillRect(116, 118, 42, 11); },
+      doc: function (c) { c.lineWidth = 11; c.strokeRect(44, 16, 132, 188); c.fillRect(68, 50, 84, 10); c.fillRect(68, 76, 84, 10); c.fillRect(68, 102, 54, 10); c.fillRect(68, 152, 84, 18); },
+      envelope: function (c) { c.lineWidth = 12; c.strokeRect(16, 46, 188, 128); c.beginPath(); c.moveTo(16, 46); c.lineTo(110, 124); c.lineTo(204, 46); c.stroke(); },
+      chat: function (c) { c.lineWidth = 12; c.beginPath(); c.moveTo(46, 30); c.lineTo(174, 30); c.quadraticCurveTo(200, 30, 200, 56); c.lineTo(200, 122); c.quadraticCurveTo(200, 148, 174, 148); c.lineTo(112, 148); c.lineTo(62, 194); c.lineTo(70, 148); c.lineTo(46, 148); c.quadraticCurveTo(20, 148, 20, 122); c.lineTo(20, 56); c.quadraticCurveTo(20, 30, 46, 30); c.stroke(); [72, 110, 148].forEach(function (x) { c.beginPath(); c.arc(x, 90, 10, 0, 7); c.fill(); }); },
       key: function (c) { c.lineWidth = 15; c.beginPath(); c.arc(66, 110, 42, 0, 7); c.stroke(); c.lineWidth = 16; c.beginPath(); c.moveTo(108, 110); c.lineTo(204, 110); c.moveTo(168, 110); c.lineTo(168, 146); c.moveTo(198, 110); c.lineTo(198, 138); c.stroke(); }
     };
     function sample(name) {
@@ -807,25 +817,28 @@
     update(false);
   });
 
-  /* ---------- about page header: particles form who we are, where we are and what we make ---------- */
-  var aboutFig = $('[data-about-fig]');
-  if (aboutFig && motion) {
-    var aboutShapes = ['mark', 'pin', 'window'], aboutCaps = ['Who we are', 'Based in Singapore', 'What we make'];
-    var fig = particleFigure(aboutFig, aboutShapes, 9000), aboutI = 0, aboutCap = $('[data-about-cap]'), aboutDots = $$('.about-fig__cap i');
-    var aboutGo = function (i) {
-      aboutI = (i + aboutShapes.length) % aboutShapes.length;
-      fig.go(aboutI);
-      if (aboutCap) { aboutCap.textContent = aboutCaps[aboutI]; gsap.fromTo(aboutCap, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6 }); }
-      aboutDots.forEach(function (d, k) { d.classList.toggle('is-on', k === aboutI); });
+  /* ---------- page header figures: particles form a few pictograms in turn, each with a caption ----------
+     Used on the About, Work, Process, Pricing and Contact pages. The shapes and captions come from the canvas:
+     data-fig="mark,pin,window" data-caps="Who we are|Based in Singapore|What we make" */
+  $$('[data-fig]').forEach(function (cv) {
+    if (!motion) return;
+    var names = cv.getAttribute('data-fig').split(','), caps = (cv.getAttribute('data-caps') || '').split('|');
+    var wrap = cv.parentElement, cap = $('[data-fig-cap]', wrap), dots = $$('.about-fig__cap i', wrap);
+    var fig = particleFigure(cv, names, 9000), at = 0;
+    var go = function (i) {
+      at = (i + names.length) % names.length;
+      fig.go(at);
+      if (cap) { cap.textContent = caps[at] || ''; gsap.fromTo(cap, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6 }); }
+      dots.forEach(function (d, k) { d.classList.toggle('is-on', k === at); });
     };
-    var aboutTimer = setInterval(function () { if (!document.hidden) aboutGo(aboutI + 1); }, 4200);
+    var next = function () { if (!document.hidden) go(at + 1); };
+    var timer = setInterval(next, 4200);
     // clicking the header moves to the next figure straight away
-    aboutFig.closest('.phead').addEventListener('click', function (e) {
+    cv.closest('.phead').addEventListener('click', function (e) {
       if (e.target.closest('a, button')) return;
-      clearInterval(aboutTimer); aboutGo(aboutI + 1);
-      aboutTimer = setInterval(function () { if (!document.hidden) aboutGo(aboutI + 1); }, 4200);
+      clearInterval(timer); go(at + 1); timer = setInterval(next, 4200);
     });
-  }
+  });
 
   /* ---------- Singapore clock ---------- */
   var clock = $('[data-clock]');
