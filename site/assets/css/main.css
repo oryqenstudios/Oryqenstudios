@@ -974,3 +974,6 @@ legend { padding: 0; font: 500 0.7rem var(--mono); letter-spacing: 0.12em; text-
 /* header figures size themselves to the header they sit in, so they also fit the shorter headers */
 .about-fig { width: auto; height: min(104%, 800px); max-width: 94vw; }
 @media (max-width: 900px) { .about-fig { width: auto; height: auto; inline-size: min(96vw, 58vh); } }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 26px; }
+.tools span { font-size: 0.68rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+.tools b { font-weight: 500; font-size: 0.9rem; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line-2); }

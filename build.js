@@ -398,7 +398,7 @@ function buildHome() {
 
   <section class="section section--tight">
     <div class="wrap">
-      ${sectionHead('05 · AI-assisted', 'Human judgement, *AI-assisted*', 'AI is becoming part of how good work gets done, and web design is no exception. We use it where it makes the work faster and more thorough, and keep every decision in human hands.')}
+      ${sectionHead('05 · AI-assisted', 'Human judgement, *AI-assisted*', 'AI is becoming part of how good work gets done, and web design is no exception. We use it where it makes the work faster and more thorough, and keep every decision in human hands.', `<p class="tools" data-reveal><span>Tools we work with</span>${c.home.aiTools.map((x) => `<b>${esc(x)}</b>`).join('')}</p>`)}
       <ul class="rows" data-stagger>
         ${c.home.ai.map(([h, p], i) => `<li class="row"><span class="num">${pad(i + 1)}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}
       </ul>
