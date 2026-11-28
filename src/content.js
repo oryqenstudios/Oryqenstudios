@@ -103,7 +103,7 @@ const services = [
     cta: "Let's discuss your *website redesign* project",
   },
   {
-    slug: 'restaurant-website-design', nav: 'Restaurant Website Design', short: 'Restaurant & F&B',
+    slug: 'restaurant-website-design', unlisted: true, nav: 'Restaurant Website Design', short: 'Restaurant & F&B',
     card: 'Websites for restaurants, cafés, bakeries and F&B brands, with digital menus, reservations, WhatsApp contact, galleries and opening hours.',
     eyebrow: 'Restaurant Website Design Singapore',
     title: 'Restaurant & F&B Website Design *in Singapore*',
@@ -132,7 +132,7 @@ const services = [
     cta: "Let's discuss your *restaurant & F&B website* project",
   },
   {
-    slug: 'interior-design-websites', nav: 'Interior Design Websites', short: 'Interior Design',
+    slug: 'interior-design-websites', unlisted: true, nav: 'Interior Design Websites', short: 'Interior Design',
     card: 'Portfolio-led websites for interior designers, renovation companies, contractors and architecture studios.',
     eyebrow: 'Interior Design Website Singapore',
     title: 'Websites for Interior Designers & *Renovation Companies*',
@@ -292,6 +292,18 @@ const filters = [
   { key: 'interactive', label: 'Interactive' },
 ];
 
+// The "What we do" list on the home page, in display order.
+// href: where the row goes. Rows without their own page lead to the contact form.
+const offerings = [
+  { title: 'Website design', text: 'Custom, responsive websites for Singapore companies, structured for usability, performance and search visibility.', href: '/website-design/', label: 'Learn more' },
+  { title: 'One-page website', text: 'A single, focused page that presents your business, your offer and a clear way to get in touch. Suited to new ventures, launches and campaigns.', href: '/contact/', label: 'Enquire' },
+  { title: 'Pre-order and online ordering page', text: 'A dedicated page where customers place pre-orders or orders with you directly, with the items, options and collection or delivery details you need.', href: '/contact/', label: 'Enquire' },
+  { title: 'Booking page', text: 'A page for taking appointments and reservations, connected to the booking system you already use or to a simple enquiry form.', href: '/contact/', label: 'Enquire' },
+  { title: 'Online shop', text: 'A storefront with product pages, a basket and a checkout, so customers can buy from you directly.', href: '/contact/', label: 'Enquire' },
+  { title: 'Website redesign', text: 'A modern replacement for an outdated website: sharper design, stronger mobile usability, faster pages and a carefully managed SEO migration.', href: '/website-redesign/', label: 'Learn more' },
+  { title: 'Website care plan', sub: 'Hosting and updates', text: 'Hosting, content updates and technical checks after launch, scoped to what your website needs.', href: '/contact/', label: 'Enquire' },
+];
+
 const home = {
   whyMatters: [
     ['First impressions', 'Customers assess your credibility online, often before they make contact.'],
@@ -430,9 +442,9 @@ const legal = {
 
 const contactForm = {
   industries: ['F&B / Restaurant', 'Interior Design / Renovation', 'Professional Services', 'Retail / Lifestyle', 'Other'],
-  types: ['Website Design', 'Website Redesign', 'Restaurant Website', 'Interior Design Website', 'Not sure yet'],
+  types: ['Website design', 'One-page website', 'Pre-order or online ordering page', 'Booking page', 'Online shop', 'Website redesign', 'Website care plan', 'Not sure yet'],
   budgets: ['Prefer not to say', 'Under S$3,000', 'S$3,000 – S$6,000', 'S$6,000 – S$12,000', 'Above S$12,000'],
   timelines: ['Flexible', 'Within 1 month', '1–3 months', '3+ months'],
 };
 
-module.exports = { site, processSteps, faq, faqGroups, services, projects, filters, home, about, pricing, articles, comingSoon, legal, contactForm };
+module.exports = { offerings, site, processSteps, faq, faqGroups, services, projects, filters, home, about, pricing, articles, comingSoon, legal, contactForm };

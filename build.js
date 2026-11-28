@@ -105,6 +105,7 @@ const phead = ({ eyebrow, title, lead, crumbs, actions = '', cls = '' }) => `
   </section>`;
 
 /* ---------- layout ---------- */
+const listed = c.services.filter((s) => !s.unlisted); // services that appear in menus
 const navItems = [
   ['Work', '/portfolio/'], ['Process', '/our-process/'], ['About', '/about/'], ['Pricing', '/pricing/'], ['Contact', '/contact/'],
 ];
@@ -119,7 +120,8 @@ const header = (active) => `
       <div class="nav__drop">
         <button class="nav__link${c.services.some((s) => '/' + s.slug + '/' === active) ? ' is-active' : ''}" aria-expanded="false" aria-controls="svc-menu">Services <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.500 4.500 3.500 3.500 3.500-3.500" fill="none" stroke="currentColor" stroke-width="1.400"/></svg></button>
         <div class="nav__panel" id="svc-menu">
-          ${c.services.map((s, i) => `<a href="/${s.slug}/"><small>${pad(i + 1)}</small>${esc(s.short)}</a>`).join('')}
+          ${listed.map((s, i) => `<a href="/${s.slug}/"><small>${pad(i + 1)}</small>${esc(s.short)}</a>`).join('')}
+          <a href="/#services"><small>${pad(listed.length + 1)}</small>All services</a>
         </div>
       </div>
       ${navItems.map(([l, h]) => `<a class="nav__link${h === active ? ' is-active' : ''}" href="${h}">${l}</a>`).join('')}
@@ -140,7 +142,8 @@ const header = (active) => `
     </nav>
     <div class="menu__side">
       <p class="eyebrow">Services</p>
-      ${c.services.map((s) => `<a href="/${s.slug}/">${esc(s.short)}</a>`).join('')}
+      ${listed.map((s) => `<a href="/${s.slug}/">${esc(s.short)}</a>`).join('')}
+      <a href="/#services">All services</a>
       <p class="eyebrow">Get in touch</p>
       <a href="mailto:${site.email}">${site.email}</a>
       <a href="${site.whatsapp}" target="_blank" rel="noopener">WhatsApp ${site.phoneDisplay}</a>
@@ -159,7 +162,7 @@ const footer = () => `
       </div>
       <nav class="footer__cols" aria-label="Footer">
         <div><h3>Company</h3><a href="/about/">About Us</a><a href="/our-process/">Our Process</a><a href="/contact/">Contact Us</a></div>
-        <div><h3>Services</h3>${c.services.map((s) => `<a href="/${s.slug}/">${esc(s.nav)}</a>`).join('')}</div>
+        <div><h3>Services</h3>${c.offerings.map((o) => `<a href="${o.href === '/contact/' ? '/#services' : o.href}">${esc(o.title)}</a>`).join('')}</div>
         <div><h3>Resources</h3><a href="/portfolio/">Portfolio</a><a href="/insights/">Insights</a><a href="/faq/">FAQs</a><a href="/pricing/">Pricing</a></div>
         <div><h3>Legal</h3><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-service/">Terms of Service</a></div>
       </nav>
@@ -260,7 +263,7 @@ function buildHome() {
     </div>
   </section>
 
-  ${marquee(['Website Design', 'Website Redesign', 'Restaurant & F&B', 'Interior Design', 'Professional Services', 'Retail & Lifestyle'])}
+  ${marquee(c.offerings.map((o) => o.title))}
 
   <section class="section statement" data-scene="tunnel">
     <div class="wrap statement__grid">
@@ -277,14 +280,14 @@ function buildHome() {
 
   <section class="section" id="services" data-scene="orbit">
     <div class="wrap">
-      ${sectionHead('02 · Services', 'What we *do*', 'Website design and development for Singapore businesses, with dedicated offerings for the industries where presentation carries the most weight.')}
+      ${sectionHead('02 · Services', 'What we *do*', 'Website design and development for Singapore businesses, from a single page to a full online shop, with care after launch.')}
       <div class="svc-list" data-stagger>
-        ${c.services.map((s, i) => `
-        <a class="svc" href="/${s.slug}/">
+        ${c.offerings.map((o, i) => `
+        <a class="svc" href="${o.href}">
           <span class="num">${pad(i + 1)}</span>
-          <h3 class="svc__title">${esc(s.short)}</h3>
-          <p class="svc__text">${esc(s.card)}</p>
-          <span class="svc__go">Learn more ${arrow}</span>
+          <h3 class="svc__title">${esc(o.title)}${o.sub ? `<small>${esc(o.sub)}</small>` : ''}</h3>
+          <p class="svc__text">${esc(o.text)}</p>
+          <span class="svc__go">${o.label} ${arrow}</span>
         </a>`).join('')}
       </div>
     </div>

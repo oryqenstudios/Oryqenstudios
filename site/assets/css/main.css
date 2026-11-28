@@ -517,6 +517,14 @@ main { overflow-x: clip; }
 .hero__inner + .hero__meta { margin-top: auto; }
 .phead__shade { background: radial-gradient(40% 70% at 79% 45%, rgba(var(--glow), 0.06), transparent 70%), linear-gradient(180deg, transparent 55%, var(--bg) 100%); }
 
+/* services list: seven rows, so slightly smaller titles and an optional sub-label */
+.svc { grid-template-columns: 70px minmax(0, 5fr) minmax(0, 5fr) auto; padding: clamp(22px, 2.6vw, 36px) 0; }
+.svc__title { font-size: clamp(1.5rem, 2.9vw, 2.6rem); line-height: 1.12; }
+.svc__title small { display: block; margin-top: 10px; font-size: 0.72rem; font-weight: 400; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
+.svc::before { background: var(--text); }
+@media (hover: hover) { .svc:hover .svc__title small { color: var(--accent-ink); } }
+@media (max-width: 900px) { .svc { grid-template-columns: 40px minmax(0, 1fr) auto; } }
+
 /* ---------- interactive layer ---------- */
 .progress { position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 70; pointer-events: none; }
 .progress i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }

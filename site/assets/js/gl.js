@@ -19,7 +19,7 @@
   var SCENES = {
     hero:      { x: 0.46, y: 0.0, s: 1.2, tx: 0.0, ty: 0.0, depth: 0.4, cam: 3.6, helix: 0, a: 1.0 },
     tunnel:    { x: 0.0, y: 0.0, s: 1.5, tx: 0.0, ty: 0.0, depth: 6.0, cam: 1.3, helix: 0, a: 0.95 },
-    orbit:     { x: 0.56, y: -0.1, s: 1.5, tx: 1.12, ty: 0.25, depth: 0.6, cam: 3.6, helix: 0, a: 0.3 },
+    orbit:     { x: 1.04, y: 0.0, s: 1.6, tx: 0.3, ty: 0.6, depth: 0.9, cam: 3.6, helix: 0, a: 0.13 },
     backdrop:  { x: 0.0, y: 0.0, s: 2.4, tx: 0.5, ty: 0.0, depth: 1.6, cam: 3.6, helix: 0, a: 0.14 },
     side:      { x: -0.62, y: 0.0, s: 1.35, tx: 0.2, ty: 0.9, depth: 1.0, cam: 3.6, helix: 0, a: 0.3 },
     helix:     { x: -0.17, y: 0.0, s: 0.9, tx: 0.12, ty: 0.0, depth: 0.4, cam: 3.6, helix: 1, a: 0.55 },
