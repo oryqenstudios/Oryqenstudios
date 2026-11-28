@@ -38,6 +38,7 @@ const linkArrow = (label, href, ext = false) =>
 
 const sectionHead = (eyebrow, title, text = '', extra = '') => `
   <header class="shead">
+    <span class="ghost" aria-hidden="true"><span data-drift>${esc(eyebrow.replace(/^\d+\s*·\s*/, ''))}</span></span>
     <p class="eyebrow" data-reveal>${esc(eyebrow)}</p>
     <h2 class="h2" data-split>${t(title)}</h2>
     ${text ? `<p class="shead__text" data-reveal>${esc(text)}</p>` : ''}
@@ -93,8 +94,10 @@ const cta = (title = 'Ready for a *clearer* digital presence?', text = 'Share yo
 
 const phead = ({ eyebrow, title, lead, crumbs, actions = '', cls = '' }) => `
   <section class="phead ${cls}">
-    <canvas class="gl" data-gl="ring" aria-hidden="true"></canvas>
+    <div class="beam" aria-hidden="true"></div>
     <div class="phead__shade" aria-hidden="true"></div>
+    <div class="ghostword" aria-hidden="true"><span data-drift>ORYQEN STUDIOS</span></div>
+    <canvas class="gl" data-gl="ring" aria-hidden="true"></canvas>
     <div class="wrap">
       ${crumbs ? `<nav class="crumbs" aria-label="Breadcrumb" data-reveal>${crumbs.map(([l, h]) => (h ? `<a href="${h}">${esc(l)}</a>` : `<span aria-current="page">${esc(l)}</span>`)).join('<i>/</i>')}</nav>` : ''}
       ${eyebrow ? `<p class="eyebrow" data-reveal>${esc(eyebrow)}</p>` : ''}
@@ -126,7 +129,7 @@ const header = (active) => `
       </div>
       ${navItems.map(([l, h]) => `<a class="nav__link${h === active ? ' is-active' : ''}" href="${h}">${l}</a>`).join('')}
     </nav>
-    <a class="btn btn--solid btn--sm nav__cta" href="/contact/"><span class="btn__label">Start a Project</span>${arrow}</a>
+    <a class="btn btn--pill btn--sm nav__cta" href="/contact/"><span class="btn__label">Start a Project</span>${arrowUR}</a>
     <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </div>
 </header>
@@ -178,7 +181,7 @@ const footer = () => `
 <a class="wa" href="${site.whatsapp}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">${waIcon}</a>
 <div class="progress" aria-hidden="true"><i data-progress></i></div>
 <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
-<div class="curtain" aria-hidden="true"><div class="curtain__panel"></div><div class="curtain__mark">${logoMark}<span>ORYQEN</span><em>STUDIOS</em><i data-count></i></div></div>`;
+<div class="curtain" aria-hidden="true"><div class="curtain__panel"></div><div class="curtain__ghost">ORYQEN STUDIOS</div><div class="curtain__card"><b data-count>0%</b><span>Loading…</span></div></div>`;
 
 function page({ url, title, desc = site.description, body, cls = '', ld = [], noindex = false, file }) {
   const canonical = site.url + url;
@@ -191,7 +194,7 @@ function page({ url, title, desc = site.description, body, cls = '', ld = [], no
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="author" content="ORYQEN STUDIOS">
-<meta name="theme-color" content="#0b0b0b">
+<meta name="theme-color" content="#050506">
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
@@ -247,19 +250,23 @@ const marquee = (items) => {
 function buildHome() {
   const body = `
   <section class="hero" data-scene="hero">
+    <div class="beam" aria-hidden="true"></div>
     <div class="hero__shade" aria-hidden="true"></div>
+    <div class="ghostword" aria-hidden="true"><span data-drift>ORYQEN STUDIOS</span></div>
     <div class="wrap hero__inner">
-      <h1 class="hero__title" data-split>Design with clarity.<br><em>Build with purpose.</em></h1>
+      <h1 class="hero__title" data-chars aria-label="Design with clarity. Build with purpose."><span class="l1">Design with <b>Clarity.</b></span><span class="l2"><b>Build</b> with Purpose.</span></h1>
       <p class="hero__tag" data-reveal>Web design · Singapore</p>
-      <div class="btns" data-reveal>
-        ${btn('Start a Project', '/contact/')}
-        ${btn('View Our Work', '/portfolio/', 'ghost')}
-      </div>
     </div>
-    <div class="hero__meta wrap" data-reveal>
-      <span>${esc(site.tagline)}</span>
-      <span class="hero__hint">Drag to turn · Click to ripple · Scroll to travel</span>
-      <span class="hero__scroll" aria-hidden="true"><i></i></span>
+    <div class="wrap hero__base">
+      <div class="hero__pitch" data-reveal>
+        <p>We design and build clear, purposeful websites for Singapore businesses.</p>
+        ${btn('Start a Project', '/contact/')}
+      </div>
+      <ul class="hero__stats" data-reveal>
+        <li><b><span data-count-to="${c.offerings.length}">${c.offerings.length}</span></b><span>Services<br>offered</span></li>
+        <li><b><span data-count-to="${c.processSteps.length}">${c.processSteps.length}</span></b><span>Stage<br>process</span></li>
+        <li><b><span data-count-to="100">100</span>%</b><span>Custom<br>design</span></li>
+      </ul>
     </div>
   </section>
 

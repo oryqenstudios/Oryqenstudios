@@ -70,6 +70,37 @@
       else ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true, onEnter: play });
     });
 
+    // hero headline: letters rise in one after another
+    $$('[data-chars]').forEach(function (el) {
+      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+      while ((n = walker.nextNode())) nodes.push(n);
+      nodes.forEach(function (node) {
+        var frag = document.createDocumentFragment();
+        node.nodeValue.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+          var w = document.createElement('span'); w.className = 'cw';
+          part.split('').forEach(function (ch) { var s = document.createElement('span'); s.className = 'ch'; s.textContent = ch; w.appendChild(s); });
+          frag.appendChild(w);
+        });
+        node.parentNode.replaceChild(frag, node);
+      });
+      el.classList.add('is-split');
+      gsap.fromTo($$('.ch', el), { yPercent: 90, opacity: 0, rotation: 8 }, { yPercent: 0, opacity: 1, rotation: 0, duration: 0.9, stagger: 0.032, ease: 'back.out(1.7)', delay: 0.15 });
+    });
+
+    // figures count up
+    $$('[data-count-to]').forEach(function (el) {
+      var end = parseFloat(el.getAttribute('data-count-to')) || 0, o = { v: 0 };
+      el.textContent = '0';
+      gsap.to(o, { v: end, duration: 2.2, delay: 0.7, ease: 'power2.out', onUpdate: function () { el.textContent = Math.round(o.v); } });
+    });
+
+    // ghost words drift sideways with the scroll
+    $$('[data-drift]').forEach(function (el, i) {
+      gsap.fromTo(el, { x: i % 2 ? -60 : 60 }, { x: i % 2 ? 80 : -120, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
+    });
+
     // single elements and staggered groups
     var all = $$('[data-reveal]').concat($$('[data-stagger] > *'));
     var isTop = function (el) { return !!el.closest('.hero, .phead'); };
@@ -166,7 +197,7 @@
 
     // hero copy drifts up and fades as the hero leaves
     var hero = $('.hero');
-    if (hero) gsap.to($('.hero__inner', hero), { yPercent: -14, opacity: 0.15, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+    if (hero) gsap.to($$('.hero__inner, .hero__base', hero), { yPercent: -14, opacity: 0.1, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
 
     // footer wordmark rises in
     var mark = $('[data-footer-mark]');
@@ -201,34 +232,39 @@
 
   function intro() {
     if (!motion || !curtain) { ready(); return; }
-    var panel = $('.curtain__panel', curtain), markEl = $('.curtain__mark', curtain), count = $('[data-count]', curtain);
+    var panel = $('.curtain__panel', curtain), card = $('.curtain__card', curtain), ghost = $('.curtain__ghost', curtain), count = $('[data-count]', curtain);
     var first = false;
     try { first = !sessionStorage.getItem('oq-seen'); sessionStorage.setItem('oq-seen', '1'); } catch (e) {}
     var tl = gsap.timeline({ onComplete: function () { curtain.classList.add('is-done'); } });
     if (first) {
+      // first visit: the card carries the percentage across the wordmark
       var o = { v: 0 };
-      tl.to(o, { v: 100, duration: 1.3, ease: 'power2.inOut', onUpdate: function () { count.textContent = String(Math.round(o.v)).padStart(3, '0'); } });
+      gsap.set(card, { x: '6vw' });
+      tl.to(o, {
+        v: 100, duration: 1.7, ease: 'power2.inOut',
+        onUpdate: function () { count.textContent = Math.round(o.v) + '%'; gsap.set(card, { x: (6 + o.v * 0.74) + 'vw' }); }
+      }).to({}, { duration: 0.2 });
     } else {
-      count.textContent = '';
+      gsap.set([card, ghost], { autoAlpha: 0 });
       tl.to({}, { duration: 0.12 });
     }
     tl.add(function () { initAnimations(); ready(); })
-      .to(markEl, { opacity: 0, y: -16, duration: 0.45, ease: 'power2.in' }, '<')
+      .to([card, ghost], { autoAlpha: 0, duration: 0.45, ease: 'power2.in' }, '<')
       .set(panel, { transformOrigin: 'top' }, '<')
       .to(panel, { scaleY: 0, duration: 0.95, ease: 'expo.inOut' }, '<0.1');
   }
 
   function leave(url) {
     if (!motion || !curtain) { window.location.href = url; return; }
-    var panel = $('.curtain__panel', curtain), markEl = $('.curtain__mark', curtain);
+    var panel = $('.curtain__panel', curtain), card = $('.curtain__card', curtain), ghost = $('.curtain__ghost', curtain);
     curtain.classList.remove('is-done');
-    $('[data-count]', curtain).textContent = '';
     if (lenis) lenis.stop();
     gsap.timeline({ onComplete: function () { window.location.href = url; } })
       .set(panel, { transformOrigin: 'bottom', scaleY: 0 })
-      .set(markEl, { opacity: 0, y: 16 })
+      .set(card, { autoAlpha: 0 })
+      .set(ghost, { autoAlpha: 0 })
       .to(panel, { scaleY: 1, duration: 0.6, ease: 'expo.inOut' })
-      .to(markEl, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }, '-=0.3');
+      .to(ghost, { autoAlpha: 1, duration: 0.3, ease: 'power2.out' }, '-=0.25');
   }
 
   document.addEventListener('click', function (e) {
