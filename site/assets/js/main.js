@@ -555,7 +555,7 @@
   /* ---------- contact form ---------- */
   $$('[data-form]').forEach(function (form) {
     var err = $('.form__error', form), done = $('.form__done', form), doneText = $('[data-form-done]', form);
-    var labels = { name: 'Name', company: 'Company', email: 'Email', phone: 'Mobile number', industry: 'Industry', project_type: 'Type of project', budget: 'Estimated budget', timeline: 'Preferred timeline', website: 'Existing website', source: 'How they found us', requirements: 'Project requirements' };
+    var labels = { name: 'Name', company: 'Company', email: 'Email', phone: 'Mobile number', industry: 'Industry', project_type: 'Type of project', budget: 'Estimated budget', timeline: 'Preferred timeline', website: 'Existing website', source: 'How they found us', requirements: 'Project requirements', marketing: 'Wants updates about Oryqen Labs tools' };
 
     function validate() {
       var ok = true, firstBad = null;
@@ -572,6 +572,7 @@
     function compose() {
       var data = new FormData(form), lines = [];
       Object.keys(labels).forEach(function (k) { var v = (data.get(k) || '').toString().trim(); if (v) lines.push(labels[k] + ': ' + v); });
+      if (!data.get('marketing')) lines.push(labels.marketing + ': No'); // say so explicitly, so it is never assumed
       return { data: data, text: 'New website enquiry\n\n' + lines.join('\n') };
     }
     function finish(msg) { doneText.textContent = msg; done.hidden = false; done.focus(); }
@@ -603,6 +604,7 @@
         // send under readable labels, so the email arrives as a tidy table
         var payload = {};
         Object.keys(labels).forEach(function (k) { var v = (c.data.get(k) || '').toString().trim(); if (v) payload[labels[k]] = v; });
+        if (!c.data.get('marketing')) payload[labels.marketing] = 'No';
         payload.email = (c.data.get('email') || '').toString().trim();   // lets you reply straight to the sender
         payload._replyto = payload.email;
         payload._subject = 'Website enquiry — ' + (c.data.get('company') || c.data.get('name'));

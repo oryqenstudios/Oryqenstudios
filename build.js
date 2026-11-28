@@ -664,6 +664,7 @@ function buildContact() {
           <label class="field field--full"><span>Project requirements</span><textarea name="requirements" rows="5" required></textarea></label>
         </div>
         <label class="check"><input type="checkbox" name="consent" required><span>I consent to ORYQEN STUDIOS collecting and using my details to respond to this enquiry, as described in the <a href="/privacy-policy/">Privacy Policy</a>.</span></label>
+        <label class="check"><input type="checkbox" name="marketing" value="Yes"><span>I’d like to receive updates about Oryqen Labs’ AI tools by email or WhatsApp. <em>Optional</em></span></label>
         <div class="form__meter" aria-hidden="true"><span data-form-meter-text>0 of 8 required details complete</span><i><b data-form-meter></b></i></div>
         <p class="form__error" role="alert" hidden></p>
         <div class="btns">
@@ -833,21 +834,24 @@ function buildInsights() {
 
 /* ---------- LEGAL + 404 ---------- */
 function buildLegal() {
-  const make = (url, title, sections) => {
+  // A section body is a string (one paragraph) or a list of blocks: strings are paragraphs, arrays are bulleted lists.
+  const blocks = (v) => [].concat(v).map((x) => (Array.isArray(x) ? `<ul>${x.map((li) => `<li>${esc(li)}</li>`).join('')}</ul>` : `<p>${esc(x)}</p>`)).join('\n');
+  const make = (url, title, sections, { draft = false, effective = '' } = {}) => {
     const body = `
     ${phead({ eyebrow: 'Legal', title, cls: 'phead--short' })}
     <section class="section section--flush">
       <div class="wrap article">
         <div class="prose" data-reveal>
-          <p class="callout">${esc(c.legal.draftNote)}</p>
-          ${sections.map(([h, p]) => `<h2>${esc(h)}</h2><p>${esc(p)}</p>`).join('\n')}
+          ${draft ? `<p class="callout">${esc(c.legal.draftNote)}</p>` : ''}
+          ${effective ? `<p class="prose__date">Effective date: ${esc(effective)}</p>` : ''}
+          ${sections.map(([h, v]) => `<h2>${esc(h)}</h2>${blocks(v)}`).join('\n')}
         </div>
       </div>
     </section>`;
     page({ url, title: `${title} | ORYQEN STUDIOS`, body });
   };
-  make('/privacy-policy/', 'Privacy Policy', c.legal.privacy);
-  make('/terms-of-service/', 'Terms of Service', c.legal.terms);
+  make('/privacy-policy/', 'Privacy Policy', c.legal.privacy, { effective: c.legal.privacyEffective });
+  make('/terms-of-service/', 'Terms of Service', c.legal.terms, { draft: true });
 
   page({
     url: '/404/', file: '404.html', noindex: true, title: 'Page not found | ORYQEN STUDIOS',

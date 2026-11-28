@@ -429,16 +429,46 @@ const comingSoon = [
 
 const legal = {
   draftNote: 'Draft for review. This document has not yet been reviewed by a legal professional and is provided as a starting point only.',
+  privacyEffective: '29 November 2026',
+  // Each section: [heading, [blocks]]. A block is a paragraph (string) or a bulleted list (array of strings).
   privacy: [
-    ['Overview', "This policy explains how ORYQEN STUDIOS collects, uses, discloses and protects personal data provided through this website, with reference to Singapore's Personal Data Protection Act 2012 (PDPA)."],
-    ['Personal data we collect', 'When you submit an enquiry, we collect the details you provide: your name, company name, email address, mobile number, industry, type of project, budget and timeline (optional), existing website (optional), how you discovered ORYQEN STUDIOS (optional), and project requirements.'],
-    ['Purpose of collection', 'We use this information only to respond to your enquiry, prepare proposals or quotations, and communicate with you about a potential project.'],
-    ['Consent', 'By submitting the enquiry form and ticking the consent box, you agree to the collection and use of your personal data for the purposes above. You may withdraw consent at any time by contacting us.'],
-    ['Disclosure', 'We do not sell personal data. We may use trusted service providers (for example, website hosting and data storage) who process data on our behalf under appropriate safeguards.'],
-    ['Protection and retention', 'We take reasonable security measures to protect personal data and retain it only for as long as needed for the purposes collected or as required by law.'],
-    ['Access and correction', 'You may request access to, or correction of, the personal data we hold about you. Contact details for such requests will be published here.'],
-    ['Cookies and analytics', 'If analytics tools are enabled on this website, they may collect anonymised usage information. This section will be updated to describe any tools in use.'],
-    ['Updates', 'We may update this policy from time to time. The latest version will always be available on this page.'],
+    ['1. Who we are', ['ORYQEN STUDIOS is the website design and digital-experience division of Oryqen Labs, based in Singapore. This policy explains how we collect, use, disclose and protect personal data in line with Singapore’s Personal Data Protection Act 2012 (PDPA).']],
+    ['2. Personal data we collect', [
+      'When you send an enquiry through our contact form, we collect:',
+      ['your name and company name', 'your email address and mobile number', 'your industry and the type of project', 'your project requirements', 'your estimated budget, preferred timeline, existing website and how you found us, if you choose to give them', 'whether you have asked to receive updates about Oryqen Labs’ AI tools'],
+      'If you contact us by email or WhatsApp instead, we receive whatever you send us there, including your email address or phone number.',
+      'We do not ask for, and ask you not to send, sensitive personal data such as identification numbers or financial account details.',
+    ]],
+    ['3. How we use your data', [
+      'We use your personal data to:',
+      ['respond to your enquiry', 'prepare a proposal or quotation', 'communicate with you about a current or potential project'],
+      'Marketing. ORYQEN STUDIOS is a division of Oryqen Labs, which builds AI tools that help businesses reduce micromanagement in day-to-day task execution. If you tick the optional updates box on our enquiry form, we and Oryqen Labs may use your name, email address and mobile number to send you information about these tools by email or WhatsApp. We send these messages only to people who have ticked that box.',
+      'You can opt out of marketing at any time, free of charge, by replying “STOP” to any message or by emailing oryqenstudios@gmail.com. Opting out does not affect our handling of your enquiry or project.',
+      'We do not sell personal data.',
+    ]],
+    ['4. Consent', [
+      'By ticking the consent box and submitting the enquiry form, you consent to us collecting and using your personal data to handle your enquiry. The updates box is separate and optional: we send marketing messages only if you tick it.',
+      'You may withdraw either consent at any time by contacting us. If you withdraw consent to us handling your enquiry, we may be unable to continue with it.',
+    ]],
+    ['5. Who we share it with', [
+      'We share personal data only with our parent organisation and with service providers that help us run this website and handle enquiries:',
+      ['Oryqen Labs, our parent organisation, for the marketing purpose described in section 3, where you have asked to receive updates', 'FormSubmit, which delivers enquiry form submissions to our email inbox', 'Google, which provides our email (Gmail)', 'Vercel, which hosts this website', 'WhatsApp, if you choose to message us there or have asked to receive updates there'],
+      'These providers may process data outside Singapore. Where they do, we rely on providers that maintain appropriate standards of protection.',
+      'We may also disclose personal data where the law requires it.',
+    ]],
+    ['6. Cookies and analytics', [
+      'This website does not use advertising or tracking cookies, and we do not currently run analytics. Your browser stores one small item for the length of your visit so the loading animation plays only once; it does not identify you. The website loads its typefaces from Google Fonts, so your browser connects to Google to fetch them.',
+      'If we add analytics in future, we will update this section first.',
+    ]],
+    ['7. How long we keep it', ['We keep enquiry data only for as long as we need it. Enquiries that do not become projects are deleted within 12 months. Data relating to projects we take on is kept for as long as the project and our legal obligations require.']],
+    ['8. How we protect it', ['We take reasonable steps to protect personal data against unauthorised access, use or disclosure, including limiting access to our email account and the accounts that run this website. No method of transmission or storage is completely secure, so we cannot guarantee absolute security.']],
+    ['9. Your rights', [
+      'You may ask us to:',
+      ['tell you what personal data we hold about you and how it has been used in the past year', 'correct personal data that is inaccurate or incomplete', 'stop using your personal data, by withdrawing consent'],
+      'We will respond within a reasonable time, and within 30 days where the PDPA requires.',
+    ]],
+    ['10. Contact', ['For any request or question about your personal data, contact the Data Protection Officer, ORYQEN STUDIOS, at oryqenstudios@gmail.com.']],
+    ['11. Changes to this policy', ['We may update this policy from time to time. The latest version will always be on this page, with its effective date.']],
   ],
   terms: [
     ['Use of this website', 'By using this website, you agree to these terms. If you do not agree, please do not use the website.'],

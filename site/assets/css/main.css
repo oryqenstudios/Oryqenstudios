@@ -896,3 +896,6 @@ legend { padding: 0; font: 500 0.7rem var(--mono); letter-spacing: 0.12em; text-
 .no-motion .wcard h3, html:not(.js) .wcard h3 { display: block; }
 .no-motion .wcard__no, .no-motion .wcard__name, html:not(.js) .wcard__no, html:not(.js) .wcard__name { display: none; }
 .no-motion .wcard__body, html:not(.js) .wcard__body { position: static; width: auto; opacity: 1; visibility: visible; margin-top: 18px; }
+
+.check span em { font: inherit; font-style: normal; font-weight: 400; color: var(--dim); }
+.prose__date { font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
