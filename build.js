@@ -303,7 +303,7 @@ function buildHome() {
     </div>
     <div class="wrap hero__base">
       <div class="hero__pitch" data-reveal>
-        <p>We design and build clear, purposeful websites for Singapore businesses.</p>
+        <p>${esc(site.footerLine)}</p>
         ${btn('Start a Project', '/contact/')}
       </div>
       <ul class="hero__stats" data-reveal>
