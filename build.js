@@ -124,7 +124,7 @@ const cta = (title = 'Ready for a *clearer* digital presence?', text = 'Share yo
       <h2 class="cta__title" data-split>${t(title)}</h2>
       <p class="cta__text" data-reveal>${esc(text)}</p>
       <div class="btns" data-reveal>
-        ${btn('Discuss Your Website', '/contact/')}
+        ${btn('Start a Project', '/contact/')}
         ${btn('View Our Work', '/portfolio/', 'ghost')}
       </div>
     </div>
@@ -152,8 +152,10 @@ const phead = ({ eyebrow, title, lead, crumbs, actions = '', cls = '', art = '' 
 
 /* ---------- layout ---------- */
 const listed = c.services.filter((s) => !s.unlisted); // services that appear in menus
+// Projects shown in the home page book, in order. The portfolio page lists all of them.
+const featured = ['oryqen-labs', 'c-studio-interior', 'ellas-ethereal', 'pineapple-crown'].map((slug) => c.projects.find((p) => p.slug === slug));
 const navItems = [
-  ['Work', '/portfolio/'], ['Process', '/our-process/'], ['About', '/about/'], ['Pricing', '/pricing/'], ['Contact', '/contact/'], ['Social', '/contact/#social'],
+  ['Work', '/portfolio/'], ['Process', '/our-process/'], ['About', '/about/'], ['Pricing', '/pricing/'], ['Contact', '/contact/'],
 ];
 
 const header = (active) => `
@@ -172,7 +174,6 @@ const header = (active) => `
       </div>
       ${navItems.map(([l, h]) => `<a class="nav__link${h === active ? ' is-active' : ''}" href="${h}">${l}</a>`).join('')}
     </nav>
-    <div class="nav__social">${site.socials.map(([name, handle, href]) => `<a href="${href}" target="_blank" rel="noopener" aria-label="ORYQEN STUDIOS on ${name} (${handle})">${socialIcons[name]}</a>`).join('')}<a href="${site.whatsapp}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">${waIcon.replace('<svg ', '<svg class="ico" ')}</a></div>
     <a class="btn btn--pill btn--sm nav__cta" href="/contact/"><span class="btn__label">Start a Project</span>${arrowUR}</a>
     <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </div>
@@ -186,7 +187,6 @@ const header = (active) => `
       <a href="/about/"><small>04</small>About</a>
       <a href="/pricing/"><small>05</small>Pricing</a>
       <a href="/contact/"><small>06</small>Contact</a>
-      <a href="/contact/#social"><small>07</small>Social</a>
     </nav>
     <div class="menu__side">
       <p class="eyebrow">Services</p>
@@ -360,48 +360,19 @@ function buildHome() {
         </div>
       </div>
       <div class="book-stage">
-        ${book(c.projects)}
+        ${book(featured)}
       </div>
       <div class="wrap book__foot" aria-hidden="true">
-        <span class="book__count"><b data-book-count>01</b> / ${pad(c.projects.length)}</span>
+        <span class="book__count"><b data-book-count>01</b> / ${pad(featured.length)}</span>
         <span class="hwork__bar"><i data-book-bar></i></span>
         <span class="book__hint">Scroll to open the book</span>
       </div>
     </div>
   </section>
 
-  <section class="why" data-why data-scene="backdrop">
-    <div class="why__pin">
-      <div class="wrap why__grid">
-        <div class="why__art" aria-hidden="true"><canvas data-why-canvas></canvas></div>
-        <div class="why__main">
-          <header class="why__head">
-            <div>
-              <p class="eyebrow" data-reveal>04 · Rationale</p>
-              <h2 class="h3" data-split>Why a professional website <em>matters</em></h2>
-            </div>
-            <p class="why__note" data-reveal>Four reasons a business website earns its place, and how we address each one.</p>
-          </header>
-          <div class="why__cards" data-why-cards>
-            ${c.home.whyMatters.map(([h, p, shape, points], i) => `
-            <article class="wcard${i === 0 ? ' is-active' : ''}" data-shape="${shape}" data-cursor="Open">
-              <header><span class="wcard__no">${pad(i + 1)}</span><h3>${esc(h)}</h3>${arrowUR}</header>
-              <div class="wcard__body">
-                <p>${esc(p)}</p>
-                <div class="wcard__list"><span>How we address it</span><ul>${points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-              </div>
-              <span class="wcard__name">${esc(h)}</span>
-            </article>`).join('')}
-          </div>
-          <div class="why__foot" aria-hidden="true"><span><b data-why-count>01</b> / ${pad(c.home.whyMatters.length)}</span><span class="hwork__bar"><i data-why-bar></i></span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="section section--tight">
     <div class="wrap">
-      ${sectionHead('05 · AI-assisted', 'Human judgement, *AI-assisted*', 'AI is becoming part of how good work gets done, and web design is no exception. We use it where it makes the work faster and more thorough, and keep every decision in human hands.')}
+      ${sectionHead('04 · AI-assisted', 'Human judgement, *AI-assisted*', 'AI is becoming part of how good work gets done, and web design is no exception. We use it where it makes the work faster and more thorough, and keep every decision in human hands.')}
       <ul class="rows" data-stagger>
         ${c.home.ai.map(([h, p], i) => `<li class="row"><span class="num">${pad(i + 1)}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}
       </ul>
@@ -411,7 +382,7 @@ function buildHome() {
   <section class="section process" id="process" data-scene="helix">
     <div class="wrap process__grid">
       <div class="process__sticky">
-        <p class="eyebrow" data-reveal>06 · Method</p>
+        <p class="eyebrow" data-reveal>05 · Method</p>
         <h2 class="h2" data-split>A defined process, <em>start to finish</em></h2>
         <div class="process__count" aria-hidden="true"><b data-step-num>01</b><span>/ ${pad(c.processSteps.length)}</span></div>
         <div data-reveal>${linkArrow('Read the full process', '/our-process/')}</div>
@@ -425,7 +396,7 @@ function buildHome() {
 
   <section class="section" data-scene="side">
     <div class="wrap">
-      ${sectionHead('07 · Assurance', 'Why *ORYQEN STUDIOS*')}
+      ${sectionHead('06 · Assurance', 'Why *ORYQEN STUDIOS*')}
       <div class="tiles tiles--3" data-stagger>
         ${c.home.whyChoose.map(([h, p], i) => `<article class="tile"><span class="num">${pad(i + 1)}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('')}
       </div>
@@ -434,7 +405,7 @@ function buildHome() {
 
   <section class="section section--tight">
     <div class="wrap split">
-      ${sectionHead('08 · Questions', 'Frequently asked *questions*', '', `<div data-reveal>${linkArrow('All FAQs', '/faq/')}</div>`)}
+      ${sectionHead('07 · Questions', 'Frequently asked *questions*', '', `<div data-reveal>${linkArrow('All FAQs', '/faq/')}</div>`)}
       ${faqList(c.home.faqs)}
     </div>
   </section>
@@ -513,7 +484,7 @@ function buildProjects() {
           <aside class="callout" data-reveal><h3>${esc(p.statusTitle)}</h3><p>${esc(p.status)}</p></aside>
           <div class="btns" data-reveal>
             ${btn(p.liveLabel, p.live, 'solid', arrowUR, 'target="_blank" rel="noopener"')}
-            ${btn('Enquire About a Similar Project', '/contact/', 'ghost')}
+            ${btn('Start a Project', '/contact/', 'ghost')}
           </div>
           <div data-reveal>${linkArrow('Back to ' + group[0], group[1])}</div>
         </div>
@@ -537,7 +508,7 @@ function buildProjects() {
 function buildServices() {
   c.services.forEach((s) => {
     const body = `
-    ${phead({ eyebrow: s.eyebrow, title: s.title, lead: s.lead, actions: btn('Request a Consultation', '/contact/') + btn('See Our Work', '/portfolio/', 'ghost') })}
+    ${phead({ eyebrow: s.eyebrow, title: s.title, lead: s.lead, actions: btn('Start a Project', '/contact/') + btn('See Our Work', '/portfolio/', 'ghost') })}
     <section class="section section--flush">
       <div class="wrap split">
         ${sectionHead(s.listEyebrow, s.listTitle)}
@@ -740,7 +711,7 @@ function buildPricing() {
           <h2>${esc(k.name)}</h2>
           <p class="plan__for">${esc(k.for)}</p>
           <ul class="ticks">${k.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-          ${btn('Request a Quote', '/contact/', k.tag ? 'solid' : 'ghost')}
+          ${btn('Start a Project', '/contact/', k.tag ? 'solid' : 'ghost')}
         </article>`).join('')}
       </div>
     </div>
@@ -769,7 +740,7 @@ function buildPricing() {
           <p class="eyebrow">A good starting point</p>
           <p class="finder__name" data-finder-name>${esc(p.packages[0].name)}</p>
           <p data-finder-why>${esc(p.packages[0].for)}.</p>
-          ${btn('Request a Quote', '/contact/')}
+          ${btn('Start a Project', '/contact/')}
         </div>
         <script type="application/json" data-finder-data>${JSON.stringify(p.packages.map((k) => ({ name: k.name, for: k.for })))}</script>
       </form>

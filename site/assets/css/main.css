@@ -990,3 +990,6 @@ legend { padding: 0; font: 500 0.7rem var(--mono); letter-spacing: 0.12em; text-
 .gl-live .poster { opacity: 0; }
 .tier-still canvas.gl, .tier-still .about-fig, .tier-still .why__art { display: none; }
 .tier-still .why__grid { grid-template-columns: 1fr; }
+
+/* phones: keep the "View all projects" link above the book */
+@media (max-width: 900px) { .book-sec .hwork__side { display: block; } .book-sec .hwork__side p { display: none; } }
