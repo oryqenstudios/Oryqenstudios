@@ -684,13 +684,13 @@ function buildContact() {
     </div>
   </section>
   <section class="section section--tight">
-    <div class="wrap split">
+    <div class="wrap">
       ${sectionHead('Social', 'Follow the *studio*', 'Scan a code with your phone camera, or tap a card to open the profile.')}
       <div class="qrs" data-stagger>
-        ${site.socials.map(([name, handle, href, img]) => `
+        ${site.socials.concat([['WhatsApp', site.phoneDisplay, site.whatsapp, 'qr-whatsapp.svg']]).map(([name, handle, href, img]) => `
         <a class="qr" href="${href}" target="_blank" rel="noopener" data-cursor="Open">
-          <span class="qr__img"><img src="/assets/img/${img}" alt="QR code for the ORYQEN STUDIOS ${name} profile, ${handle}" loading="lazy" decoding="async" ></span>
-          <span class="qr__meta">${socialIcons[name]}<span><b>${name}</b><i>${handle}</i></span>${arrowUR}</span>
+          <span class="qr__img"><img src="/assets/img/${img}" alt="QR code for ORYQEN STUDIOS on ${name}, ${handle}" loading="lazy" decoding="async" ></span>
+          <span class="qr__meta">${socialIcons[name] || waIcon.replace('<svg ', '<svg class="ico" ')}<span><b>${name}</b><i>${handle}</i></span>${arrowUR}</span>
         </a>`).join('')}
       </div>
     </div>

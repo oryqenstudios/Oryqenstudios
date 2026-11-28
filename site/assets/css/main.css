@@ -938,3 +938,7 @@ legend { padding: 0; font: 500 0.7rem var(--mono); letter-spacing: 0.12em; text-
 @media (max-width: 600px) { .float .wa { width: 40px; height: 40px; } }
 .qr__img { position: relative; overflow: hidden; }
 .qr__img img { position: absolute; inset: 0; }
+/* three QR cards: Instagram, TikTok, WhatsApp */
+.qrs { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 900px; }
+@media (max-width: 1100px) { .qrs { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; } }
+.qrs { max-width: 1040px; }
