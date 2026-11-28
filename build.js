@@ -148,7 +148,7 @@ const phead = ({ eyebrow, title, lead, crumbs, actions = '', cls = '' }) => `
 /* ---------- layout ---------- */
 const listed = c.services.filter((s) => !s.unlisted); // services that appear in menus
 const navItems = [
-  ['Work', '/portfolio/'], ['Process', '/our-process/'], ['About', '/about/'], ['Pricing', '/pricing/'], ['Contact', '/contact/'],
+  ['Work', '/portfolio/'], ['Process', '/our-process/'], ['About', '/about/'], ['Pricing', '/pricing/'], ['Contact', '/contact/'], ['Social', '/contact/#social'],
 ];
 
 const header = (active) => `
@@ -181,6 +181,7 @@ const header = (active) => `
       <a href="/about/"><small>04</small>About</a>
       <a href="/pricing/"><small>05</small>Pricing</a>
       <a href="/contact/"><small>06</small>Contact</a>
+      <a href="/contact/#social"><small>07</small>Social</a>
     </nav>
     <div class="menu__side">
       <p class="eyebrow">Services</p>
@@ -684,7 +685,7 @@ function buildContact() {
       </form>
     </div>
   </section>
-  <section class="section section--tight">
+  <section class="section section--tight" id="social">
     <div class="wrap">
       ${sectionHead('Social', 'Follow the *studio*', 'Scan a code with your phone camera, or tap a card to open the profile.')}
       <div class="qrs" data-stagger>
