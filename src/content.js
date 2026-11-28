@@ -31,6 +31,7 @@ const faq = {
   templates: { q: 'Do you use templates?', a: 'No. Every website is designed for the specific business, its content and its customers.' },
   onepage: { q: 'What is the difference between a one-page website and a full website?', a: 'A one-page website presents your business, your offer and a way to get in touch on a single page. A full website has separate pages for services, work, about and contact, and suits businesses with more to explain or more to rank for in search.' },
   cost: { q: 'How much does a website cost?', a: 'Cost depends on the number of pages, the content, the features and any integrations. We provide a quotation once we understand your requirements.' },
+  fixed: { q: "Why don't you list fixed prices?", a: 'Requirements vary widely between businesses. We provide a quotation once we understand your pages, content and features.' },
   payment: { q: 'How does payment work?', a: 'A 50% deposit begins the project, and the remaining 50% is due before launch.' },
   extra: { q: 'Are there costs beyond design and development?', a: 'Possibly: domain registration, hosting, third-party subscriptions, photography, copywriting and ongoing maintenance. We list what applies in your quotation.' },
   time: { q: 'How long does a website take?', a: 'It depends on the scope and on how quickly content and feedback are provided. A schedule is agreed during planning.' },
@@ -48,7 +49,7 @@ const faq = {
 const faqGroups = [
   { title: 'General', items: [faq.start, faq.templates] },
   { title: 'Services', items: [faq.onepage] },
-  { title: 'Pricing', items: [faq.cost, faq.payment, faq.extra] },
+  { title: 'Pricing', items: [faq.cost, faq.fixed, faq.payment, faq.extra] },
   { title: 'Timeline and process', items: [faq.time, faq.process, faq.revisions] },
   { title: 'Search and performance', items: [faq.mobile, faq.seo, faq.rank] },
   { title: 'After launch', items: [faq.care, faq.update, faq.own, faq.domain] },
@@ -689,7 +690,7 @@ const pricing = {
   ],
   extras: ['Domain registration and renewal', 'Website hosting', 'Third-party software or plugin subscriptions', 'Professional photography or copywriting', 'Additional pages or features beyond the agreed scope'],
   maintenance: 'Optional maintenance covers content updates, technical checks and minor improvements after launch. Scope and pricing are agreed separately, according to your needs.',
-  faqs: [faq.cost, faq.payment, faq.extra],
+  faqs: [faq.cost, faq.fixed, faq.payment, faq.extra],
 };
 
 const articles = [
