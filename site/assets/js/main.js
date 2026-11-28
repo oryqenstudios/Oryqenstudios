@@ -612,11 +612,17 @@
         fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
           .then(function (r) { if (!r.ok) throw new Error('send failed'); return r.json().catch(function () { return {}; }); })
           .then(function (res) {
-            if (res && String(res.success) === 'false') throw new Error('send refused');
+            if (res && String(res.success) === 'false') throw new Error(/activ/i.test(res.message || '') ? 'needs-activation' : 'send refused');
             form.reset(); meter();
             finish('Your enquiry has been sent. We’ll review it and get back to you to arrange a discovery consultation.');
           })
-          .catch(function () { err.hidden = false; err.textContent = 'Sorry, the enquiry could not be sent. Please email ' + CONTACT_EMAIL + ' or use the WhatsApp button instead.'; })
+          .catch(function (e) {
+            err.hidden = false;
+            // Before the one-time activation link has been clicked, the service accepts nothing and says so.
+            err.textContent = e && e.message === 'needs-activation'
+              ? 'This form is waiting for its one-time activation, so your enquiry was not sent. Please email ' + CONTACT_EMAIL + ' or use the WhatsApp button for now.'
+              : 'Sorry, the enquiry could not be sent. Please email ' + CONTACT_EMAIL + ' or use the WhatsApp button instead.';
+          })
           .then(function () { button.disabled = false; });
       } else {
         window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Website enquiry — ' + (c.data.get('company') || c.data.get('name'))) + '&body=' + encodeURIComponent(c.text);
