@@ -320,13 +320,13 @@ const home = {
     ['Mobile first', 'Most local searches happen on a phone. Your website has to perform there first.', 'phone', ['Designed for the phone first', 'Tap-friendly navigation', 'Tested on phones, tablets and desktops']],
     ['A channel you own', 'Unlike social feeds and listing apps, your website is entirely under your control.', 'key', ['Your own domain', 'Your content, your way', 'Enquiries that come straight to you']],
   ],
-  // Home page, section 05: what comes with every website, whichever package
-  included: [
-    ['Mobile-first design', 'Designed for the phone first, then refined for tablet and desktop.'],
-    ['Enquiry form', 'A contact form that delivers enquiries straight to you.'],
-    ['On-page SEO setup', 'Metadata, headings, page addresses, sitemap and structured data.'],
-    ['Testing before launch', 'Checked across devices and browsers, including forms and speed.'],
-    ['Launch and handover', 'Domain connection, go-live checks and guidance on updates.'],
+  // Home page, section 05: how AI assists the work
+  ai: [
+    ['Research and planning', 'AI helps us study your market and organise your content sooner, so more time goes into the decisions that matter.'],
+    ['Design exploration', 'More directions can be explored early, before we commit to the one that fits your business.'],
+    ['Development and testing', 'AI assists with code and checks, which shortens the build and catches issues earlier.'],
+    ['Human review', 'Every page is designed, reviewed and approved by a person before it reaches you.'],
+    ['Why it matters', 'Businesses that work with AI move faster. We bring that advantage to your website without giving up care or accountability.'],
   ],
   industries: [
     ['Restaurants & F&B', 'Cafés, restaurants, bakeries and food brands.'],
