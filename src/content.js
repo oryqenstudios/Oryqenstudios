@@ -333,6 +333,14 @@ const home = {
 };
 
 const about = {
+  // What the service concentrates on (About page, "Focus" section)
+  focus: [
+    ['Quality', 'Considered design, a clean build and thorough testing on every page.'],
+    ['Purpose', 'Every page is planned around what your visitors need and what they should do next.'],
+    ['Performance', 'Fast-loading pages and solid search foundations, built in from the start.'],
+    ['Clear scope', 'Pages, deliverables, revision stages and timeline are agreed before work begins.'],
+    ['Aftercare', 'A structured handover, with a care plan available when you want ongoing support.'],
+  ],
   mission: [
     'ORYQEN STUDIOS exists to turn ideas, information and services into clear digital experiences.',
     'A professional website should do more than look good. It should build confidence, communicate value and make the next step obvious for every visitor.',

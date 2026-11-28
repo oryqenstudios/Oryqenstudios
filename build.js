@@ -617,8 +617,8 @@ function buildAbout() {
   </section>
   <section class="section section--tight">
     <div class="wrap split">
-      ${sectionHead('Focus', 'Industries we *focus on*')}
-      <ul class="rows rows--plain" data-stagger>${c.home.industries.map(([h, p], i) => `<li class="row"><span class="num">${pad(i + 1)}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ul>
+      ${sectionHead('Focus', 'What we *focus on*')}
+      <ul class="rows rows--plain" data-stagger>${c.about.focus.map(([h, p], i) => `<li class="row"><span class="num">${pad(i + 1)}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ul>
     </div>
   </section>
   <section class="section">
