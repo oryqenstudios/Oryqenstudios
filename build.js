@@ -807,7 +807,7 @@ function buildPricing() {
 
 /* ---------- INSIGHTS ---------- */
 function buildInsights() {
-  const cats = ['All', 'Website Design', 'Business Growth', 'Search Foundations', 'Digital Presence', 'Industry Insights', 'Website Maintenance'];
+  const cats = ['All', 'Website Design', 'Business Growth', 'Search Foundations', 'Digital Presence', 'Industry Insights'];
   const body = `
   ${phead({ eyebrow: 'Insights', title: 'Guides for building a *better online presence*', lead: 'Clear answers to the questions Singapore businesses ask about websites, search and digital presence.', cls: 'phead--short' })}
   <section class="section section--flush">

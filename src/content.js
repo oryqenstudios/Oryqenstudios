@@ -729,16 +729,435 @@ const articles = [
     ],
     related: [['SEO & GEO questions answered', '/faq/'], ['SEO-friendly website design', '/website-design/']],
   },
+  {
+    "slug": "why-singapore-smes-need-a-professional-website",
+    "cat": "Business Growth",
+    "date": "29 November 2026",
+    "iso": "2026-11-29",
+    "title": "Why Singapore SMEs Need a Professional Website",
+    "excerpt": "What a website does for a small business that a social profile or a listing cannot, and how to tell when yours is holding you back.",
+    "body": [
+      [
+        "h2",
+        "Customers look you up before they contact you"
+      ],
+      [
+        "p",
+        "Most people check a business online before they call, message or visit. They are looking for simple things: what you offer, where you are, what it costs and whether you seem reliable. If they cannot find those answers quickly, many move on to a business that makes it easier."
+      ],
+      [
+        "p",
+        "A website is the one place where you decide how those answers are presented. It works at any hour, and it gives the same clear account of your business to every visitor."
+      ],
+      [
+        "h2",
+        "What a website gives a small business"
+      ],
+      [
+        "ul",
+        [
+          "Credibility: a business with its own website and domain reads as established.",
+          "Clarity: your services, prices and process, explained in your own words.",
+          "Visibility: pages that search engines can read and show to people looking for what you do.",
+          "Enquiries: a form or a WhatsApp link that turns a visit into a conversation.",
+          "Ownership: a channel that does not depend on another company’s platform or rules."
+        ]
+      ],
+      [
+        "h2",
+        "Why a social profile is not enough"
+      ],
+      [
+        "p",
+        "Social media is useful for staying visible, but it is built for browsing. Posts are quickly buried, information is scattered across captions and highlights, and the platform decides who sees what. A customer who wants your opening hours or a list of services should not have to scroll for it."
+      ],
+      [
+        "p",
+        "A website does the opposite job. It holds the permanent information and makes it easy to find. The two work best together, with social posts leading people back to the website."
+      ],
+      [
+        "h2",
+        "Signs your current website is holding you back"
+      ],
+      [
+        "ul",
+        [
+          "It is hard to read or use on a phone.",
+          "Information is out of date, or you cannot update it yourself.",
+          "Pages load slowly.",
+          "Visitors rarely get in touch.",
+          "It no longer looks like the business you run today."
+        ]
+      ],
+      [
+        "h2",
+        "Where to start"
+      ],
+      [
+        "p",
+        "A first website does not need to be large. A single, well-planned page with a clear introduction, your services, proof of your work and a way to contact you is enough for many small businesses. It can grow into a fuller website as the business does."
+      ]
+    ],
+    "related": [
+      [
+        "One-page websites",
+        "/one-page-website/"
+      ],
+      [
+        "Website design services",
+        "/website-design/"
+      ]
+    ]
+  },
+  {
+    "slug": "website-vs-social-media",
+    "cat": "Digital Presence",
+    "date": "29 November 2026",
+    "iso": "2026-11-29",
+    "title": "Website vs Social Media: What Should Businesses Prioritise?",
+    "excerpt": "Both matter, but they do different jobs. A practical way to decide where your time and budget should go first.",
+    "body": [
+      [
+        "h2",
+        "They are not the same tool"
+      ],
+      [
+        "p",
+        "A website and a social media profile are often treated as alternatives. They are closer to a shop and a signboard. Social media gets attention and keeps you in front of people. A website holds the full picture and is where a decision is usually made."
+      ],
+      [
+        "h2",
+        "What social media does well"
+      ],
+      [
+        "ul",
+        [
+          "Reaching new people through shares, tags and recommendations.",
+          "Showing day-to-day activity, new work and personality.",
+          "Quick conversations through comments and direct messages.",
+          "Costing little to start."
+        ]
+      ],
+      [
+        "h2",
+        "What a website does well"
+      ],
+      [
+        "ul",
+        [
+          "Presenting complete, organised information in one place.",
+          "Appearing in search results when people look for your service.",
+          "Taking enquiries, bookings or orders in a consistent format.",
+          "Staying under your control, whatever happens to a platform.",
+          "Building trust with customers who want to check you are established."
+        ]
+      ],
+      [
+        "h2",
+        "The risks of relying on one platform"
+      ],
+      [
+        "p",
+        "A social account sits on someone else’s property. Reach can fall when a platform changes how it shows posts, and an account can be restricted or lost. If that profile is your only presence, your customers have no other way to find you."
+      ],
+      [
+        "h2",
+        "A sensible order of priority"
+      ],
+      [
+        "p",
+        "For most businesses the practical answer is to build the website first, then use social media to send people to it. The website is the stable base: your services, prices, proof and contact details. Social media is the activity around it."
+      ],
+      [
+        "ul",
+        [
+          "Start with a clear, simple website, even a single page.",
+          "Choose one or two social platforms your customers actually use.",
+          "Link every profile to the website, and the website to every profile.",
+          "Post regularly, and point people to the website for details and enquiries."
+        ]
+      ],
+      [
+        "h2",
+        "When social media can come first"
+      ],
+      [
+        "p",
+        "If you are testing an idea, selling to people you already know, or have no budget yet, a social profile is a reasonable place to begin. Once enquiries become regular, or you find yourself answering the same questions repeatedly, that is the moment a website starts paying for itself."
+      ]
+    ],
+    "related": [
+      [
+        "Website design services",
+        "/website-design/"
+      ],
+      [
+        "Frequently asked questions",
+        "/faq/"
+      ]
+    ]
+  },
+  {
+    "slug": "restaurant-website-features",
+    "cat": "Industry Insights",
+    "date": "29 November 2026",
+    "iso": "2026-11-29",
+    "title": "Essential Features Every Restaurant Website Should Have",
+    "excerpt": "Diners want a few answers quickly. The features that provide them, and the ones worth adding as you grow.",
+    "body": [
+      [
+        "h2",
+        "What diners look for"
+      ],
+      [
+        "p",
+        "Someone visiting a restaurant website usually wants one of four things: the menu, the location, the opening hours or a way to book. A good restaurant website puts all four within a tap or two, especially on a phone, where most of these searches happen."
+      ],
+      [
+        "h2",
+        "The essentials"
+      ],
+      [
+        "ul",
+        [
+          "A readable menu: text on the page with prices, so it loads quickly and can be read on a phone. A PDF alone is hard to read on a small screen.",
+          "Location and directions: the address, a map and the nearest MRT station or parking.",
+          "Opening hours: current hours, including public holidays and last orders.",
+          "A way to book: a reservation link or form, with a phone number as a fallback.",
+          "Contact options: a phone number and a WhatsApp link that work with one tap.",
+          "Photography: a small set of good photos of the food and the space."
+        ]
+      ],
+      [
+        "h2",
+        "Worth adding"
+      ],
+      [
+        "ul",
+        [
+          "Online ordering or pre-orders for takeaway, festive sets and bulk orders.",
+          "Promotions and seasonal menus, with clear dates.",
+          "Dietary information such as halal status, vegetarian options and allergens.",
+          "Private dining and events, with an enquiry form.",
+          "Links to your social profiles and review pages."
+        ]
+      ],
+      [
+        "h2",
+        "Keep it current"
+      ],
+      [
+        "p",
+        "Out-of-date information costs customers. A menu with old prices or hours that changed months ago leads to wasted trips and poor reviews. Choose a setup that lets you change menu items, prices and hours yourself, without waiting for someone technical."
+      ],
+      [
+        "h2",
+        "Why not rely on delivery apps and listings"
+      ],
+      [
+        "p",
+        "Delivery apps and listing sites are useful for reach, but they show your restaurant beside your competitors, in their layout and on their terms. Your own website presents your brand, your full menu and your story the way you want, and sends bookings and orders directly to you."
+      ],
+      [
+        "h2",
+        "A simple checklist"
+      ],
+      [
+        "ul",
+        [
+          "Can a visitor find the menu, hours and address within a few seconds?",
+          "Does everything work properly on a phone?",
+          "Can a table be booked without a phone call?",
+          "Can you update the menu yourself?",
+          "Is the information the same on your website, social profiles and map listing?"
+        ]
+      ]
+    ],
+    "related": [
+      [
+        "Pre-order and online ordering pages",
+        "/online-ordering-page/"
+      ],
+      [
+        "Booking pages",
+        "/booking-page/"
+      ]
+    ]
+  },
+  {
+    "slug": "what-is-seo",
+    "cat": "Search Foundations",
+    "date": "29 November 2026",
+    "iso": "2026-11-29",
+    "title": "What Is SEO and Why Does It Matter?",
+    "excerpt": "A plain-language explanation of search engine optimisation, what a website needs to have in place, and what no one can promise.",
+    "body": [
+      [
+        "h2",
+        "What SEO means"
+      ],
+      [
+        "p",
+        "SEO stands for search engine optimisation. It is the work of making a website easy for search engines such as Google to read, understand and recommend, so that it appears when people search for what you offer."
+      ],
+      [
+        "p",
+        "It matters because search is where many customers begin. Someone typing a service and a location is already looking to buy. Appearing in those results puts you in front of people at the moment they are deciding."
+      ],
+      [
+        "h2",
+        "How search engines decide what to show"
+      ],
+      [
+        "p",
+        "Search engines read pages, work out what each one is about, and rank them by how well they answer a search. They consider the words on the page, how the website is built, how quickly it loads, whether it works on phones and whether other trusted websites refer to it."
+      ],
+      [
+        "h2",
+        "The three parts of SEO"
+      ],
+      [
+        "ul",
+        [
+          "Technical: a website that loads quickly, works on phones and can be read by search engines.",
+          "On-page: clear page titles, headings and descriptions, and content that answers real questions.",
+          "Off-page: mentions and links from other reputable websites, and consistent business details across listings."
+        ]
+      ],
+      [
+        "h2",
+        "What should be in place from day one"
+      ],
+      [
+        "ul",
+        [
+          "A descriptive title and description for every page.",
+          "Headings that say plainly what each section covers.",
+          "Page addresses that are short and readable.",
+          "A sitemap, so search engines can find every page.",
+          "Structured data that tells search engines about your business.",
+          "Fast loading and a layout that works on phones."
+        ]
+      ],
+      [
+        "h2",
+        "What takes time"
+      ],
+      [
+        "p",
+        "Foundations can be built in from the start. Results cannot be rushed. Search engines take weeks or months to revisit a website and adjust where it appears, and position depends on how many other businesses are competing for the same searches."
+      ],
+      [
+        "h2",
+        "What no one can promise"
+      ],
+      [
+        "p",
+        "No agency controls a search engine. Be cautious of anyone who guarantees a first-page position. What can be done is to build a website that is clear, fast and useful, keep it current, and give search engines every reason to recommend it."
+      ]
+    ],
+    "related": [
+      [
+        "What is GEO?",
+        "/insights/what-is-geo-ai-search/"
+      ],
+      [
+        "Website design services",
+        "/website-design/"
+      ]
+    ]
+  },
+  {
+    "slug": "how-long-to-build-a-business-website",
+    "cat": "Website Design",
+    "date": "29 November 2026",
+    "iso": "2026-11-29",
+    "title": "How Long Does It Take to Build a Business Website?",
+    "excerpt": "What decides the timeline, where projects usually slow down, and how to keep yours moving.",
+    "body": [
+      [
+        "h2",
+        "It depends on scope"
+      ],
+      [
+        "p",
+        "A single-page website and an online shop with many products are very different amounts of work. The honest answer to how long a website takes is that it depends on what is being built, and on how quickly content and feedback arrive."
+      ],
+      [
+        "h2",
+        "What affects the timeline"
+      ],
+      [
+        "ul",
+        [
+          "Number of pages: more pages means more design, writing and testing.",
+          "Features: booking, ordering, payments and integrations each add time.",
+          "Content: whether text and photos are ready, or still need to be produced.",
+          "Feedback: how quickly each stage is reviewed and approved.",
+          "Revisions: the number and size of changes requested.",
+          "Third parties: domains, hosting, payment providers and booking systems that need setting up."
+        ]
+      ],
+      [
+        "h2",
+        "The stages every project goes through"
+      ],
+      [
+        "ul",
+        [
+          "Discover: understanding the business, its customers and the goals.",
+          "Plan: agreeing pages, features, content and a schedule.",
+          "Design: setting the visual direction and designing key pages.",
+          "Develop: building the website and connecting what it needs.",
+          "Test and refine: checking devices, forms, speed and details.",
+          "Launch and handover: connecting the domain and going live."
+        ]
+      ],
+      [
+        "h2",
+        "Where projects usually slow down"
+      ],
+      [
+        "p",
+        "Delays are rarely caused by the build itself. The most common causes are content that is not ready, feedback that arrives late or from several people separately, and requirements that change midway. Each one is avoidable with a little preparation."
+      ],
+      [
+        "h2",
+        "How to keep your project moving"
+      ],
+      [
+        "ul",
+        [
+          "Gather your text, logo and photos before work begins.",
+          "Choose one person to give consolidated feedback.",
+          "Agree the pages and features at the start, and keep later ideas for a second phase.",
+          "Reply to questions promptly, even if briefly.",
+          "Arrange access to your domain early."
+        ]
+      ],
+      [
+        "h2",
+        "Ask for a schedule"
+      ],
+      [
+        "p",
+        "A clear proposal sets out each stage with what you provide and what you receive. Ask for that schedule before work begins, so both sides know what is expected and when."
+      ]
+    ],
+    "related": [
+      [
+        "Our website development process",
+        "/our-process/"
+      ],
+      [
+        "Pricing and packages",
+        "/pricing/"
+      ]
+    ]
+  },
 ];
 
-const comingSoon = [
-  ['Why Singapore SMEs Need a Professional Website', 'Business Growth'],
-  ['Website vs Social Media: What Should Businesses Prioritise?', 'Digital Presence'],
-  ['Essential Features Every Restaurant Website Should Have', 'Industry Insights'],
-  ['How to Choose a Web Design Agency in Singapore', 'Website Design'],
-  ['What Is SEO and Why Does It Matter?', 'Search Foundations'],
-  ['How Long Does It Take to Build a Business Website?', 'Website Maintenance'],
-];
+const comingSoon = [];
 
 const legal = {
   draftNote: 'Draft for review. This document has not yet been reviewed by a legal professional and is provided as a starting point only.',
