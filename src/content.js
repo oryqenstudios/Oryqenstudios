@@ -7,6 +7,11 @@ const site = {
   tagline: 'A division of Oryqen Labs',
   email: 'oryqenstudios@gmail.com',
   phoneDisplay: '+65 8683 9176',
+  // social profiles: [name, handle, link, QR image in site/assets/img]
+  socials: [
+    ['Instagram', '@oryqenstudio.sg', 'https://www.instagram.com/oryqenstudio.sg/', 'qr-instagram.png'],
+    ['TikTok', '@oryqenstudiosg', 'https://www.tiktok.com/@oryqenstudiosg', 'qr-tiktok.png'],
+  ],
   whatsapp: 'https://wa.me/6586839176?text=Hi%20Oryqen%20Studio%2C%20I%27d%20like%20to%20enquire%20about%20a%20website.',
   description: 'ORYQEN STUDIOS, a division of Oryqen Labs, designs clear, professional websites and purposeful digital experiences for Singapore businesses.',
   footerLine: 'Clear, purposeful websites and digital experiences for businesses in Singapore.',

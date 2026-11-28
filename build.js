@@ -31,6 +31,12 @@ const logoMark = (() => {
 })();
 const brand = `${logoMark}<span class="brand__text"><span class="brand__name">ORYQEN</span><span class="brand__sub">STUDIOS</span></span>`;
 
+const socialIcons = {
+  Instagram: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r="1" fill="currentColor" stroke="none"/></svg>',
+  TikTok: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.600 3c.300 2.100 1.500 3.500 3.400 3.800v3c-1.300 0-2.400-.400-3.400-1v6.200a5.800 5.800 0 1 1-5.800-5.800c.300 0 .600 0 .900.100v3.100a2.700 2.700 0 1 0 1.900 2.600V3h3Z"/></svg>',
+};
+const socials = (cls = '') => `<div class="socials ${cls}">${site.socials.map(([name, handle, href]) => `<a href="${href}" target="_blank" rel="noopener" aria-label="ORYQEN STUDIOS on ${name} (${handle})" data-cursor="${name}">${socialIcons[name]}</a>`).join('')}</div>`;
+
 const btn = (label, href, kind = 'solid', icon = arrow, attrs = '') =>
   `<a class="btn btn--${kind}" href="${href}" ${attrs}><span class="btn__label">${esc(label)}</span>${icon}</a>`;
 const linkArrow = (label, href, ext = false) =>
@@ -182,6 +188,7 @@ const header = (active) => `
       <p class="eyebrow">Get in touch</p>
       <a href="mailto:${site.email}">${site.email}</a>
       <a href="${site.whatsapp}" target="_blank" rel="noopener">WhatsApp ${site.phoneDisplay}</a>
+      ${socials()}
     </div>
   </div>
 </div>`;
@@ -194,6 +201,7 @@ const footer = () => `
         <a class="brand" href="/" aria-label="ORYQEN STUDIOS — home">${brand}</a>
         <p>${esc(site.footerLine)}</p>
         <a class="footer__mail" href="mailto:${site.email}">${site.email}</a>
+        ${socials()}
       </div>
       <nav class="footer__cols" aria-label="Footer">
         <div><h3>Company</h3><a href="/about/">About Us</a><a href="/our-process/">Our Process</a><a href="/contact/">Contact Us</a></div>
@@ -673,6 +681,18 @@ function buildContact() {
         </div>
         <div class="form__done" hidden tabindex="-1"><h3>Thank you.</h3><p data-form-done></p></div>
       </form>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap split">
+      ${sectionHead('Social', 'Follow the *studio*', 'Scan a code with your phone camera, or tap a card to open the profile.')}
+      <div class="qrs" data-stagger>
+        ${site.socials.map(([name, handle, href, img]) => `
+        <a class="qr" href="${href}" target="_blank" rel="noopener" data-cursor="Open">
+          <span class="qr__img"><img src="/assets/img/${img}" alt="QR code for the ORYQEN STUDIOS ${name} profile, ${handle}" loading="lazy" decoding="async" width="560" height="560"></span>
+          <span class="qr__meta">${socialIcons[name]}<span><b>${name}</b><i>${handle}</i></span>${arrowUR}</span>
+        </a>`).join('')}
+      </div>
     </div>
   </section>`;
   page({ url: '/contact/', title: 'Contact | ORYQEN STUDIOS', desc: 'Tell us about your project. Share a few details and we’ll reply with next steps.', body });
