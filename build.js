@@ -130,12 +130,12 @@ const cta = (title = 'Ready for a *clearer* digital presence?', text = 'Share yo
     </div>
   </section>`;
 
-const phead = ({ eyebrow, title, lead, crumbs, actions = '', cls = '' }) => `
+const phead = ({ eyebrow, title, lead, crumbs, actions = '', cls = '', art = '' }) => `
   <section class="phead ${cls}">
     <div class="beam" aria-hidden="true"></div>
     <div class="phead__shade" aria-hidden="true"></div>
     <div class="ghostword" aria-hidden="true"><span data-drift data-fit>ORYQEN<br class="gbr"> STUDIOS</span></div>
-    <canvas class="gl" data-gl="ring" aria-hidden="true"></canvas>
+    ${art || '<canvas class="gl" data-gl="ring" aria-hidden="true"></canvas>'}
     <div class="wrap">
       ${crumbs ? `<nav class="crumbs" aria-label="Breadcrumb" data-reveal>${crumbs.map(([l, h]) => (h ? `<a href="${h}">${esc(l)}</a>` : `<span aria-current="page">${esc(l)}</span>`)).join('<i>/</i>')}</nav>` : ''}
       ${eyebrow ? `<p class="eyebrow" data-reveal>${esc(eyebrow)}</p>` : ''}
@@ -610,7 +610,7 @@ function buildProcess() {
 /* ---------- ABOUT ---------- */
 function buildAbout() {
   const body = `
-  ${phead({ eyebrow: 'About us', title: 'Clear thinking. *Considered design.*', lead: 'The website and digital-experience division of Oryqen Labs.' })}
+  ${phead({ art: `<div class="about-fig" aria-hidden="true"><canvas data-about-fig data-dot="1.7" data-turn="0.3"></canvas><p class="about-fig__cap"><b data-about-cap>Who we are</b><span><i class="is-on"></i><i></i><i></i></span></p></div>`, cls: 'phead--about', eyebrow: 'About us', title: 'Clear thinking. *Considered design.*', lead: 'The website and digital-experience division of Oryqen Labs.' })}
   <section class="section section--flush statement">
     <div class="wrap">
       <p class="eyebrow" data-reveal>Our mission</p>

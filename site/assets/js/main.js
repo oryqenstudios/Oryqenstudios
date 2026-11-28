@@ -78,12 +78,18 @@
 
   /* ---------- particle figure: a cloud of points that re-forms into simple pictograms ----------
      Each shape is drawn off-screen as an ordinary line drawing, and the particles' targets are sampled from it. */
-  function particleFigure(canvas, names) {
-    var ctx = canvas.getContext('2d'), S = 220, N = window.innerWidth < 800 ? 1500 : 2800;
+  function particleFigure(canvas, names, count) {
+    var turn = parseFloat(canvas.getAttribute('data-turn')) || 1; // how far the figure swings from side to side
+    var dot = parseFloat(canvas.getAttribute('data-dot')) || 1; // particle size multiplier
+    var ctx = canvas.getContext('2d'), S = 220, N = Math.round((count || 2800) * (window.innerWidth < 800 ? 0.55 : 1));
     var drawings = {
       eye: function (c) { c.lineWidth = 12; c.beginPath(); c.moveTo(18, 110); c.quadraticCurveTo(110, 22, 202, 110); c.quadraticCurveTo(110, 198, 18, 110); c.stroke(); c.beginPath(); c.arc(110, 110, 34, 0, 7); c.stroke(); c.beginPath(); c.arc(110, 110, 13, 0, 7); c.fill(); },
       search: function (c) { c.lineWidth = 15; c.beginPath(); c.arc(94, 94, 58, 0, 7); c.stroke(); c.lineWidth = 22; c.beginPath(); c.moveTo(140, 140); c.lineTo(196, 196); c.stroke(); },
       phone: function (c) { c.lineWidth = 12; c.beginPath(); c.moveTo(78, 16); c.lineTo(142, 16); c.quadraticCurveTo(160, 16, 160, 34); c.lineTo(160, 186); c.quadraticCurveTo(160, 204, 142, 204); c.lineTo(78, 204); c.quadraticCurveTo(60, 204, 60, 186); c.lineTo(60, 34); c.quadraticCurveTo(60, 16, 78, 16); c.stroke(); c.fillRect(82, 46, 56, 9); c.fillRect(82, 66, 38, 9); c.lineWidth = 6; c.strokeRect(84, 92, 52, 54); c.beginPath(); c.arc(110, 178, 7, 0, 7); c.fill(); },
+      // about page: the studio's dot-ring mark, a map pin for Singapore, and a browser window for what we make
+      mark: function (c) { for (var i = 0; i < 12; i++) { var a = (57 + i * 30.3) * Math.PI / 180, R = i === 0 ? 92 : 74; c.beginPath(); c.arc(110 + Math.cos(a) * R, 114 - Math.sin(a) * R, 15 - i * 0.95, 0, 7); c.fill(); } },
+      pin: function (c) { c.lineWidth = 14; c.beginPath(); c.arc(110, 84, 58, Math.PI * 0.8, Math.PI * 0.2); c.lineTo(110, 206); c.closePath(); c.stroke(); c.beginPath(); c.arc(110, 84, 20, 0, 7); c.fill(); },
+      window: function (c) { c.lineWidth = 11; c.strokeRect(16, 40, 188, 144); c.beginPath(); c.moveTo(16, 74); c.lineTo(204, 74); c.stroke(); [36, 54, 72].forEach(function (x) { c.beginPath(); c.arc(x, 57, 5, 0, 7); c.fill(); }); c.fillRect(36, 96, 74, 12); c.fillRect(36, 118, 52, 12); c.fillRect(36, 150, 44, 16); c.lineWidth = 7; c.strokeRect(128, 96, 58, 70); },
       key: function (c) { c.lineWidth = 15; c.beginPath(); c.arc(66, 110, 42, 0, 7); c.stroke(); c.lineWidth = 16; c.beginPath(); c.moveTo(108, 110); c.lineTo(204, 110); c.moveTo(168, 110); c.lineTo(168, 146); c.moveTo(198, 110); c.lineTo(198, 138); c.stroke(); }
     };
     function sample(name) {
@@ -107,14 +113,14 @@
     window.addEventListener('pointermove', function (e) { mx = (e.clientX / window.innerWidth - 0.5) * 0.9; }, { passive: true });
     function frame(now) {
       raf = 0;
-      var t = (now - t0) / 1000, tg = shapes[target], ang = Math.sin(t * 0.5) * 0.45 + mx, ca = Math.cos(ang), sa = Math.sin(ang), size = Math.min(W, H) * 0.86;
+      var t = (now - t0) / 1000, tg = shapes[target], ang = (Math.sin(t * 0.5) * 0.45 + mx) * turn, ca = Math.cos(ang), sa = Math.sin(ang), size = Math.min(W, H) * 0.86;
       ctx.clearRect(0, 0, W, H);
       for (var i = 0; i < N; i++) {
         var k = 0.045 + sd[i] * 0.06;
         px[i] += (tg[i * 2] - px[i]) * k; py[i] += (tg[i * 2 + 1] - py[i]) * k;
         var wob = Math.sin(t * 1.4 + sd[i] * 40) * 0.004;
         var x = (px[i] + wob) * ca + pz[i] * sa, z = -(px[i]) * sa + pz[i] * ca, p = 1 / (1 - z * 0.7);
-        var a = Math.max(0.12, Math.min(1, 0.55 + z * 1.6)) * (0.5 + sd[i] * 0.5), r = (0.7 + sd[i] * 1.1) * dpr * p;
+        var a = Math.max(0.12, Math.min(1, 0.55 + z * 1.6)) * (0.5 + sd[i] * 0.5), r = (0.7 + sd[i] * 1.1) * dpr * p * dot;
         ctx.fillStyle = sd[i] > 0.8 ? 'rgba(255,255,255,' + a + ')' : 'rgba(198,190,255,' + a + ')';
         ctx.fillRect(W / 2 + x * size * p - r / 2, H / 2 + (py[i] + wob) * size * p - r / 2, r, r);
       }
@@ -800,6 +806,26 @@
     f.addEventListener('submit', function (e) { e.preventDefault(); });
     update(false);
   });
+
+  /* ---------- about page header: particles form who we are, where we are and what we make ---------- */
+  var aboutFig = $('[data-about-fig]');
+  if (aboutFig && motion) {
+    var aboutShapes = ['mark', 'pin', 'window'], aboutCaps = ['Who we are', 'Based in Singapore', 'What we make'];
+    var fig = particleFigure(aboutFig, aboutShapes, 9000), aboutI = 0, aboutCap = $('[data-about-cap]'), aboutDots = $$('.about-fig__cap i');
+    var aboutGo = function (i) {
+      aboutI = (i + aboutShapes.length) % aboutShapes.length;
+      fig.go(aboutI);
+      if (aboutCap) { aboutCap.textContent = aboutCaps[aboutI]; gsap.fromTo(aboutCap, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6 }); }
+      aboutDots.forEach(function (d, k) { d.classList.toggle('is-on', k === aboutI); });
+    };
+    var aboutTimer = setInterval(function () { if (!document.hidden) aboutGo(aboutI + 1); }, 4200);
+    // clicking the header moves to the next figure straight away
+    aboutFig.closest('.phead').addEventListener('click', function (e) {
+      if (e.target.closest('a, button')) return;
+      clearInterval(aboutTimer); aboutGo(aboutI + 1);
+      aboutTimer = setInterval(function () { if (!document.hidden) aboutGo(aboutI + 1); }, 4200);
+    });
+  }
 
   /* ---------- Singapore clock ---------- */
   var clock = $('[data-clock]');
