@@ -77,7 +77,7 @@ const pcard = (p, variant = 'grid') => `
     </a>
   </article>`;
 
-const cta = (title = 'Ready to build a *clearer* digital presence?', text = 'Tell us about your business, goals and website requirements. We’ll help you identify the right direction for your project.') => `
+const cta = (title = 'Ready for a *clearer* digital presence?', text = 'Share your business, your goals and your requirements. We will recommend the right direction for your project.') => `
   <section class="cta" data-scene="mark">
     <div class="cta__glow" aria-hidden="true"></div>
     <div class="wrap">
@@ -265,8 +265,8 @@ function buildHome() {
   <section class="section statement" data-scene="tunnel">
     <div class="wrap statement__grid">
       <div>
-        <p class="eyebrow" data-reveal>About ORYQEN STUDIOS</p>
-        <p class="statement__text" data-scrub>The website design and digital-experience division of Oryqen Labs. We combine thoughtful planning, professional design, responsive development and careful testing to support real business objectives.</p>
+        <p class="eyebrow" data-reveal>01 · The studio</p>
+        <p class="statement__text" data-scrub>The website and digital-experience division of Oryqen Labs. Every project moves through considered planning, precise design, responsive development and rigorous testing, in service of a clear business objective.</p>
         <div data-reveal>${linkArrow('More about us', '/about/')}</div>
       </div>
       <figure class="statement__media" data-clip>
@@ -277,7 +277,7 @@ function buildHome() {
 
   <section class="section" id="services" data-scene="orbit">
     <div class="wrap">
-      ${sectionHead('Services', 'What we *do*', 'Website design and development, with specialised offerings for industries where presentation matters most.')}
+      ${sectionHead('02 · Services', 'What we *do*', 'Website design and development for Singapore businesses, with dedicated offerings for the industries where presentation carries the most weight.')}
       <div class="svc-list" data-stagger>
         ${c.services.map((s, i) => `
         <a class="svc" href="/${s.slug}/">
@@ -294,11 +294,11 @@ function buildHome() {
     <div class="hwork__pin">
       <div class="wrap hwork__head">
         <div>
-          <p class="eyebrow" data-reveal>Featured work</p>
+          <p class="eyebrow" data-reveal>03 · Selected work</p>
           <h2 class="h2" data-split>Selected <em>projects</em></h2>
         </div>
         <div class="hwork__side" data-reveal>
-          <p>A selection of internal work and independent website concepts across different industries.</p>
+          <p>Internal work and independent website concepts, across industries.</p>
           ${linkArrow('View all projects', '/portfolio/')}
         </div>
       </div>
@@ -314,7 +314,7 @@ function buildHome() {
 
   <section class="section" data-scene="side">
     <div class="wrap">
-      ${sectionHead('Why it matters', 'Why businesses need a *professional* website')}
+      ${sectionHead('04 · Rationale', 'Why a professional website *matters*')}
       <div class="tiles tiles--4" data-stagger>
         ${c.home.whyMatters.map(([h, p], i) => `<article class="tile"><span class="num">${pad(i + 1)}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('')}
       </div>
@@ -323,7 +323,7 @@ function buildHome() {
 
   <section class="section section--tight">
     <div class="wrap">
-      ${sectionHead('Industries', 'Industries we *serve*')}
+      ${sectionHead('05 · Sectors', 'Industries we *serve*')}
       <ul class="rows" data-stagger>
         ${c.home.industries.map(([h, p], i) => `<li class="row"><span class="num">${pad(i + 1)}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}
       </ul>
@@ -333,8 +333,8 @@ function buildHome() {
   <section class="section process" id="process" data-scene="helix">
     <div class="wrap process__grid">
       <div class="process__sticky">
-        <p class="eyebrow" data-reveal>Process</p>
-        <h2 class="h2" data-split>Our website development <em>process</em></h2>
+        <p class="eyebrow" data-reveal>06 · Method</p>
+        <h2 class="h2" data-split>A defined process, <em>start to finish</em></h2>
         <div class="process__count" aria-hidden="true"><b data-step-num>01</b><span>/ ${pad(c.processSteps.length)}</span></div>
         <div data-reveal>${linkArrow('Read the full process', '/our-process/')}</div>
       </div>
@@ -347,7 +347,7 @@ function buildHome() {
 
   <section class="section" data-scene="side">
     <div class="wrap">
-      ${sectionHead('Why ORYQEN STUDIOS', 'Why choose *ORYQEN STUDIOS*')}
+      ${sectionHead('07 · Assurance', 'Why *ORYQEN STUDIOS*')}
       <div class="tiles tiles--3" data-stagger>
         ${c.home.whyChoose.map(([h, p], i) => `<article class="tile"><span class="num">${pad(i + 1)}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('')}
       </div>
@@ -356,7 +356,7 @@ function buildHome() {
 
   <section class="section section--tight">
     <div class="wrap split">
-      ${sectionHead('FAQ', 'Frequently asked *questions*', '', `<div data-reveal>${linkArrow('All FAQs', '/faq/')}</div>`)}
+      ${sectionHead('08 · Questions', 'Frequently asked *questions*', '', `<div data-reveal>${linkArrow('All FAQs', '/faq/')}</div>`)}
       ${faqList(c.home.faqs)}
     </div>
   </section>
@@ -378,7 +378,7 @@ function buildHome() {
 /* ---------- PORTFOLIO ---------- */
 function buildPortfolio() {
   const body = `
-  ${phead({ eyebrow: 'Our work', title: 'Thoughtful design, *in practice.*', lead: 'A selection of internal work and independent website concepts across different industries.' })}
+  ${phead({ eyebrow: 'Our work', title: 'Thoughtful design, *in practice.*', lead: 'Internal work and independent website concepts, across industries.' })}
   <section class="section section--flush">
     <div class="wrap">
       <div class="filters" role="group" aria-label="Filter projects" data-filters>
@@ -485,7 +485,7 @@ function buildServices() {
     </section>
     <section class="section">
       <div class="wrap">
-        ${sectionHead('Workflow', 'How the project *runs*', 'A structured six-stage process keeps scope, feedback and timelines clear.')}
+        ${sectionHead('Workflow', 'How the project *runs*', 'A structured six-stage process keeps scope, feedback and timelines clear at every point.')}
         ${stepsCompact()}
         <div class="after" data-reveal>${linkArrow('Read about our full process', '/our-process/')}</div>
       </div>
@@ -510,7 +510,7 @@ function buildServices() {
 /* ---------- PROCESS ---------- */
 function buildProcess() {
   const body = `
-  ${phead({ eyebrow: 'Our process', title: 'A clear path from first call *to launch*', lead: 'Six stages, each with defined inputs and deliverables, so you always know what happens next.' })}
+  ${phead({ eyebrow: 'Our process', title: 'A clear path from first call *to launch*', lead: 'Six stages, each with defined inputs and deliverables. You always know what happens next.' })}
   <section class="section section--flush">
     <div class="wrap">
       <nav class="stagenav" aria-label="Process stages" data-stagenav>
@@ -530,14 +530,14 @@ function buildProcess() {
       </ol>
     </div>
   </section>
-  ${cta('Ready for *stage one?*', 'Book a discovery consultation and tell us about your business.')}`;
+  ${cta('Ready for *stage one?*', 'Book a discovery consultation and introduce your business.')}`;
   page({ url: '/our-process/', title: 'Our Website Development Process | ORYQEN STUDIOS', desc: 'Six stages, each with defined inputs and deliverables, so you always know what happens next.', body });
 }
 
 /* ---------- ABOUT ---------- */
 function buildAbout() {
   const body = `
-  ${phead({ eyebrow: 'About us', title: 'Clear thinking. *Considered design.*', lead: 'ORYQEN STUDIOS is the creative website and digital-experience division of Oryqen Labs.' })}
+  ${phead({ eyebrow: 'About us', title: 'Clear thinking. *Considered design.*', lead: 'The website and digital-experience division of Oryqen Labs.' })}
   <section class="section section--flush statement">
     <div class="wrap">
       <p class="eyebrow" data-reveal>Our mission</p>
@@ -576,12 +576,12 @@ function buildContact() {
   const opts = (arr, ph) => `<option value="">${ph}</option>` + arr.map((x) => `<option>${esc(x)}</option>`).join('');
   const chipField = (label, name, arr) => `<fieldset class="field field--full field--chips"><legend>${esc(label)}</legend><div class="chipset">${arr.map((x) => `<label class="chip"><input type="radio" name="${name}" value="${esc(x)}" required><span>${esc(x)}</span></label>`).join('')}</div></fieldset>`;
   const body = `
-  ${phead({ eyebrow: 'Contact', title: 'Tell us about *your project*', lead: 'Share a few details and we’ll reply with next steps. Fields marked optional can be left blank.', cls: 'phead--short' })}
+  ${phead({ eyebrow: 'Contact', title: 'Tell us about *your project*', lead: 'Share a few details and we will reply with next steps. Optional fields can be left blank.', cls: 'phead--short' })}
   <section class="section section--flush">
     <div class="wrap contact">
       <aside class="contact__side" data-stagger>
-        <div class="tile"><h3>What happens next</h3><p>We review your enquiry and get back to you to arrange a discovery consultation.</p></div>
-        <div class="tile"><h3>Before you start</h3><p>It helps to have examples of websites you like and a rough idea of the pages you need.</p></div>
+        <div class="tile"><h3>What happens next</h3><p>We review your enquiry and reply to arrange a discovery consultation.</p></div>
+        <div class="tile"><h3>Before you start</h3><p>It helps to have examples of websites you admire and a rough idea of the pages you need.</p></div>
         <div class="tile"><h3>WhatsApp</h3><p>Message us directly instead of using the form.</p><p><a class="link-arrow" href="${site.whatsapp}" target="_blank" rel="noopener"><span>${site.phoneDisplay}</span>${arrowUR}</a></p></div>
         <div class="tile"><h3>Email</h3><p><a class="link-arrow" href="mailto:${site.email}"><span>${site.email}</span>${arrowUR}</a></p></div>
       </aside>
@@ -617,7 +617,7 @@ function buildContact() {
 function buildFaq() {
   const all = c.faqGroups.flatMap((g) => g.items);
   const body = `
-  ${phead({ eyebrow: 'FAQ', title: 'Frequently asked *questions*', lead: 'Direct answers about working with ORYQEN STUDIOS and building a business website in Singapore.', cls: 'phead--short' })}
+  ${phead({ eyebrow: 'FAQ', title: 'Frequently asked *questions*', lead: 'Direct answers on working with ORYQEN STUDIOS and building a business website in Singapore.', cls: 'phead--short' })}
   <section class="section section--flush">
     <div class="wrap">
       <label class="search" data-reveal><span class="eyebrow">Search the questions</span><input type="search" id="faq-search" placeholder="Try “cost”, “SEO” or “mobile”" autocomplete="off" data-faq-search></label>
@@ -627,7 +627,7 @@ function buildFaq() {
       ${c.faqGroups.map((g, i) => `<div class="split"><header class="shead"><p class="eyebrow" data-reveal>${pad(i + 1)}</p><h2 class="h3" data-split>${esc(g.title)}</h2></header>${faqList(g.items)}</div>`).join('')}
     </div>
   </section>
-  ${cta('Still have *a question?*', 'Send us a message and we’ll get back to you.')}`;
+  ${cta('Still have *a question?*', 'Send us a message and we will reply directly.')}`;
   page({ url: '/faq/', title: 'FAQ | ORYQEN STUDIOS', desc: 'Direct answers about working with ORYQEN STUDIOS and building a business website in Singapore.', body, ld: faqLd(all) });
 }
 
@@ -636,7 +636,7 @@ function buildPricing() {
   const p = c.pricing;
   const mark = (v) => (v ? '<span class="yes" aria-label="Included">●</span>' : '<span class="no" aria-label="Not included">—</span>');
   const body = `
-  ${phead({ eyebrow: 'Pricing & packages', title: 'Website packages for *every stage* of business', lead: 'Three starting points, each scoped to your requirements. Request a quote and we’ll recommend the right fit.', cls: 'phead--short' })}
+  ${phead({ eyebrow: 'Pricing & packages', title: 'Website packages for *every stage* of business', lead: 'Three starting points, each scoped to your requirements. Request a quotation and we will recommend the right fit.', cls: 'phead--short' })}
   <section class="section section--flush">
     <div class="wrap">
       <div class="plans" data-stagger>
@@ -715,7 +715,7 @@ function buildPricing() {
 function buildInsights() {
   const cats = ['All', 'Website Design', 'Business Growth', 'Search Foundations', 'Digital Presence', 'Industry Insights', 'Website Maintenance'];
   const body = `
-  ${phead({ eyebrow: 'Insights', title: 'Guides for building a *better online presence*', lead: 'Straightforward answers to the questions Singapore businesses ask about websites, search and digital presence.', cls: 'phead--short' })}
+  ${phead({ eyebrow: 'Insights', title: 'Guides for building a *better online presence*', lead: 'Clear answers to the questions Singapore businesses ask about websites, search and digital presence.', cls: 'phead--short' })}
   <section class="section section--flush">
     <div class="wrap">
       <div class="filters" role="group" aria-label="Filter articles" data-filters>
