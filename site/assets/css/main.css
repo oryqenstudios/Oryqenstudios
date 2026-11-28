@@ -839,3 +839,60 @@ legend { padding: 0; font: 500 0.7rem var(--mono); letter-spacing: 0.12em; text-
 .no-motion .desk, html:not(.js) .desk { width: 100%; aspect-ratio: auto; transform: none; }
 .no-motion .book, html:not(.js) .book { position: relative; inset: auto; }
 .no-motion .cover, .no-motion .desk__light, .no-motion .prop, .no-motion .book__shadow, html:not(.js) .cover, html:not(.js) .desk__light, html:not(.js) .prop, html:not(.js) .book__shadow { display: none; }
+
+/* ---------- "why it matters": a morphing particle figure beside a deck of cards that advances on scroll ---------- */
+.why { position: relative; border-block: 1px solid var(--line); background: rgba(5, 5, 6, 0.9); }
+.why__pin { min-height: 100svh; display: grid; align-items: center; padding: calc(var(--nav-h) + 10px) 0 28px; overflow: hidden; }
+.why__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(20px, 4vw, 64px); align-items: center; }
+.why__art { position: relative; aspect-ratio: 1; width: min(100%, 56vh); justify-self: center; }
+.why__art::before { content: ''; position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, rgba(var(--glow), 0.5), rgba(var(--glow), 0.12) 52%, transparent 72%); }
+.why__art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.why__main { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(18px, 3vh, 34px); }
+.why__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; }
+.why__head .eyebrow { margin-bottom: 12px; }
+.why__note { max-width: 30ch; font-size: 0.85rem; line-height: 1.5; color: var(--muted); text-align: right; }
+.why__cards { --gap: 14px; --w: clamp(190px, 16vw, 250px); --wa: clamp(300px, 27vw, 430px); display: flex; gap: var(--gap); height: clamp(300px, 48vh, 440px); }
+.wcard { position: relative; flex: none; width: var(--w); display: flex; flex-direction: column; justify-content: space-between; padding: 18px; overflow: hidden; border: 1px solid var(--line-2); border-radius: 12px; background: #0b0b10; cursor: pointer;
+  transition: width 0.75s var(--ease), background 0.6s, border-color 0.6s, opacity 0.5s, margin 0.75s var(--ease), padding 0.75s var(--ease); }
+.wcard::after { content: ''; position: absolute; right: 0; bottom: 0; width: 62%; height: 46%; pointer-events: none; background-image: radial-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1.4px); background-size: 9px 9px; -webkit-mask-image: linear-gradient(315deg, #000, transparent 62%); mask-image: linear-gradient(315deg, #000, transparent 62%); transition: opacity 0.5s; }
+.wcard header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.wcard header .ico { width: 18px; height: 18px; flex: none; opacity: 0.7; transition: transform 0.5s var(--ease); }
+.wcard:hover header .ico { transform: translate(2px, -2px); }
+.wcard__no { font-size: 0.95rem; font-weight: 500; letter-spacing: 0.04em; }
+.wcard h3 { display: none; font-size: clamp(1.15rem, 1.5vw, 1.45rem); font-weight: 500; letter-spacing: -0.015em; line-height: 1.2; }
+.wcard__name { position: relative; font-size: 0.9rem; font-weight: 500; white-space: nowrap; }
+.wcard__body { position: absolute; left: 18px; top: 74px; bottom: 18px; width: calc(var(--wa) - 38px); display: flex; flex-direction: column; justify-content: space-between; gap: 16px; opacity: 0; visibility: hidden; transition: opacity 0.4s; }
+.wcard__body p { font-size: clamp(0.9rem, 1.05vw, 1.02rem); line-height: 1.55; color: rgba(255, 255, 255, 0.88); }
+.wcard__list span { display: block; margin-bottom: 10px; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+.wcard__list ul { display: grid; gap: 6px; }
+.wcard__list li { position: relative; padding-left: 16px; font-size: 0.86rem; color: #fff; }
+.wcard__list li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: #fff; opacity: 0.8; }
+.wcard.is-active { width: var(--wa); background: linear-gradient(160deg, #6658ee, #4a3fc6); border-color: transparent; cursor: default; box-shadow: 0 30px 70px -34px rgba(var(--glow), 0.9); }
+.wcard.is-active::after { opacity: 0.35; }
+.wcard.is-active .wcard__no, .wcard.is-active .wcard__name { display: none; }
+.wcard.is-active h3 { display: block; }
+.wcard.is-active .wcard__body { opacity: 1; visibility: visible; transition: opacity 0.6s 0.25s; }
+.wcard.is-past { width: 0; padding-inline: 0; margin-right: calc(var(--gap) * -1); border-width: 0; opacity: 0; pointer-events: none; }
+.why__foot { display: flex; align-items: center; gap: 20px; font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+.why__foot b { color: var(--text); font-weight: 500; }
+.why__foot .hwork__bar { display: block; flex: 1; margin: 0 76px 0 0; }
+@media (max-width: 900px) {
+  .why__pin { padding: calc(var(--nav-h) + 4px) 0 18px; align-items: start; }
+  .why__grid { grid-template-columns: 1fr; gap: 6px; }
+  .why__art { width: min(62vw, 30vh); }
+  .why__head { flex-direction: column; align-items: flex-start; gap: 0; }
+  .why__note { display: none; }
+  .why__cards { --w: 34vw; --wa: min(76vw, 340px); --gap: 10px; height: clamp(280px, 40vh, 380px); }
+  .wcard { padding: 14px; }
+  .wcard__body { left: 14px; bottom: 14px; top: 64px; width: calc(var(--wa) - 30px); }
+  .wcard__name { white-space: normal; font-size: 0.8rem; }
+}
+/* without animation every card is simply shown open */
+.no-motion .why__pin, html:not(.js) .why__pin { min-height: 0; padding-block: clamp(64px, 10vw, 120px); }
+.no-motion .why__grid, html:not(.js) .why__grid { grid-template-columns: 1fr; }
+.no-motion .why__art, .no-motion .why__foot, html:not(.js) .why__art, html:not(.js) .why__foot { display: none; }
+.no-motion .why__cards, html:not(.js) .why__cards { height: auto; flex-wrap: wrap; }
+.no-motion .wcard, html:not(.js) .wcard { width: min(100%, 340px); background: #0b0b10; border: 1px solid var(--line-2); cursor: default; min-height: 300px; }
+.no-motion .wcard h3, html:not(.js) .wcard h3 { display: block; }
+.no-motion .wcard__no, .no-motion .wcard__name, html:not(.js) .wcard__no, html:not(.js) .wcard__name { display: none; }
+.no-motion .wcard__body, html:not(.js) .wcard__body { position: static; width: auto; opacity: 1; visibility: visible; margin-top: 18px; }

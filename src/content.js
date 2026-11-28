@@ -308,11 +308,12 @@ const offerings = [
 ];
 
 const home = {
+  // [title, text, particle shape (eye | search | phone | key), how we address it]
   whyMatters: [
-    ['First impressions', 'Customers assess your credibility online, often before they make contact.'],
-    ['Discoverability', 'Clear structure helps visitors and search engines understand exactly what you offer.'],
-    ['Mobile first', 'Most local searches happen on a phone. Your website has to perform there first.'],
-    ['A channel you own', 'Unlike social feeds and listing apps, your website is entirely under your control.'],
+    ['First impressions', 'Customers assess your credibility online, often before they make contact.', 'eye', ['Clear visual hierarchy', 'Consistent branding', 'Fast-loading pages']],
+    ['Discoverability', 'Clear structure helps visitors and search engines understand exactly what you offer.', 'search', ['Descriptive headings', 'Metadata and structured data', 'Sitemap and clean page addresses']],
+    ['Mobile first', 'Most local searches happen on a phone. Your website has to perform there first.', 'phone', ['Designed for the phone first', 'Tap-friendly navigation', 'Tested on phones, tablets and desktops']],
+    ['A channel you own', 'Unlike social feeds and listing apps, your website is entirely under your control.', 'key', ['Your own domain', 'Your content, your way', 'Enquiries that come straight to you']],
   ],
   industries: [
     ['Restaurants & F&B', 'Cafés, restaurants, bakeries and food brands.'],

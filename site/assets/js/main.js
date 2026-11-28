@@ -73,6 +73,63 @@
     });
   }
 
+  /* ---------- particle figure: a cloud of points that re-forms into simple pictograms ----------
+     Each shape is drawn off-screen as an ordinary line drawing, and the particles' targets are sampled from it. */
+  function particleFigure(canvas, names) {
+    var ctx = canvas.getContext('2d'), S = 220, N = window.innerWidth < 800 ? 1500 : 2800;
+    var drawings = {
+      eye: function (c) { c.lineWidth = 12; c.beginPath(); c.moveTo(18, 110); c.quadraticCurveTo(110, 22, 202, 110); c.quadraticCurveTo(110, 198, 18, 110); c.stroke(); c.beginPath(); c.arc(110, 110, 34, 0, 7); c.stroke(); c.beginPath(); c.arc(110, 110, 13, 0, 7); c.fill(); },
+      search: function (c) { c.lineWidth = 15; c.beginPath(); c.arc(94, 94, 58, 0, 7); c.stroke(); c.lineWidth = 22; c.beginPath(); c.moveTo(140, 140); c.lineTo(196, 196); c.stroke(); },
+      phone: function (c) { c.lineWidth = 12; c.beginPath(); c.moveTo(78, 16); c.lineTo(142, 16); c.quadraticCurveTo(160, 16, 160, 34); c.lineTo(160, 186); c.quadraticCurveTo(160, 204, 142, 204); c.lineTo(78, 204); c.quadraticCurveTo(60, 204, 60, 186); c.lineTo(60, 34); c.quadraticCurveTo(60, 16, 78, 16); c.stroke(); c.fillRect(82, 46, 56, 9); c.fillRect(82, 66, 38, 9); c.lineWidth = 6; c.strokeRect(84, 92, 52, 54); c.beginPath(); c.arc(110, 178, 7, 0, 7); c.fill(); },
+      key: function (c) { c.lineWidth = 15; c.beginPath(); c.arc(66, 110, 42, 0, 7); c.stroke(); c.lineWidth = 16; c.beginPath(); c.moveTo(108, 110); c.lineTo(204, 110); c.moveTo(168, 110); c.lineTo(168, 146); c.moveTo(198, 110); c.lineTo(198, 138); c.stroke(); }
+    };
+    function sample(name) {
+      var off = document.createElement('canvas'); off.width = off.height = S;
+      var c = off.getContext('2d'); c.fillStyle = c.strokeStyle = '#fff'; c.lineCap = c.lineJoin = 'round';
+      (drawings[name] || drawings.eye)(c);
+      var data = c.getImageData(0, 0, S, S).data, hits = [], out = new Float32Array(N * 2);
+      for (var y = 0; y < S; y++) for (var x = 0; x < S; x++) if (data[(y * S + x) * 4 + 3] > 110) hits.push(x, y);
+      for (var i = 0; i < N; i++) {
+        var k = hits.length ? (Math.floor(Math.random() * (hits.length / 2)) * 2) : 0;
+        out[i * 2] = ((hits[k] || S / 2) + Math.random() - 0.5) / S - 0.5;
+        out[i * 2 + 1] = ((hits[k + 1] || S / 2) + Math.random() - 0.5) / S - 0.5;
+      }
+      return out;
+    }
+    var shapes = names.map(sample), target = 0;
+    var px = new Float32Array(N), py = new Float32Array(N), pz = new Float32Array(N), sd = new Float32Array(N);
+    for (var i = 0; i < N; i++) { px[i] = (Math.random() - 0.5) * 1.6; py[i] = (Math.random() - 0.5) * 1.6; pz[i] = (Math.random() - 0.5) * 0.22; sd[i] = Math.random(); }
+    var W = 0, H = 0, dpr = 1, visible = false, raf = 0, t0 = performance.now(), mx = 0;
+    function resize() { dpr = Math.min(window.devicePixelRatio || 1, 2); var r = canvas.getBoundingClientRect(); W = canvas.width = Math.max(1, Math.round(r.width * dpr)); H = canvas.height = Math.max(1, Math.round(r.height * dpr)); }
+    window.addEventListener('pointermove', function (e) { mx = (e.clientX / window.innerWidth - 0.5) * 0.9; }, { passive: true });
+    function frame(now) {
+      raf = 0;
+      var t = (now - t0) / 1000, tg = shapes[target], ang = Math.sin(t * 0.5) * 0.45 + mx, ca = Math.cos(ang), sa = Math.sin(ang), size = Math.min(W, H) * 0.86;
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < N; i++) {
+        var k = 0.045 + sd[i] * 0.06;
+        px[i] += (tg[i * 2] - px[i]) * k; py[i] += (tg[i * 2 + 1] - py[i]) * k;
+        var wob = Math.sin(t * 1.4 + sd[i] * 40) * 0.004;
+        var x = (px[i] + wob) * ca + pz[i] * sa, z = -(px[i]) * sa + pz[i] * ca, p = 1 / (1 - z * 0.7);
+        var a = Math.max(0.12, Math.min(1, 0.55 + z * 1.6)) * (0.5 + sd[i] * 0.5), r = (0.7 + sd[i] * 1.1) * dpr * p;
+        ctx.fillStyle = sd[i] > 0.8 ? 'rgba(255,255,255,' + a + ')' : 'rgba(198,190,255,' + a + ')';
+        ctx.fillRect(W / 2 + x * size * p - r / 2, H / 2 + (py[i] + wob) * size * p - r / 2, r, r);
+      }
+      if (visible && !document.hidden) raf = requestAnimationFrame(frame);
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+    resize(); window.addEventListener('resize', function () { resize(); kick(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) { resize(); kick(); } }).observe(canvas);
+    else { visible = true; kick(); }
+    return {
+      go: function (i) {
+        if (i === target) return; target = i;
+        for (var j = 0; j < N; j++) { px[j] += (Math.random() - 0.5) * 0.5; py[j] += (Math.random() - 0.5) * 0.5; } // scatter, then re-form
+        kick();
+      }
+    };
+  }
+
   /* ---------- scroll + reveal animations ---------- */
   function initAnimations() {
     // headings: words rise out of a mask
@@ -238,6 +295,38 @@
             .to(s, { '--dark': 0, duration: 0.5, ease: 'sine.out' }, i + 0.5);                  // …and clears as it lands
         });
         tl.to({}, { duration: 0.35 }); // a short hold on the last spread before the page moves on
+      });
+    });
+
+    // "why it matters": the section pins; scrolling advances the deck and the particle figure takes the active card's shape
+    $$('[data-why]').forEach(function (sec) {
+      var pin = $('.why__pin', sec), cards = $$('.wcard', sec), n = cards.length;
+      var bar = $('[data-why-bar]', sec), count = $('[data-why-count]', sec), canvas = $('[data-why-canvas]', sec);
+      if (!n) return;
+      var art = canvas ? particleFigure(canvas, cards.map(function (c) { return c.getAttribute('data-shape'); })) : null;
+      var cur = -1;
+      function show(i) {
+        if (i === cur) return; cur = i;
+        cards.forEach(function (c, k) { c.classList.toggle('is-past', k < i); c.classList.toggle('is-active', k === i); });
+        if (count) count.textContent = String(i + 1).padStart(2, '0');
+        if (art) art.go(i);
+      }
+      show(0);
+      var st = ScrollTrigger.create({
+        trigger: sec, pin: pin, start: 'top top', anticipatePin: 1, invalidateOnRefresh: true,
+        end: function () { return '+=' + Math.round(n * window.innerHeight * 0.62); },
+        onUpdate: function (self) {
+          if (bar) bar.style.transform = 'scaleX(' + self.progress + ')';
+          show(Math.min(n - 1, Math.floor(self.progress * n * 0.999)));
+        }
+      });
+      // clicking a waiting card scrolls straight to it
+      cards.forEach(function (c, i) {
+        c.addEventListener('click', function () {
+          if (i === cur) return;
+          var y = st.start + (st.end - st.start) * ((i + 0.5) / n);
+          if (lenis) lenis.scrollTo(y, { duration: 1 }); else window.scrollTo({ top: y, behavior: 'smooth' });
+        });
       });
     });
 

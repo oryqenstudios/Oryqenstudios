@@ -355,11 +355,31 @@ function buildHome() {
     </div>
   </section>
 
-  <section class="section" data-scene="side">
-    <div class="wrap">
-      ${sectionHead('04 · Rationale', 'Why a professional website *matters*')}
-      <div class="tiles tiles--4" data-stagger>
-        ${c.home.whyMatters.map(([h, p], i) => `<article class="tile"><span class="num">${pad(i + 1)}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('')}
+  <section class="why" data-why data-scene="backdrop">
+    <div class="why__pin">
+      <div class="wrap why__grid">
+        <div class="why__art" aria-hidden="true"><canvas data-why-canvas></canvas></div>
+        <div class="why__main">
+          <header class="why__head">
+            <div>
+              <p class="eyebrow" data-reveal>04 · Rationale</p>
+              <h2 class="h3" data-split>Why a professional website <em>matters</em></h2>
+            </div>
+            <p class="why__note" data-reveal>Four reasons a business website earns its place, and how we address each one.</p>
+          </header>
+          <div class="why__cards" data-why-cards>
+            ${c.home.whyMatters.map(([h, p, shape, points], i) => `
+            <article class="wcard${i === 0 ? ' is-active' : ''}" data-shape="${shape}" data-cursor="Open">
+              <header><span class="wcard__no">${pad(i + 1)}</span><h3>${esc(h)}</h3>${arrowUR}</header>
+              <div class="wcard__body">
+                <p>${esc(p)}</p>
+                <div class="wcard__list"><span>How we address it</span><ul>${points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+              </div>
+              <span class="wcard__name">${esc(h)}</span>
+            </article>`).join('')}
+          </div>
+          <div class="why__foot" aria-hidden="true"><span><b data-why-count>01</b> / ${pad(c.home.whyMatters.length)}</span><span class="hwork__bar"><i data-why-bar></i></span></div>
+        </div>
       </div>
     </div>
   </section>
