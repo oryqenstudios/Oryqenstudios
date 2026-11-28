@@ -167,6 +167,7 @@ const header = (active) => `
       </div>
       ${navItems.map(([l, h]) => `<a class="nav__link${h === active ? ' is-active' : ''}" href="${h}">${l}</a>`).join('')}
     </nav>
+    <div class="nav__social">${site.socials.map(([name, handle, href]) => `<a href="${href}" target="_blank" rel="noopener" aria-label="ORYQEN STUDIOS on ${name} (${handle})">${socialIcons[name]}</a>`).join('')}<a href="${site.whatsapp}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">${waIcon.replace('<svg ', '<svg class="ico" ')}</a></div>
     <a class="btn btn--pill btn--sm nav__cta" href="/contact/"><span class="btn__label">Start a Project</span>${arrowUR}</a>
     <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </div>

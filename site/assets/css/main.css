@@ -942,3 +942,13 @@ legend { padding: 0; font: 500 0.7rem var(--mono); letter-spacing: 0.12em; text-
 .qrs { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 900px; }
 @media (max-width: 1100px) { .qrs { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; } }
 .qrs { max-width: 1040px; }
+
+/* contact shortcuts in the top bar: Instagram, TikTok, WhatsApp */
+.nav__social { display: flex; gap: 6px; }
+.nav__social a { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-2); color: var(--muted); transition: color 0.3s, background 0.4s var(--ease), border-color 0.4s; }
+.nav__social a:hover { color: #fff; background: var(--accent); border-color: var(--accent); }
+.nav__social .ico { width: 17px; height: 17px; }
+.nav__inner { gap: 16px; }
+@media (max-width: 1100px) { .nav__social { display: none; } }
+@media (max-width: 1380px) and (min-width: 1101px) { .nav__link { padding-inline: 10px; } }
+@media (max-width: 1260px) and (min-width: 1101px) { .nav__link { padding-inline: 8px; font-size: 0.86rem; } .nav__social a { width: 34px; height: 34px; } }
