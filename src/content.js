@@ -3,7 +3,7 @@
 
 const site = {
   name: 'ORYQEN STUDIOS',
-  url: 'https://oryqenstudio.com',
+  url: 'https://www.oryqenstudio.com',
   tagline: 'A division of Oryqen Labs',
   email: 'oryqenstudios@gmail.com',
   phoneDisplay: '+65 8683 9176',

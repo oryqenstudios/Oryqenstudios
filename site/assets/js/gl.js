@@ -15,31 +15,33 @@
   var F = 1.9; // focal length
 
   // pose: x,y = screen offset (-1..1), s = scale, tx,ty = tilt, depth = spacing between ring layers,
-  // cam = camera distance, helix = 0 ring … 1 helix, a = overall opacity
+  // cam = camera distance, helix = 0 ring … 1 helix, a = overall opacity, sphere = 1 sphere … 0 dot ring
   var SCENES = {
-    hero:      { x: 0.46, y: 0.0, s: 1.2, tx: 0.0, ty: 0.0, depth: 0.4, cam: 3.6, helix: 0, a: 1.0 },
-    tunnel:    { x: 0.0, y: 0.0, s: 1.5, tx: 0.0, ty: 0.0, depth: 6.0, cam: 1.3, helix: 0, a: 0.95 },
-    orbit:     { x: 1.04, y: 0.0, s: 1.6, tx: 0.3, ty: 0.6, depth: 0.9, cam: 3.6, helix: 0, a: 0.13 },
-    backdrop:  { x: 0.0, y: 0.0, s: 2.4, tx: 0.5, ty: 0.0, depth: 1.6, cam: 3.6, helix: 0, a: 0.14 },
-    side:      { x: -0.62, y: 0.0, s: 1.35, tx: 0.2, ty: 0.9, depth: 1.0, cam: 3.6, helix: 0, a: 0.3 },
-    helix:     { x: -0.17, y: 0.0, s: 0.9, tx: 0.12, ty: 0.0, depth: 0.4, cam: 3.6, helix: 1, a: 0.55 },
-    mark:      { x: 0.0, y: 0.02, s: 1.95, tx: 0.0, ty: 0.0, depth: 0.5, cam: 3.6, helix: 0, a: 0.32 },
-    page:      { x: 0.58, y: 0.05, s: 1.3, tx: 0.0, ty: 0.0, depth: 0.5, cam: 3.6, helix: 0, a: 0.75 }
+    hero:      { x: 0.0, y: -0.02, s: 0.98, tx: 0.0, ty: 0.0, depth: 0.4, cam: 3.6, helix: 0, a: 1.0, sphere: 1 },
+    tunnel:    { x: 0.0, y: 0.0, s: 1.5, tx: 0.0, ty: 0.0, depth: 6.0, cam: 1.3, helix: 0, a: 0.95, sphere: 0 },
+    orbit:     { x: 1.04, y: 0.0, s: 1.6, tx: 0.3, ty: 0.6, depth: 0.9, cam: 3.6, helix: 0, a: 0.13, sphere: 0 },
+    backdrop:  { x: 0.0, y: 0.0, s: 2.4, tx: 0.5, ty: 0.0, depth: 1.6, cam: 3.6, helix: 0, a: 0.14, sphere: 0 },
+    side:      { x: -0.62, y: 0.0, s: 1.35, tx: 0.2, ty: 0.9, depth: 1.0, cam: 3.6, helix: 0, a: 0.3, sphere: 0 },
+    helix:     { x: -0.17, y: 0.0, s: 0.9, tx: 0.12, ty: 0.0, depth: 0.4, cam: 3.6, helix: 1, a: 0.55, sphere: 0 },
+    mark:      { x: 0.0, y: 0.02, s: 1.95, tx: 0.0, ty: 0.0, depth: 0.5, cam: 3.6, helix: 0, a: 0.32, sphere: 0 },
+    page:      { x: 0.0, y: 0.0, s: 0.86, tx: 0.0, ty: 0.0, depth: 0.5, cam: 3.6, helix: 0, a: 0.85, sphere: 1 }
   };
-  var KEYS = ['x', 'y', 's', 'tx', 'ty', 'depth', 'cam', 'helix', 'a'];
+  var KEYS = ['x', 'y', 's', 'tx', 'ty', 'depth', 'cam', 'helix', 'a', 'sphere'];
 
   var VERT = [
     'attribute vec4 aA;', // radius, angle, size (world units), alpha
     'attribute vec4 aB;', // layer 0..1, order 0..1, random, kind (0 mark, 1 faint ring, 2 dust)
-    'uniform float uTime, uAspect, uPx, uScale, uDepth, uCam, uHelix, uAlpha, uReveal, uScroll, uF;',
+    'uniform float uTime, uAspect, uPx, uScale, uDepth, uCam, uHelix, uAlpha, uReveal, uScroll, uF, uSphere;',
     'uniform vec2 uPos, uTilt, uMouse;',
     'uniform vec3 uPulse;',
     'varying float vAlpha;',
     'varying float vEdge;',
+    'varying float vTint;',
     'mat2 rot(float a){ float s = sin(a), c = cos(a); return mat2(c, -s, s, c); }',
     'void main(){',
     '  float isMark = step(aB.w, 0.5);',
-    '  float isDust = step(1.5, aB.w);',
+    '  float isSphere = step(2.5, aB.w);',
+    '  float isDust = step(1.5, aB.w) * (1.0 - isSphere);',
     '  float dir = mod(floor(aB.x * 14.0 + 0.5), 2.0) * 2.0 - 1.0;',
     '  float ang = aA.y + mix(dir * (uTime * 0.035 * (0.5 + aB.x) + uScroll * 0.5), sin(uTime * 0.3) * 0.05, isMark);',
     '  vec3 p = vec3(aA.x * cos(ang), aA.x * sin(ang), (aB.x - 0.5) * mix(uDepth, uDepth + 5.0, isDust));',
@@ -48,6 +50,15 @@
     '  float hr = mix(0.78, 0.5, isMark);',
     '  vec3 hp = vec3(hr * cos(ha), (mix(aB.x, aB.y, isMark) - 0.5) * 3.4, hr * sin(ha));',
     '  p = mix(p, hp, uHelix * (1.0 - isDust));',
+    // sphere: a slowly turning shell of particles, with a bright swell that wanders across its surface.
+    // For sphere particles aA.x is longitude and aA.y is latitude.
+    '  float lon = aA.x + uTime * 0.14;',
+    '  vec3 sd = vec3(sin(aA.y) * cos(lon), cos(aA.y), sin(aA.y) * sin(lon));',
+    '  vec3 hd = normalize(vec3(sin(uTime * 0.55), sin(uTime * 0.37) * 0.7, cos(uTime * 0.55)));',
+    '  float swell = smoothstep(0.8, 1.0, dot(sd, hd)) * isSphere;',
+    '  vec3 sp = sd * (1.0 + (aB.z - 0.5) * 0.06 + swell * 0.13 * aB.y);',
+    '  sp = mix(sd * (2.2 + aB.x * 4.5), sp, uSphere);',
+    '  p = mix(p, sp, isSphere);',
     '  p.yz = rot(uTilt.x) * p.yz;',
     '  p.xz = rot(uTilt.y) * p.xz;',
     '  p *= uScale;',
@@ -62,15 +73,18 @@
     '  float dl = length(dp);',
     '  float ring = smoothstep(0.16, 0.0, abs(dl - uPulse.z * 1.9)) * (1.0 - uPulse.z);',
     '  ndc += (dp / max(dl, 0.0001)) * ring * 0.07 / vec2(uAspect, 1.0);',
-    '  float shown = mix(smoothstep(0.25, 1.0, uReveal), smoothstep(aB.y * 0.8, aB.y * 0.8 + 0.2, uReveal), isMark);',
-    '  float breathe = 1.0 + isMark * 0.1 * sin(aB.y * 12.566 - uTime * 1.3);',
+    '  float shown = mix(smoothstep(0.25, 1.0, uReveal), smoothstep(aB.y * 0.8, aB.y * 0.8 + 0.2, uReveal), max(isMark, isSphere));',
+    '  float breathe = 1.0 + isMark * 0.1 * sin(aB.y * 12.566 - uTime * 1.3) + swell * 1.4;',
     '  float size = aA.z * uScale * uPx / max(w, 0.05) * breathe * (0.4 + 0.6 * shown) * (1.0 + ring * 0.9 + push * 0.35 * (1.0 - isMark));',
     '  gl_PointSize = clamp(size, 1.0, 220.0);',
     '  gl_Position = vec4(ndc, 0.0, 1.0);',
     '  if (w < 0.1) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);',
     '  float near = smoothstep(0.1, 1.1, w);',
     '  float far = smoothstep(11.0, 4.0, w);',
-    '  vAlpha = aA.w * shown * near * far * mix(uAlpha, min(1.0, uAlpha * 1.5), isDust) * min(1.0, size) + ring * 0.35 * shown;',
+    '  float facing = 0.3 + 0.7 * smoothstep(-1.0, 1.0, p.z / max(uScale, 0.01));',
+    '  float group = mix(mix(uAlpha * (1.0 - uSphere), min(1.0, uAlpha * 1.5), isDust), uAlpha * uSphere * facing, isSphere);',
+    '  vAlpha = aA.w * shown * near * far * group * min(1.0, size) * (1.0 + swell) + ring * 0.35 * shown;',
+    '  vTint = isSphere * (0.25 + 0.6 * aB.z + swell * 0.4);',
     '  vEdge = clamp(1.6 / max(size, 1.0), 0.02, 0.5);',
     '}'
   ].join('\n');
@@ -79,10 +93,12 @@
     'precision mediump float;',
     'varying float vAlpha;',
     'varying float vEdge;',
+    'varying float vTint;',
     'void main(){',
     '  float d = length(gl_PointCoord - 0.5);',
     '  float a = smoothstep(0.5, 0.5 - vEdge, d) * vAlpha;',
-    '  gl_FragColor = vec4(vec3(0.96, 0.96, 0.95) * a, a);',
+    '  vec3 col = mix(vec3(0.96, 0.96, 0.98), vec3(0.72, 0.68, 1.0), clamp(vTint, 0.0, 1.0));',
+    '  gl_FragColor = vec4(col * a, a);',
     '}'
   ].join('\n');
 
@@ -110,6 +126,9 @@
     // dust
     var D = small ? 500 : 1300;
     for (var d = 0; d < D; d++) add(0.3 + Math.sqrt(Math.random()) * 4.2, Math.random() * 6.2832, 0.006 + Math.random() * 0.006, 0.12 + Math.random() * 0.3, Math.random(), Math.random(), 2);
+    // the sphere: an even shell of fine particles (longitude, latitude)
+    var S = small ? 4200 : 9500, golden = Math.PI * (3 - Math.sqrt(5));
+    for (var e = 0; e < S; e++) add(golden * e, Math.acos(1 - (e / (S - 1)) * 2), 0.008 + Math.random() * 0.012, 0.55 + Math.random() * 0.45, Math.random(), Math.random(), 3);
     return { A: new Float32Array(A), B: new Float32Array(B), n: A.length / 4 };
   }
 
@@ -138,7 +157,7 @@
       gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 4, gl.FLOAT, false, 0, 0);
     });
     var U = {};
-    ['uTime', 'uAspect', 'uPx', 'uScale', 'uDepth', 'uCam', 'uHelix', 'uAlpha', 'uReveal', 'uScroll', 'uF', 'uPos', 'uTilt', 'uMouse', 'uPulse']
+    ['uTime', 'uAspect', 'uPx', 'uScale', 'uDepth', 'uCam', 'uHelix', 'uAlpha', 'uReveal', 'uScroll', 'uF', 'uSphere', 'uPos', 'uTilt', 'uMouse', 'uPulse']
       .forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
     gl.uniform1f(U.uF, F);
     gl.disable(gl.DEPTH_TEST);
@@ -167,7 +186,7 @@
         var base = SCENES.page, r = canvas.getBoundingClientRect();
         var gone = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height)));
         for (k = 0; k < KEYS.length; k++) out[KEYS[k]] = base[KEYS[k]];
-        out.depth += gone * 3.5; out.s += gone * 0.35; out.a *= 1 - gone * 0.6;
+        out.s += gone * 0.5; out.sphere = 1 - gone * 0.9; out.a *= 1 - gone * 0.5;
       } else {
         var mid = window.innerHeight / 2, prev = null, next = null, pd = 0, nd = 0;
         for (var i = 0; i < anchors.length; i++) {
@@ -183,11 +202,10 @@
         t = t * t * (3 - 2 * t);
         for (k = 0; k < KEYS.length; k++) out[KEYS[k]] = a[KEYS[k]] + (c[KEYS[k]] - a[KEYS[k]]) * t;
       }
-      if (portrait) { // phones: keep the ring centred and smaller, high in the header
-        var narrow = Math.min(1, (W / H) * 1.08);
-        out.s *= narrow; out.x *= 0.3;
-        if (out.helix < 0.5 && Math.abs(out.cam - 3.6) < 0.01 && out.tx < 0.3 && out.a > 0.6) out.y += 0.4;
-        out.a *= 0.8;
+      if (portrait) { // phones: smaller and centred
+        out.s *= Math.min(1, (W / H) * (out.sphere > 0.5 ? 1.5 : 1.08));
+        out.x *= 0.3;
+        if (out.sphere < 0.5) out.a *= 0.8;
       }
       return out;
     }
@@ -246,6 +264,7 @@
       gl.uniform1f(U.uCam, cur.cam);
       gl.uniform1f(U.uHelix, cur.helix);
       gl.uniform1f(U.uAlpha, cur.a);
+      gl.uniform1f(U.uSphere, cur.sphere);
       gl.uniform1f(U.uReveal, reveal);
       gl.uniform1f(U.uScroll, (window.scrollY || 0) * 0.0012);
       gl.uniform2f(U.uPos, cur.x, cur.y);
