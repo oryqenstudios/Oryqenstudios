@@ -835,7 +835,7 @@ function buildInsights() {
 /* ---------- LEGAL + 404 ---------- */
 function buildLegal() {
   // A section body is a string (one paragraph) or a list of blocks: strings are paragraphs, arrays are bulleted lists.
-  const blocks = (v) => [].concat(v).map((x) => (Array.isArray(x) ? `<ul>${x.map((li) => `<li>${esc(li)}</li>`).join('')}</ul>` : `<p>${esc(x)}</p>`)).join('\n');
+  const blocks = (v) => [].concat(v).map((x) => (Array.isArray(x) ? `<ul>${x.map((li) => `<li>${esc(li)}</li>`).join('')}</ul>` : `<p>${esc(x).replace('[Privacy Policy]', '<a href="/privacy-policy/">Privacy Policy</a>')}</p>`)).join('\n');
   const make = (url, title, sections, { draft = false, effective = '' } = {}) => {
     const body = `
     ${phead({ eyebrow: 'Legal', title, cls: 'phead--short' })}
@@ -851,7 +851,7 @@ function buildLegal() {
     page({ url, title: `${title} | ORYQEN STUDIOS`, body });
   };
   make('/privacy-policy/', 'Privacy Policy', c.legal.privacy, { effective: c.legal.privacyEffective });
-  make('/terms-of-service/', 'Terms of Service', c.legal.terms, { draft: true });
+  make('/terms-of-service/', 'Terms of Service', c.legal.terms, { effective: c.legal.termsEffective });
 
   page({
     url: '/404/', file: '404.html', noindex: true, title: 'Page not found | ORYQEN STUDIOS',

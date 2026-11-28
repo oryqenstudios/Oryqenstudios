@@ -470,15 +470,28 @@ const legal = {
     ['10. Contact', ['For any request or question about your personal data, contact the Data Protection Officer, ORYQEN STUDIOS, at oryqenstudios@gmail.com.']],
     ['11. Changes to this policy', ['We may update this policy from time to time. The latest version will always be on this page, with its effective date.']],
   ],
+  termsEffective: '29 November 2026',
+  // Same shape as the privacy policy. "[Privacy Policy]" becomes a link to that page.
   terms: [
-    ['Use of this website', 'By using this website, you agree to these terms. If you do not agree, please do not use the website.'],
-    ['Information on this website', 'Content is provided for general information. We aim to keep it accurate and current but make no warranties about its completeness or suitability for any purpose.'],
-    ['Portfolio and concept projects', 'Projects labelled as concept designs are created to demonstrate our approach and do not represent work for actual clients.'],
-    ['Intellectual property', 'Unless stated otherwise, the design, text and graphics on this website belong to ORYQEN STUDIOS and may not be reproduced without permission.'],
-    ['Project engagements', 'Website projects are governed by a separate written proposal or agreement that sets out scope, fees, timelines and ownership.'],
-    ['Limitation of liability', 'To the extent permitted by law, ORYQEN STUDIOS is not liable for losses arising from the use of this website.'],
-    ['Governing law', 'These terms are governed by the laws of Singapore.'],
-    ['Changes', 'We may update these terms from time to time. Continued use of the website means you accept the updated terms.'],
+    ['1. About these terms', ['This website is operated by ORYQEN STUDIOS, the website design and digital-experience division of Oryqen Labs, based in Singapore. By using this website you agree to these terms. If you do not agree, please do not use the website.']],
+    ['2. Using this website', [
+      'You may browse this website and contact us through it for lawful purposes. You agree not to:',
+      ['interfere with the website’s operation or security', 'attempt to gain unauthorised access to it or to the systems behind it', 'copy or extract its content by automated means without our permission', 'submit false information or enquiries on behalf of someone else without their authority'],
+    ]],
+    ['3. Information on this website', ['The content is provided for general information about our services. We aim to keep it accurate and current, but we make no warranty that it is complete, up to date or suited to any particular purpose. Service descriptions, packages and timelines shown here are indicative and are not an offer.']],
+    ['4. Enquiries and quotations', ['Sending an enquiry does not create a contract or oblige either of us to proceed. Any quotation we provide is based on the requirements you give us and is valid for the period stated in it.']],
+    ['5. Project engagements', [
+      'Website projects are governed by a separate written proposal or agreement, which sets out the scope, deliverables, fees, revision stages, timeline and ownership.',
+      'Payment is in two parts: a 50% deposit begins the project, and the remaining 50% is due before launch.',
+    ]],
+    ['6. Portfolio and concept projects', ['Projects labelled as concepts are created to demonstrate our approach. They are not work for actual clients, and any brands, products, prices, reviews or contact details shown in them are fictional or illustrative. No client, sales or performance results are claimed for them.']],
+    ['7. Intellectual property', ['Unless stated otherwise, the design, text, graphics and code of this website belong to ORYQEN STUDIOS and may not be reproduced without our written permission. Ownership of work we produce for a client is set out in that client’s agreement.']],
+    ['8. Third-party websites and services', ['This website links to other websites, including live project demonstrations, and uses third-party services to host it and to deliver enquiries. We are not responsible for the content or practices of websites we do not operate.']],
+    ['9. Privacy', ['Our [Privacy Policy] explains how we handle personal data and forms part of these terms.']],
+    ['10. Limitation of liability', ['This website is provided “as is”. To the extent permitted by law, ORYQEN STUDIOS is not liable for any loss or damage arising from the use of, or inability to use, this website or its content. Nothing in these terms excludes liability that cannot be excluded under Singapore law.']],
+    ['11. Changes to these terms', ['We may update these terms from time to time. The latest version will always be on this page, with its effective date. Continued use of the website means you accept the updated terms.']],
+    ['12. Governing law', ['These terms are governed by the laws of Singapore, and the courts of Singapore have jurisdiction over any dispute arising from them.']],
+    ['13. Contact', ['Questions about these terms can be sent to oryqenstudios@gmail.com.']],
   ],
 };
 
