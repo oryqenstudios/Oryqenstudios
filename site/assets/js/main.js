@@ -21,6 +21,31 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
   var motion = hasGsap && !reduce;
+
+  /* ---------- quality tier for the 3D scene ----------
+     full    desktop-class devices: the whole scene at up to 2x resolution
+     reduced phones, tablets and modest devices: fewer particles, resolution capped at 1.5x
+     still   no WebGL, data saver on, reduced motion requested, or very little memory: a still image, no 3D code loaded
+     The scene also watches its own frame rate and steps down a tier if it stays under 45fps (see gl.js). */
+  var coarse = window.matchMedia('(pointer: coarse)').matches;
+  var tier = (function () {
+    var conn = navigator.connection || {}, mem = navigator.deviceMemory, cores = navigator.hardwareConcurrency;
+    var webgl = false;
+    try { var t = document.createElement('canvas'); webgl = !!(window.WebGLRenderingContext && (t.getContext('webgl') || t.getContext('experimental-webgl'))); } catch (e) {}
+    var forced = (location.search.match(/[?&]tier=(full|reduced|still)/) || [])[1];
+    if (forced) return forced;
+    if (!webgl || reduce || conn.saveData || (mem && mem <= 2)) return 'still';
+    if (coarse || window.innerWidth < 800 || (mem && mem <= 4) || (cores && cores <= 4)) return 'reduced';
+    return 'full';
+  })();
+  window.__oqTier = tier;
+  root.classList.add('tier-' + tier);
+  // The 3D code is fetched only after the page has loaded, so text and the poster image appear first.
+  if (tier !== 'still' && $('canvas.gl')) {
+    var loadScene = function () { var s = document.createElement('script'); s.src = '/assets/js/gl.js'; s.async = true; document.head.appendChild(s); };
+    var whenIdle = function () { if ('requestIdleCallback' in window) requestIdleCallback(loadScene, { timeout: 1500 }); else setTimeout(loadScene, 200); };
+    if (document.readyState === 'complete') whenIdle(); else window.addEventListener('load', whenIdle);
+  }
   var curtain = $('.curtain');
   var lenis = null;
 
@@ -50,7 +75,8 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitGhosts);
 
   /* ---------- smooth scroll ---------- */
-  if (motion && typeof window.Lenis !== 'undefined') {
+  // touch devices keep their native scrolling; smooth scrolling is for mouse and trackpad only
+  if (motion && !coarse && typeof window.Lenis !== 'undefined') {
     lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
@@ -81,7 +107,7 @@
   function particleFigure(canvas, names, count) {
     var turn = parseFloat(canvas.getAttribute('data-turn')) || 1; // how far the figure swings from side to side
     var dot = parseFloat(canvas.getAttribute('data-dot')) || 1; // particle size multiplier
-    var ctx = canvas.getContext('2d'), S = 220, N = Math.round((count || 2800) * (window.innerWidth < 800 ? 0.55 : 1));
+    var ctx = canvas.getContext('2d'), S = 220, N = Math.round((count || 2800) * (tier === 'reduced' || window.innerWidth < 800 ? 0.5 : 1));
     var drawings = {
       eye: function (c) { c.lineWidth = 12; c.beginPath(); c.moveTo(18, 110); c.quadraticCurveTo(110, 22, 202, 110); c.quadraticCurveTo(110, 198, 18, 110); c.stroke(); c.beginPath(); c.arc(110, 110, 34, 0, 7); c.stroke(); c.beginPath(); c.arc(110, 110, 13, 0, 7); c.fill(); },
       search: function (c) { c.lineWidth = 15; c.beginPath(); c.arc(94, 94, 58, 0, 7); c.stroke(); c.lineWidth = 22; c.beginPath(); c.moveTo(140, 140); c.lineTo(196, 196); c.stroke(); },
@@ -119,7 +145,7 @@
     var px = new Float32Array(N), py = new Float32Array(N), pz = new Float32Array(N), sd = new Float32Array(N);
     for (var i = 0; i < N; i++) { px[i] = (Math.random() - 0.5) * 1.6; py[i] = (Math.random() - 0.5) * 1.6; pz[i] = (Math.random() - 0.5) * 0.22; sd[i] = Math.random(); }
     var W = 0, H = 0, dpr = 1, visible = false, raf = 0, t0 = performance.now(), mx = 0;
-    function resize() { dpr = Math.min(window.devicePixelRatio || 1, 2); var r = canvas.getBoundingClientRect(); W = canvas.width = Math.max(1, Math.round(r.width * dpr)); H = canvas.height = Math.max(1, Math.round(r.height * dpr)); }
+    function resize() { dpr = Math.min(window.devicePixelRatio || 1, coarse || tier === 'reduced' ? 1.5 : 2); var r = canvas.getBoundingClientRect(); W = canvas.width = Math.max(1, Math.round(r.width * dpr)); H = canvas.height = Math.max(1, Math.round(r.height * dpr)); }
     window.addEventListener('pointermove', function (e) { mx = (e.clientX / window.innerWidth - 0.5) * 0.9; }, { passive: true });
     function frame(now) {
       raf = 0;
@@ -322,7 +348,7 @@
       var pin = $('.why__pin', sec), cards = $$('.wcard', sec), n = cards.length;
       var bar = $('[data-why-bar]', sec), count = $('[data-why-count]', sec), canvas = $('[data-why-canvas]', sec);
       if (!n) return;
-      var art = canvas ? particleFigure(canvas, cards.map(function (c) { return c.getAttribute('data-shape'); })) : null;
+      var art = canvas && tier !== 'still' ? particleFigure(canvas, cards.map(function (c) { return c.getAttribute('data-shape'); })) : null;
       var cur = -1;
       function show(i) {
         if (i === cur) return; cur = i;
@@ -400,7 +426,7 @@
   }
 
   /* ---------- curtain: first-load counter + page transitions ---------- */
-  function ready() { document.dispatchEvent(new CustomEvent('oryqen:ready')); }
+  function ready() { window.__oqReady = true; document.dispatchEvent(new CustomEvent('oryqen:ready')); }
 
   function intro() {
     if (!motion || !curtain) { ready(); return; }
@@ -821,7 +847,7 @@
      Used on the About, Work, Process, Pricing and Contact pages. The shapes and captions come from the canvas:
      data-fig="mark,pin,window" data-caps="Who we are|Based in Singapore|What we make" */
   $$('[data-fig]').forEach(function (cv) {
-    if (!motion) return;
+    if (!motion || tier === 'still') return;
     var names = cv.getAttribute('data-fig').split(','), caps = (cv.getAttribute('data-caps') || '').split('|');
     var wrap = cv.parentElement, cap = $('[data-fig-cap]', wrap), dots = $$('.about-fig__cap i', wrap);
     var fig = particleFigure(cv, names, 9000), at = 0;

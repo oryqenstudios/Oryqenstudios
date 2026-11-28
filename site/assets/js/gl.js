@@ -12,6 +12,16 @@
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Quality tier, chosen in main.js before this file is loaded: 'full', 'reduced' or 'still'.
+  var tier = window.__oqTier || 'full';
+  var touch = window.matchMedia('(pointer: coarse)').matches;
+  var root = document.documentElement;
+  // Fall back to the still poster image: used when WebGL fails, the context is lost, or the frame rate stays low.
+  function goStill(canvas) {
+    if (canvas) canvas.style.display = 'none';
+    root.classList.remove('gl-live'); root.classList.add('tier-still');
+    window.__oqTier = tier = 'still';
+  }
   var F = 1.9; // focal length
 
   // pose: x,y = screen offset (-1..1), s = scale, tx,ty = tilt, depth = spacing between ring layers,
@@ -141,16 +151,18 @@
 
   function init(canvas) {
     var fixed = canvas.classList.contains('gl--fixed');
+    if (tier === 'still') { goStill(canvas); return; }
+    // antialiasing stays off at every pixel ratio: the dots are drawn with soft edges in the shader instead
     var gl = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: 'high-performance' });
-    if (!gl) { canvas.style.display = 'none'; return; }
+    if (!gl) { goStill(canvas); return; }
     var vs = compile(gl, gl.VERTEX_SHADER, VERT), fs = compile(gl, gl.FRAGMENT_SHADER, FRAG);
-    if (!vs || !fs) { canvas.style.display = 'none'; return; }
+    if (!vs || !fs) { goStill(canvas); return; }
     var prog = gl.createProgram();
     gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { canvas.style.display = 'none'; return; }
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { goStill(canvas); return; }
     gl.useProgram(prog);
 
-    var geo = build(window.innerWidth < 800);
+    var geo = build(tier === 'reduced' || window.innerWidth < 800); // fewer particles on phones and modest devices
     [['aA', geo.A], ['aB', geo.B]].forEach(function (a) {
       var b = gl.createBuffer(), loc = gl.getAttribLocation(prog, a[0]);
       gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, a[1], gl.STATIC_DRAW);
@@ -167,8 +179,9 @@
 
     var host = fixed ? (document.querySelector('.hero') || document.body) : canvas.parentElement;
     var dpr = 1, W = 1, H = 1, portrait = false;
+    var dprCap = touch || tier === 'reduced' ? 1.5 : 2; // drops to 1 if the frame rate stays low
     function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, dprCap);
       var r = canvas.getBoundingClientRect();
       W = Math.max(1, Math.round(r.width * dpr)); H = Math.max(1, Math.round(r.height * dpr));
       if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
@@ -240,13 +253,34 @@
     window.addEventListener('pointercancel', function () { drag.down = false; drag.on = false; host.classList.remove('is-grabbing'); });
 
     var reveal = reduce ? 1 : 0, revealOn = reduce;
+    if (window.__oqReady) revealOn = true; // this file is loaded after the page, so the page may already be ready
     document.addEventListener('oryqen:ready', function () { revealOn = true; });
     setTimeout(function () { revealOn = true; }, 3500);
 
     var cur = null, visible = true, raf = 0, start = performance.now(), last = start;
+    // the fixed scene is not drawn while an opaque pinned section (the book, the card deck) fills the screen
+    var covers = fixed ? Array.prototype.slice.call(document.querySelectorAll('.hwork, .why')) : [];
+    function covered() {
+      for (var i = 0; i < covers.length; i++) { var r = covers[i].getBoundingClientRect(); if (r.top <= 0 && r.bottom >= window.innerHeight) return true; }
+      return false;
+    }
+    // frame-rate watch: under 45fps for 2 seconds drops a tier (lower resolution first, then the still image)
+    var slowFor = 0, live = false, dead = false, guard = !/[?&]fps=off/.test(location.search);
+    function watch(dt) {
+      if (!guard || reveal < 1 || dt > 0.25) { slowFor = 0; return; }
+      slowFor = dt > 1 / 45 ? slowFor + dt : Math.max(0, slowFor - dt * 2);
+      if (slowFor < 2) return;
+      slowFor = 0;
+      if (dprCap > 1) { dprCap = 1; resize(); } else { dead = true; goStill(canvas); }
+    }
+    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); dead = true; goStill(canvas); });
     function frame(now) {
       raf = 0;
-      var dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (dead) return;
+      if (covered()) { last = now; return; } // a scroll event restarts the loop
+      var raw = (now - last) / 1000, dt = Math.min(0.05, raw); last = now;
+      watch(raw);
+      if (!live && reveal > 0.45) { live = true; root.classList.add('gl-live'); } // the poster fades out as the scene arrives
       var t = (now - start) / 1000, k, tg = target();
       if (!cur) cur = tg;
       var ease = reduce ? 1 : Math.min(1, dt * 4.5);
@@ -279,7 +313,7 @@
 
     resize();
     window.addEventListener('resize', function () { resize(); kick(); });
-    window.addEventListener('scroll', function () { if (reduce) kick(); }, { passive: true });
+    window.addEventListener('scroll', function () { if (reduce || !raf) kick(); }, { passive: true });
     document.addEventListener('visibilitychange', kick);
     if (!fixed && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) kick(); }).observe(canvas);

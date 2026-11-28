@@ -132,12 +132,15 @@ const cta = (title = 'Ready for a *clearer* digital presence?', text = 'Share yo
 
 const pageFig = (pairs) => `<div class="about-fig" aria-hidden="true"><canvas data-fig="${pairs.map((p) => p[0]).join(',')}" data-caps="${esc(pairs.map((p) => p[1]).join('|'))}" data-dot="1.7" data-turn="0.3"></canvas><p class="about-fig__cap"><b data-fig-cap>${esc(pairs[0][1])}</b><span>${pairs.map((p, i) => `<i${i ? '' : ' class="is-on"'}></i>`).join('')}</span></p></div>`;
 
+// A still of the sphere: shown first, replaced by the live scene when it arrives, and kept where 3D is not used.
+const poster = '<img class="poster" src="/assets/img/sphere-poster.webp" alt="" aria-hidden="true" width="640" height="640" decoding="async">';
+
 const phead = ({ eyebrow, title, lead, crumbs, actions = '', cls = '', art = '' }) => `
   <section class="phead ${cls}">
     <div class="beam" aria-hidden="true"></div>
     <div class="phead__shade" aria-hidden="true"></div>
     <div class="ghostword" aria-hidden="true"><span data-drift data-fit>ORYQEN<br class="gbr"> STUDIOS</span></div>
-    ${art || '<canvas class="gl" data-gl="ring" aria-hidden="true"></canvas>'}
+    ${art || poster + '<canvas class="gl" data-gl="ring" aria-hidden="true"></canvas>'}
     <div class="wrap">
       ${crumbs ? `<nav class="crumbs" aria-label="Breadcrumb" data-reveal>${crumbs.map(([l, h]) => (h ? `<a href="${h}">${esc(l)}</a>` : `<span aria-current="page">${esc(l)}</span>`)).join('<i>/</i>')}</nav>` : ''}
       ${eyebrow ? `<p class="eyebrow" data-reveal>${esc(eyebrow)}</p>` : ''}
@@ -267,7 +270,6 @@ ${footer()}
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/vendor/lenis.min.js" defer></script>
-<script src="/assets/js/gl.js" defer></script>
 <script src="/assets/js/main.js" defer></script>
 </body>
 </html>
@@ -296,6 +298,7 @@ function buildHome() {
   <section class="hero" data-scene="hero">
     <div class="beam" aria-hidden="true"></div>
     <div class="hero__shade" aria-hidden="true"></div>
+    ${poster}
     <div class="ghostword" aria-hidden="true"><span data-drift data-fit>ORYQEN<br class="gbr"> STUDIOS</span></div>
     <div class="wrap hero__inner">
       <h1 class="hero__title" data-chars aria-label="Design with clarity. Build with purpose."><span class="l1">Design with <b>Clarity.</b></span><span class="l2"><b>Build</b> with Purpose.</span></h1>

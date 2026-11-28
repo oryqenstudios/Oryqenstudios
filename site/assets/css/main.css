@@ -983,3 +983,10 @@ legend { padding: 0; font: 500 0.7rem var(--mono); letter-spacing: 0.12em; text-
 .nav__panel .nav__more { margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line); border-radius: 0 0 9px 9px; align-items: center; justify-content: space-between; color: var(--muted); }
 .nav__panel .nav__more:hover { color: var(--text); }
 .nav__panel .nav__more .ico { width: 16px; height: 16px; }
+
+/* ---------- performance: poster first, 3D second ---------- */
+.poster { position: absolute; left: 50%; top: 49%; height: min(71vh, 106vw); width: auto; aspect-ratio: 1; max-width: none; transform: translate(-50%, -50%); pointer-events: none; opacity: 1; transition: opacity 0.9s ease; }
+.phead .poster { top: 50%; height: min(62%, 96vw); }
+.gl-live .poster { opacity: 0; }
+.tier-still canvas.gl, .tier-still .about-fig, .tier-still .why__art { display: none; }
+.tier-still .why__grid { grid-template-columns: 1fr; }
