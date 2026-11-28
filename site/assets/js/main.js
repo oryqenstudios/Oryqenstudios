@@ -555,7 +555,7 @@
   /* ---------- contact form ---------- */
   $$('[data-form]').forEach(function (form) {
     var err = $('.form__error', form), done = $('.form__done', form), doneText = $('[data-form-done]', form);
-    var labels = { name: 'Name', company: 'Company', email: 'Email', phone: 'Phone', industry: 'Industry', project_type: 'Type of project', budget: 'Estimated budget', timeline: 'Preferred timeline', website: 'Existing website', source: 'How they found us', requirements: 'Project requirements' };
+    var labels = { name: 'Name', company: 'Company', email: 'Email', phone: 'Mobile number', industry: 'Industry', project_type: 'Type of project', budget: 'Estimated budget', timeline: 'Preferred timeline', website: 'Existing website', source: 'How they found us', requirements: 'Project requirements' };
 
     function validate() {
       var ok = true, firstBad = null;

@@ -423,7 +423,7 @@ const legal = {
   draftNote: 'Draft for review. This document has not yet been reviewed by a legal professional and is provided as a starting point only.',
   privacy: [
     ['Overview', "This policy explains how ORYQEN STUDIOS collects, uses, discloses and protects personal data provided through this website, with reference to Singapore's Personal Data Protection Act 2012 (PDPA)."],
-    ['Personal data we collect', 'When you submit an enquiry, we collect the details you provide: your name, company name, email address, phone number (optional), industry, type of project, budget and timeline (optional), existing website (optional), how you discovered ORYQEN STUDIOS (optional), and project requirements.'],
+    ['Personal data we collect', 'When you submit an enquiry, we collect the details you provide: your name, company name, email address, mobile number, industry, type of project, budget and timeline (optional), existing website (optional), how you discovered ORYQEN STUDIOS (optional), and project requirements.'],
     ['Purpose of collection', 'We use this information only to respond to your enquiry, prepare proposals or quotations, and communicate with you about a potential project.'],
     ['Consent', 'By submitting the enquiry form and ticking the consent box, you agree to the collection and use of your personal data for the purposes above. You may withdraw consent at any time by contacting us.'],
     ['Disclosure', 'We do not sell personal data. We may use trusted service providers (for example, website hosting and data storage) who process data on our behalf under appropriate safeguards.'],

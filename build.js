@@ -654,7 +654,7 @@ function buildContact() {
           <label class="field"><span>Name</span><input name="name" autocomplete="name" required></label>
           <label class="field"><span>Company name</span><input name="company" autocomplete="organization" required></label>
           <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
-          <label class="field"><span>Phone <em>optional</em></span><input name="phone" type="tel" autocomplete="tel"></label>
+          <label class="field"><span>Mobile number</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required minlength="8" pattern="[+]?[0-9][0-9 \\(\\)\\-]{6,}" title="Enter a mobile number, for example 8123 4567 or +65 8123 4567"></label>
           ${chipField('Industry', 'industry', f.industries)}
           ${chipField('Type of project', 'project_type', f.types)}
           <label class="field"><span>Estimated budget <em>optional</em></span><select name="budget">${opts(f.budgets, '—')}</select></label>
@@ -664,7 +664,7 @@ function buildContact() {
           <label class="field field--full"><span>Project requirements</span><textarea name="requirements" rows="5" required></textarea></label>
         </div>
         <label class="check"><input type="checkbox" name="consent" required><span>I consent to ORYQEN STUDIOS collecting and using my details to respond to this enquiry, as described in the <a href="/privacy-policy/">Privacy Policy</a>.</span></label>
-        <div class="form__meter" aria-hidden="true"><span data-form-meter-text>0 of 7 required details complete</span><i><b data-form-meter></b></i></div>
+        <div class="form__meter" aria-hidden="true"><span data-form-meter-text>0 of 8 required details complete</span><i><b data-form-meter></b></i></div>
         <p class="form__error" role="alert" hidden></p>
         <div class="btns">
           <button class="btn btn--solid" type="submit"><span class="btn__label">Send Enquiry</span>${arrow}</button>
