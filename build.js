@@ -689,7 +689,7 @@ function buildContact() {
       <div class="qrs" data-stagger>
         ${site.socials.map(([name, handle, href, img]) => `
         <a class="qr" href="${href}" target="_blank" rel="noopener" data-cursor="Open">
-          <span class="qr__img"><img src="/assets/img/${img}" alt="QR code for the ORYQEN STUDIOS ${name} profile, ${handle}" loading="lazy" decoding="async" width="560" height="560"></span>
+          <span class="qr__img"><img src="/assets/img/${img}" alt="QR code for the ORYQEN STUDIOS ${name} profile, ${handle}" loading="lazy" decoding="async" ></span>
           <span class="qr__meta">${socialIcons[name]}<span><b>${name}</b><i>${handle}</i></span>${arrowUR}</span>
         </a>`).join('')}
       </div>
