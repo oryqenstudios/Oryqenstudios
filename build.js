@@ -163,8 +163,8 @@ const header = (active) => `
       <div class="nav__drop">
         <button class="nav__link${c.services.some((s) => '/' + s.slug + '/' === active) ? ' is-active' : ''}" aria-expanded="false" aria-controls="svc-menu">Services <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.500 4.500 3.500 3.500 3.500-3.500" fill="none" stroke="currentColor" stroke-width="1.400"/></svg></button>
         <div class="nav__panel" id="svc-menu">
-          ${listed.map((s, i) => `<a href="/${s.slug}/"><small>${pad(i + 1)}</small>${esc(s.short)}</a>`).join('')}
-          <a href="/#services"><small>${pad(listed.length + 1)}</small>All services</a>
+          ${c.offerings.map((o, i) => `<a href="${o.href}"><small>${pad(i + 1)}</small>${esc(o.title)}</a>`).join('')}
+          <a class="nav__more" href="/#services">Learn more ${arrow}</a>
         </div>
       </div>
       ${navItems.map(([l, h]) => `<a class="nav__link${h === active ? ' is-active' : ''}" href="${h}">${l}</a>`).join('')}
@@ -187,8 +187,8 @@ const header = (active) => `
     </nav>
     <div class="menu__side">
       <p class="eyebrow">Services</p>
-      ${listed.map((s) => `<a href="/${s.slug}/">${esc(s.short)}</a>`).join('')}
-      <a href="/#services">All services</a>
+      ${c.offerings.map((o) => `<a href="${o.href}">${esc(o.title)}</a>`).join('')}
+      <a href="/#services">Learn more</a>
       <p class="eyebrow">Get in touch</p>
       <a href="mailto:${site.email}">${site.email}</a>
       <a href="${site.whatsapp}" target="_blank" rel="noopener">WhatsApp ${site.phoneDisplay}</a>

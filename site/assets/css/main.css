@@ -977,3 +977,9 @@ legend { padding: 0; font: 500 0.7rem var(--mono); letter-spacing: 0.12em; text-
 .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 26px; }
 .tools span { font-size: 0.68rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
 .tools b { font-weight: 500; font-size: 0.9rem; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line-2); }
+/* services dropdown: all seven services, then a Learn more link */
+.nav__panel { min-width: 320px; }
+.nav__panel a { padding-block: 10px; }
+.nav__panel .nav__more { margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line); border-radius: 0 0 9px 9px; align-items: center; justify-content: space-between; color: var(--muted); }
+.nav__panel .nav__more:hover { color: var(--text); }
+.nav__panel .nav__more .ico { width: 16px; height: 16px; }
