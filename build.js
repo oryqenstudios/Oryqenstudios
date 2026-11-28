@@ -20,6 +20,17 @@ const arrow = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="
 const arrowUR = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.300-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300.1-.200 0-.300 0-.500l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.100-.7.300-.2.300-.9.900-.9 2.200s.9 2.500 1.100 2.700c.1.200 1.900 2.900 4.600 4 1.700.700 2.300.800 3.200.600.500-.100 1.500-.600 1.700-1.200.2-.600.200-1.100.2-1.200-.1-.100-.3-.200-.5-.300Z"/></svg>';
 
+// The dot-ring mark, drawn from the logo: twelve dots shrinking anticlockwise, the largest set slightly outside the ring.
+const logoMark = (() => {
+  const dots = [];
+  for (let i = 0; i < 12; i++) {
+    const a = ((57 + i * 30.3) * Math.PI) / 180, R = i === 0 ? 40 : 32, r = 6.2 - i * 0.36;
+    dots.push(`<circle cx="${(50 + Math.cos(a) * R).toFixed(1)}" cy="${(52 - Math.sin(a) * R).toFixed(1)}" r="${r.toFixed(2)}"/>`);
+  }
+  return `<svg class="logo" viewBox="0 0 100 100" aria-hidden="true" fill="currentColor">${dots.join('')}</svg>`;
+})();
+const brand = `${logoMark}<span class="brand__text"><span class="brand__name">ORYQEN</span><span class="brand__sub">STUDIOS</span></span>`;
+
 const btn = (label, href, kind = 'solid', icon = arrow, attrs = '') =>
   `<a class="btn btn--${kind}" href="${href}" ${attrs}><span class="btn__label">${esc(label)}</span>${icon}</a>`;
 const linkArrow = (label, href, ext = false) =>
@@ -67,7 +78,7 @@ const pcard = (p, variant = 'grid') => `
   </article>`;
 
 const cta = (title = 'Ready to build a *clearer* digital presence?', text = 'Tell us about your business, goals and website requirements. We’ll help you identify the right direction for your project.') => `
-  <section class="cta">
+  <section class="cta" data-scene="mark">
     <div class="cta__glow" aria-hidden="true"></div>
     <div class="wrap">
       <p class="eyebrow" data-reveal>Start a project</p>
@@ -82,7 +93,7 @@ const cta = (title = 'Ready to build a *clearer* digital presence?', text = 'Tel
 
 const phead = ({ eyebrow, title, lead, crumbs, actions = '', cls = '' }) => `
   <section class="phead ${cls}">
-    <canvas class="gl" data-gl="field" aria-hidden="true"></canvas>
+    <canvas class="gl" data-gl="ring" aria-hidden="true"></canvas>
     <div class="phead__shade" aria-hidden="true"></div>
     <div class="wrap">
       ${crumbs ? `<nav class="crumbs" aria-label="Breadcrumb" data-reveal>${crumbs.map(([l, h]) => (h ? `<a href="${h}">${esc(l)}</a>` : `<span aria-current="page">${esc(l)}</span>`)).join('<i>/</i>')}</nav>` : ''}
@@ -102,8 +113,7 @@ const header = (active) => `
 <header class="nav" data-nav>
   <div class="nav__inner">
     <a class="brand" href="/" aria-label="ORYQEN STUDIOS — home">
-      <span class="brand__name">ORYQEN STUDIOS<b>.</b></span>
-      <span class="brand__sub">${esc(site.tagline)}</span>
+      ${brand}
     </a>
     <nav class="nav__links" aria-label="Primary">
       <div class="nav__drop">
@@ -143,7 +153,7 @@ const footer = () => `
   <div class="wrap">
     <div class="footer__top">
       <div class="footer__brand">
-        <a class="brand" href="/"><span class="brand__name">ORYQEN STUDIOS<b>.</b></span><span class="brand__sub">${esc(site.tagline)}</span></a>
+        <a class="brand" href="/" aria-label="ORYQEN STUDIOS — home">${brand}</a>
         <p>${esc(site.footerLine)}</p>
         <a class="footer__mail" href="mailto:${site.email}">${site.email}</a>
       </div>
@@ -165,7 +175,7 @@ const footer = () => `
 <a class="wa" href="${site.whatsapp}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">${waIcon}</a>
 <div class="progress" aria-hidden="true"><i data-progress></i></div>
 <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
-<div class="curtain" aria-hidden="true"><div class="curtain__panel"></div><div class="curtain__mark"><span>ORYQEN STUDIOS<b>.</b></span><i data-count></i></div></div>`;
+<div class="curtain" aria-hidden="true"><div class="curtain__panel"></div><div class="curtain__mark">${logoMark}<span>ORYQEN</span><em>STUDIOS</em><i data-count></i></div></div>`;
 
 function page({ url, title, desc = site.description, body, cls = '', ld = [], noindex = false, file }) {
   const canonical = site.url + url;
@@ -178,7 +188,7 @@ function page({ url, title, desc = site.description, body, cls = '', ld = [], no
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="author" content="ORYQEN STUDIOS">
-<meta name="theme-color" content="#07080a">
+<meta name="theme-color" content="#0b0b0b">
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
@@ -187,16 +197,18 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${site.url}/assets/img/studio.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" type="image/x-icon">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Michroma&display=swap">
 <link rel="stylesheet" href="/assets/css/main.css">
 <script>document.documentElement.classList.add('js');window.__oqFailsafe=setTimeout(function(){document.documentElement.classList.remove('js')},6000);</script>
 ${lds}
 </head>
 <body class="${cls}" id="top">
 <a class="skip" href="#main">Skip to content</a>
+${cls.includes('home') ? '<canvas class="gl gl--fixed" data-gl="ring" aria-hidden="true"></canvas>' : ''}
 ${header(url)}
 <main id="main">
 ${body}
@@ -231,36 +243,30 @@ const marquee = (items) => {
 /* ---------- HOME ---------- */
 function buildHome() {
   const body = `
-  <section class="hero">
-    <canvas class="gl" data-gl="orb" aria-hidden="true"></canvas>
+  <section class="hero" data-scene="hero">
     <div class="hero__shade" aria-hidden="true"></div>
     <div class="wrap hero__inner">
-      <p class="eyebrow" data-reveal>Singapore · Website design &amp; digital experiences</p>
-      <h1 class="hero__title" data-split>Websites designed with <em>intent.</em></h1>
-      <div class="hero__foot">
-        <p class="hero__lead" data-reveal>ORYQEN STUDIOS designs and develops clear, professional websites that strengthen credibility, organise information and guide customers towards taking action.</p>
-        <div class="btns" data-reveal>
-          ${btn('Start a Project', '/contact/')}
-          ${btn('View Our Work', '/portfolio/', 'ghost')}
-        </div>
+      <h1 class="hero__title" data-split>Design with clarity.<br><em>Build with purpose.</em></h1>
+      <p class="hero__tag" data-reveal>Web design · Singapore</p>
+      <div class="btns" data-reveal>
+        ${btn('Start a Project', '/contact/')}
+        ${btn('View Our Work', '/portfolio/', 'ghost')}
       </div>
     </div>
     <div class="hero__meta wrap" data-reveal>
       <span>${esc(site.tagline)}</span>
-      <span class="hero__hint">Drag to turn · Click to pulse · Scroll to explore</span>
-      <span class="hero__stages" role="group" aria-label="Choose the form shown in the animation">
-        ${['Idea', 'Desktop', 'Mobile', 'Identity'].map((l, i) => `<button type="button" data-shape="${i}" aria-pressed="${i === 0}"><b>${pad(i + 1)}</b>${l}</button>`).join('')}
-      </span>
+      <span class="hero__hint">Drag to turn · Click to ripple · Scroll to travel</span>
+      <span class="hero__scroll" aria-hidden="true"><i></i></span>
     </div>
   </section>
 
   ${marquee(['Website Design', 'Website Redesign', 'Restaurant & F&B', 'Interior Design', 'Professional Services', 'Retail & Lifestyle'])}
 
-  <section class="section statement">
+  <section class="section statement" data-scene="tunnel">
     <div class="wrap statement__grid">
       <div>
         <p class="eyebrow" data-reveal>About ORYQEN STUDIOS</p>
-        <p class="statement__text" data-scrub>Design with clarity. Build with purpose. The website design and digital-experience division of Oryqen Labs — we combine thoughtful planning, professional design, responsive development and careful testing to support real business objectives.</p>
+        <p class="statement__text" data-scrub>The website design and digital-experience division of Oryqen Labs. We combine thoughtful planning, professional design, responsive development and careful testing to support real business objectives.</p>
         <div data-reveal>${linkArrow('More about us', '/about/')}</div>
       </div>
       <figure class="statement__media" data-clip>
@@ -269,7 +275,7 @@ function buildHome() {
     </div>
   </section>
 
-  <section class="section" id="services">
+  <section class="section" id="services" data-scene="orbit">
     <div class="wrap">
       ${sectionHead('Services', 'What we *do*', 'Website design and development, with specialised offerings for industries where presentation matters most.')}
       <div class="svc-list" data-stagger>
@@ -284,7 +290,7 @@ function buildHome() {
     </div>
   </section>
 
-  <section class="hwork" id="work" data-hscroll>
+  <section class="hwork" id="work" data-hscroll data-scene="backdrop">
     <div class="hwork__pin">
       <div class="wrap hwork__head">
         <div>
@@ -306,7 +312,7 @@ function buildHome() {
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" data-scene="side">
     <div class="wrap">
       ${sectionHead('Why it matters', 'Why businesses need a *professional* website')}
       <div class="tiles tiles--4" data-stagger>
@@ -324,7 +330,7 @@ function buildHome() {
     </div>
   </section>
 
-  <section class="section process" id="process">
+  <section class="section process" id="process" data-scene="helix">
     <div class="wrap process__grid">
       <div class="process__sticky">
         <p class="eyebrow" data-reveal>Process</p>
@@ -339,7 +345,7 @@ function buildHome() {
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" data-scene="side">
     <div class="wrap">
       ${sectionHead('Why ORYQEN STUDIOS', 'Why choose *ORYQEN STUDIOS*')}
       <div class="tiles tiles--3" data-stagger>
@@ -790,5 +796,6 @@ buildHome(); buildPortfolio(); buildProjects(); buildServices(); buildProcess();
 buildContact(); buildFaq(); buildPricing(); buildInsights(); buildLegal();
 
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${written.map((u) => `  <url><loc>${site.url}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(OUT, 'favicon.svg'), logoMark.replace('<svg class="logo" viewBox="0 0 100 100" aria-hidden="true" fill="currentColor">', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#0b0b0b"/><g fill="#f4f4f2">').replace('</svg>', '</g></svg>'));
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
 console.log(`Built ${written.length + 1} pages into ./site`);

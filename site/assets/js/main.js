@@ -75,11 +75,14 @@
     var isTop = function (el) { return !!el.closest('.hero, .phead'); };
     var top = all.filter(isTop), items = all.filter(function (el) { return !isTop(el); });
     gsap.set(all, { y: 34 });
+    // cards and tiles swing up into place in 3D
+    var swing = items.filter(function (el) { return el.matches('.tile, .pcard, .plan, .post, .svc, .pstep, .steps-grid li, .values li'); });
+    if (window.innerWidth > 900) gsap.set(swing, { y: 70, rotationX: -22, transformPerspective: 900, transformOrigin: '50% 100%' });
     // page-header content plays straight away, in order, regardless of scroll position
     gsap.to(top, { opacity: 1, y: 0, duration: 1.2, stagger: 0.1, delay: 0.35, clearProps: 'transform' });
     ScrollTrigger.batch(items, {
       start: 'top 92%', once: true,
-      onEnter: function (batch) { gsap.to(batch, { opacity: 1, y: 0, duration: 1.1, stagger: 0.08, overwrite: true, clearProps: 'transform' }); }
+      onEnter: function (batch) { gsap.to(batch, { opacity: 1, y: 0, rotationX: 0, duration: 1.2, stagger: 0.08, overwrite: true, clearProps: 'transform' }); }
     });
 
     // statement text: words light up as you scroll
@@ -91,6 +94,10 @@
     // media: clip reveal + parallax
     $$('[data-clip]').forEach(function (el) {
       gsap.fromTo(el, { clipPath: 'inset(14% 10% 14% 10% round 14px)' }, { clipPath: 'inset(0% 0% 0% 0% round 14px)', duration: 1.6, scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+    });
+    // the studio image turns in 3D as it travels up the screen
+    $$('.statement__media').forEach(function (el) {
+      gsap.fromTo(el, { rotationY: -24, rotationX: 8, transformPerspective: 1100 }, { rotationY: 10, rotationX: -4, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
     });
     $$('[data-parallax]').forEach(function (el) {
       var amt = parseFloat(el.getAttribute('data-parallax')) || 10;
@@ -120,11 +127,20 @@
       $$('[data-hscroll]').forEach(function (sec) {
         var track = $('[data-hscroll-track]', sec), bar = $('[data-hscroll-bar]', sec), pin = $('.hwork__pin', sec);
         var dist = function () { return Math.max(0, track.scrollWidth - window.innerWidth); };
+        var cards = $$('.pcard, .hwork__end', track);
         gsap.to(track, {
           x: function () { return -dist(); }, ease: 'none',
           scrollTrigger: {
             trigger: sec, pin: pin, start: 'top top', end: function () { return '+=' + dist(); }, scrub: 0.7, invalidateOnRefresh: true, anticipatePin: 1,
-            onUpdate: function (self) { if (bar) bar.style.transform = 'scaleX(' + self.progress + ')'; }
+            onUpdate: function (self) {
+              if (bar) bar.style.transform = 'scaleX(' + self.progress + ')';
+              // 3D carousel: cards turn towards the centre of the screen and recede at the edges
+              var half = window.innerWidth / 2;
+              cards.forEach(function (card) {
+                var r = card.getBoundingClientRect(), off = Math.max(-1.4, Math.min(1.4, (r.left + r.width / 2 - half) / half));
+                gsap.set(card, { rotationY: -off * 16, z: -Math.abs(off) * 150, transformPerspective: 1400 });
+              });
+            }
           }
         });
       });

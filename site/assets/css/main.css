@@ -1,19 +1,21 @@
 /* ORYQEN STUDIOS — dark, cinematic. Tokens first, then base, components, pages. */
 :root {
-  --bg: #07080a;
-  --bg-2: #0c0e11;
-  --surface: #111418;
-  --line: rgba(232, 238, 244, 0.1);
-  --line-2: rgba(232, 238, 244, 0.2);
-  --text: #eef1f4;
-  --muted: #98a1ab;
-  --dim: #5d6670;
-  --accent: #bfdcee;
-  --accent-ink: #0b1218;
-  --glow: 112, 170, 214;
-  --sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --serif: 'Instrument Serif', 'Times New Roman', serif;
-  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* monochrome, from the ORYQEN STUDIOS mark: near-black ground, off-white dots, greys in between */
+  --bg: #0b0b0b;
+  --bg-2: #0f0f0f;
+  --surface: #151515;
+  --line: rgba(244, 244, 242, 0.1);
+  --line-2: rgba(244, 244, 242, 0.22);
+  --text: #f4f4f2;
+  --muted: #8f8f8d;
+  --dim: #5a5a58;
+  --accent: #f4f4f2;
+  --accent-ink: #0b0b0b;
+  --glow: 220, 220, 216;
+  --sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: var(--sans);
+  --mono: var(--sans);
+  --wide: 'Michroma', 'Eurostile', 'Arial Black', sans-serif;
   --gutter: clamp(20px, 4vw, 64px);
   --max: 1480px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -466,6 +468,55 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .form__done { border: 1px solid var(--accent); border-radius: var(--radius); padding: 24px 26px; background: rgba(var(--glow), 0.1); }
 .form__done h3 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 2rem; line-height: 1.1; margin-bottom: 8px; color: var(--accent); }
 
+/* ---------- brand pass: light sans, wide tracking, white and grey ---------- */
+em, .marquee__track span:nth-of-type(even), .process__count, .process__count b, .stage__num, .values h3, .finder__name, .form__done h3 { font-family: var(--sans); font-style: normal; }
+em { color: var(--muted); letter-spacing: inherit; }
+.h1 em, .h2 em, .hero__title em, .cta__title em { font-size: 1em; }
+.h1, .h2, .h3, .cta__title, .svc__title, .pstep h3, .pcard__title, .row h3, .statement__text, .nextp__title, .stage__head h2, .case__block h2, .plan h2, .menu__links a, .hwork__end, .post h2, .post h3 { font-weight: 300; letter-spacing: -0.012em; }
+.process__count b, .stage__num, .values h3, .finder__name, .form__done h3 { font-weight: 200; letter-spacing: -0.03em; }
+.eyebrow, .num, .pcard__meta, dt, legend, .crumbs, .hero__meta, .footer__bottom, .footer__cols h3, .chips li, .badge, .pcard__badge, .compare thead th, .field > span, .form__meter { letter-spacing: 0.24em; font-weight: 400; }
+.eyebrow::before, .cta .eyebrow::after { background: var(--muted); }
+.num, .filter sup, .nav__panel a small, .menu__links small { color: var(--muted); }
+.btn--solid::before { background: #bdbdbb; }
+.marquee__track span:nth-of-type(even) { color: var(--muted); font-weight: 300; }
+.marquee__track { font-weight: 300; letter-spacing: 0; }
+.cta__glow { display: none; }
+body { font-weight: 400; letter-spacing: 0.005em; }
+
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand .logo { width: 34px; height: 34px; flex: none; transition: transform 1.2s var(--ease); }
+.brand:hover .logo { transform: rotate(-180deg); }
+.brand__text { display: grid; gap: 4px; line-height: 1; }
+.brand__name { font-family: var(--wide); font-weight: 400; font-size: 0.86rem; letter-spacing: 0.06em; }
+.brand__sub { font: 400 0.52rem/1 var(--sans); letter-spacing: 0.5em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.curtain__mark { gap: 10px; }
+.curtain__mark .logo { width: 62px; height: 62px; margin-bottom: 10px; animation: turn 2.4s linear infinite; }
+.curtain__mark span { font-family: var(--wide); font-weight: 400; font-size: 1.25rem; letter-spacing: 0.06em; }
+.curtain__mark em { font: 400 0.6rem/1 var(--sans); letter-spacing: 0.55em; text-transform: uppercase; color: var(--muted); padding-left: 0.55em; }
+@keyframes turn { to { transform: rotate(-360deg); } }
+.footer__mark { font-family: var(--wide); font-weight: 400; font-size: clamp(2.6rem, 14.2vw, 15.500rem); letter-spacing: 0; line-height: 1.05; }
+
+/* fixed 3D scene behind the home page */
+.gl--fixed { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+main, .footer { position: relative; z-index: 1; }
+main { overflow-x: clip; }
+.home .hwork { background: rgba(11, 11, 11, 0.86); }
+.home .process { background: transparent; }
+.home .tile, .home .steps-grid li { background: rgba(11, 11, 11, 0.78); }
+.home .footer { background: rgba(15, 15, 15, 0.9); }
+
+/* hero, as designed: quiet type on the left, the ring on the right */
+.hero { justify-content: center; padding: var(--nav-h) 0 0; }
+.hero__shade { background: radial-gradient(38% 46% at 73% 50%, rgba(var(--glow), 0.07), transparent 70%); }
+.hero__inner { margin-top: auto; }
+.hero__title { font-size: clamp(2.1rem, 4.5vw, 4.6rem); line-height: 1.22; letter-spacing: 0.012em; font-weight: 300; max-width: none; text-wrap: nowrap; }
+.hero__title em { color: var(--muted); }
+.hero__tag { margin-top: clamp(22px, 2.6vw, 40px); font-size: clamp(0.68rem, 0.82vw, 0.86rem); letter-spacing: 0.48em; text-transform: uppercase; color: var(--muted); }
+.hero .btns { margin-top: clamp(30px, 4vw, 56px); }
+.hero__meta { margin-top: auto; padding-bottom: 26px; width: 100%; }
+.hero__inner + .hero__meta { margin-top: auto; }
+.phead__shade { background: radial-gradient(40% 70% at 79% 45%, rgba(var(--glow), 0.06), transparent 70%), linear-gradient(180deg, transparent 55%, var(--bg) 100%); }
+
 /* ---------- interactive layer ---------- */
 .progress { position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 70; pointer-events: none; }
 .progress i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
@@ -558,7 +609,8 @@ legend { padding: 0; font: 500 0.7rem var(--mono); letter-spacing: 0.12em; text-
   .split > .shead, .process__sticky, .case__aside, .contact__side, .article__side, .stage__head { position: static; }
   .split > .shead { margin-bottom: 8px; }
   .hero__foot { grid-template-columns: 1fr; }
-  .hero__hint, .hero__scroll, .hero__meta > span:first-child { display: none; }
+  .hero__hint, .hero__scroll { display: none; }
+  .hero__inner { margin-top: auto; padding-top: 34vh; }
   .hero__stages { margin-right: 60px; } .hero__stages button b { display: none; }
   .hero__stages button { padding: 0 8px; } .hero__stages button::before, .hero__stages button::after { left: 8px; right: 8px; }
   .statement__media { aspect-ratio: 16 / 10; }
