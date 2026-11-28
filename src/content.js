@@ -323,9 +323,9 @@ const home = {
   // Home page, section 05: how AI assists the work
   aiTools: ['Claude', 'Higgsfield'],
   ai: [
-    ['Research and planning', 'Claude helps us study your market and organise your content sooner, so more time goes into the decisions that matter.'],
-    ['Visuals and motion', 'Higgsfield helps us produce imagery and motion for concepts and pages, so ideas can be seen early.'],
-    ['Development and testing', 'Claude assists with code and checks, which shortens the build and catches issues earlier.'],
+    ['Research and planning', 'AI helps us study your market and organise your content sooner, so more time goes into the decisions that matter.'],
+    ['Design exploration', 'More directions can be explored early, before we commit to the one that fits your business.'],
+    ['Development and testing', 'AI assists with code and checks, which shortens the build and catches issues earlier.'],
     ['Human review', 'Every page is designed, reviewed and approved by a person before it reaches you.'],
     ['Why it matters', 'Businesses that work with AI move faster. We bring that advantage to your website without giving up care or accountability.'],
   ],
