@@ -78,6 +78,38 @@ const pcard = (p, variant = 'grid') => `
     </a>
   </article>`;
 
+// The portfolio book. Each spread shows one project: its details on the far page, its image on the near page.
+// A sheet's front carries a project's image; its back carries the next project's details, so turning it
+// reveals the next spread. Source order is details, image, details, image… so it reads correctly as a plain list.
+const bookText = (p, i) => `<a class="bpage bpage--text" href="/projects/${p.slug}/">
+  <span class="bpage__top"><span class="badge">${esc(p.badge)}</span><span class="bpage__no">${pad(i + 1)}</span></span>
+  <span class="bpage__body">
+    <span class="pcard__meta">${esc(p.industry)} · ${esc(p.type)}</span>
+    <strong class="bpage__title">${esc(p.name)}</strong>
+    <span class="bpage__sum">${esc(p.summary)}</span>
+    <span class="chips">${p.theme.map((x) => `<i>${esc(x)}</i>`).join('')}</span>
+  </span>
+  <span class="link-arrow"><span>View project</span>${arrow}</span>
+</a>`;
+const bookImage = (p) => `<a class="bpage bpage--img" href="/projects/${p.slug}/" data-cursor="View" aria-label="${esc(p.name)} — view project"><img src="/assets/img/${p.img}" alt="${esc(p.alt)}" loading="lazy" decoding="async" width="1600" height="1100"></a>`;
+const book = (list) => `<div class="desk" data-desk>
+  <div class="desk__light" aria-hidden="true"></div>
+  <div class="prop prop--cup" aria-hidden="true"><i></i></div>
+  <div class="prop prop--pen" aria-hidden="true"></div>
+  <div class="book" data-book-el>
+    <div class="book__shadow" aria-hidden="true"></div>
+    <div class="sheet sheet--cover">
+      <div class="face face--front cover" aria-hidden="true">${logoMark}<strong>ORYQEN</strong><em>STUDIOS</em><span>Selected projects</span></div>
+      <div class="face face--back">${bookText(list[0], 0)}<i class="shade"></i></div>
+    </div>
+    ${list.slice(0, -1).map((p, i) => `<div class="sheet">
+      <div class="face face--front">${bookImage(p)}<i class="shade"></i></div>
+      <div class="face face--back">${bookText(list[i + 1], i + 1)}<i class="shade"></i></div>
+    </div>`).join('')}
+    <div class="page page--near">${bookImage(list[list.length - 1])}<i class="shade"></i></div>
+  </div>
+</div>`;
+
 const cta = (title = 'Ready for a *clearer* digital presence?', text = 'Share your business, your goals and your requirements. We will recommend the right direction for your project.') => `
   <section class="cta" data-scene="mark">
     <div class="cta__glow" aria-hidden="true"></div>
@@ -300,7 +332,7 @@ function buildHome() {
     </div>
   </section>
 
-  <section class="hwork" id="work" data-hscroll data-scene="backdrop">
+  <section class="hwork book-sec" id="work" data-book data-scene="backdrop">
     <div class="hwork__pin">
       <div class="wrap hwork__head">
         <div>
@@ -312,13 +344,14 @@ function buildHome() {
           ${linkArrow('View all projects', '/portfolio/')}
         </div>
       </div>
-      <div class="hwork__viewport">
-        <div class="hwork__track" data-hscroll-track>
-          ${c.projects.map((p) => pcard(p, 'slide')).join('')}
-          <a class="hwork__end" href="/portfolio/"><span>View all<br><em>projects</em></span>${arrow}</a>
-        </div>
+      <div class="book-stage">
+        ${book(c.projects)}
       </div>
-      <div class="hwork__bar" aria-hidden="true"><i data-hscroll-bar></i></div>
+      <div class="wrap book__foot" aria-hidden="true">
+        <span class="book__count"><b data-book-count>01</b> / ${pad(c.projects.length)}</span>
+        <span class="hwork__bar"><i data-book-bar></i></span>
+        <span class="book__hint">Scroll to open the book</span>
+      </div>
     </div>
   </section>
 

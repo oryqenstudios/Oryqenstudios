@@ -746,3 +746,96 @@ legend { padding: 0; font: 500 0.7rem var(--mono); letter-spacing: 0.12em; text-
   * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   .hero__scroll i { animation: none; }
 }
+
+/* ---------- the portfolio book (home page) ---------- */
+.book-sec .hwork__pin { min-height: 100svh; padding: calc(var(--nav-h) + 4px) 0 22px; gap: clamp(14px, 2.4vh, 30px); overflow: hidden; }
+.book-stage { flex: 1; min-height: 0; display: grid; place-items: center; perspective: 2600px; padding-inline: var(--gutter); }
+.book { position: relative; width: min(1180px, 100%, 150vh); aspect-ratio: 2.7 / 1; transform-style: preserve-3d; transform: rotateX(9deg); }
+.book::after { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 60px; margin-left: -30px; background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.55) 50%, transparent); pointer-events: none; transform: translateZ(8px); }
+.page, .sheet { position: absolute; top: 0; width: 50%; height: 100%; }
+.page--far { left: 0; }
+.page--near, .sheet { left: 50%; }
+.sheet { transform-origin: left center; transform-style: preserve-3d; will-change: transform; }
+.face { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.face--back { transform: rotateY(180deg); }
+.page, .face { overflow: hidden; background: #0d0d11; border: 1px solid var(--line-2); }
+.page--near, .face--front { border-radius: 0 14px 14px 0; }
+.page--far, .face--back { border-radius: 14px 0 0 14px; }
+.shade { position: absolute; inset: 0; pointer-events: none; }
+.page--near .shade, .face--front .shade { background: linear-gradient(90deg, rgba(0, 0, 0, 0.5), transparent 26%); }
+.page--far .shade, .face--back .shade { background: linear-gradient(270deg, rgba(0, 0, 0, 0.5), transparent 26%); }
+.sheet .shade::after { content: ''; position: absolute; inset: 0; background: #000; opacity: var(--dark, 0); }
+.bpage { display: block; width: 100%; height: 100%; }
+.bpage--img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.bpage--img:hover img { transform: scale(1.04); }
+.bpage--text { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: clamp(18px, 2.6vw, 40px); background: radial-gradient(120% 90% at 0% 0%, rgba(var(--glow), 0.16), transparent 60%); }
+.bpage__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.bpage__no { font-size: clamp(1.6rem, 3vw, 2.8rem); font-weight: 200; letter-spacing: -0.03em; color: var(--dim); line-height: 1; }
+.bpage__body { display: grid; gap: clamp(8px, 1.1vw, 14px); }
+.bpage__title { font-size: clamp(1.5rem, 2.9vw, 2.9rem); font-weight: 300; line-height: 1.06; letter-spacing: -0.02em; }
+.bpage__sum { color: var(--muted); font-size: clamp(0.85rem, 1.05vw, 1rem); line-height: 1.55; max-width: 46ch; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.bpage .chips i { font: 400 0.64rem/1 var(--sans); font-style: normal; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 7px 10px; border-radius: 999px; }
+.bpage .link-arrow { align-self: flex-start; }
+.book__foot { display: flex; align-items: center; gap: 22px; font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+.book__foot .hwork__bar { display: block; flex: 1; margin: 0; }
+.book__count b { color: var(--text); font-weight: 500; }
+.book__hint { margin-right: 72px; }
+
+/* phones: the book turns on a horizontal spine, details above and image below */
+@media (max-width: 900px) {
+  .book-sec .hwork__pin { min-height: 100svh; padding: calc(var(--nav-h) + 2px) 0 18px; }
+  .book-sec .hwork__side { display: none; }
+  .book { width: min(100%, 62vh); aspect-ratio: 16 / 22; transform: rotateX(4deg); }
+  .book::after { left: 0; right: 0; top: 50%; bottom: auto; width: auto; height: 44px; margin: -22px 0 0; background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.55) 50%, transparent); }
+  .page, .sheet { left: 0; width: 100%; height: 50%; }
+  .page--far { top: 0; }
+  .page--near, .sheet { top: 50%; }
+  .sheet { transform-origin: center top; }
+  .face--back { transform: rotateX(180deg); }
+  .page--near, .face--front { border-radius: 0 0 14px 14px; }
+  .page--far, .face--back { border-radius: 14px 14px 0 0; }
+  .page--near .shade, .face--front .shade { background: linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent 26%); }
+  .page--far .shade, .face--back .shade { background: linear-gradient(0deg, rgba(0, 0, 0, 0.5), transparent 26%); }
+  .bpage--text { padding: 14px 16px; gap: 8px; }
+  .bpage .chips, .bpage__no { display: none; }
+  .bpage__sum { -webkit-line-clamp: 2; }
+  .book__hint { display: none; }
+  .book__foot .hwork__bar { margin-right: 64px; }
+}
+
+/* without animation the book lies flat as a simple two-column list */
+.no-motion .book, html:not(.js) .book { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; aspect-ratio: auto; transform: none; }
+.no-motion .book::after, html:not(.js) .book::after, .no-motion .book__foot, html:not(.js) .book__foot { display: none; }
+.no-motion .sheet, html:not(.js) .sheet { display: contents; }
+.no-motion .page, .no-motion .face, html:not(.js) .page, html:not(.js) .face { position: relative; inset: auto; top: auto; left: auto; width: auto; height: auto; min-height: 220px; transform: none; border-radius: 14px; }
+.no-motion .book-sec .hwork__pin, html:not(.js) .book-sec .hwork__pin { min-height: 0; padding-block: clamp(64px, 10vw, 120px); overflow: visible; }
+
+/* the book lies closed on a lit desk, then opens (overrides the flat book above) */
+.book-stage { perspective: 1900px; perspective-origin: 50% 26%; }
+.desk { position: relative; width: min(1240px, 100%, 168vh); aspect-ratio: 2.7 / 1; transform-style: preserve-3d; transform: rotateX(32deg); }
+.book { position: absolute; inset: 0; width: auto; aspect-ratio: auto; transform: none; }
+.desk__light { position: absolute; left: -45%; right: -45%; top: -110%; bottom: -110%; pointer-events: none; transform: translateZ(-3px);
+  background: radial-gradient(ellipse 40% 44% at 50% 50%, rgba(214, 210, 255, 0.24), rgba(var(--glow), 0.1) 46%, transparent 72%), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.022) 0 2px, transparent 2px 9px);
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 38%, transparent 72%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 38%, transparent 72%); }
+.book__shadow { position: absolute; inset: 5% -1.500% -9% -1.500%; background: rgba(0, 0, 0, 0.7); filter: blur(26px); transform: translateZ(-1px); transform-origin: right center; }
+.cover { display: grid; place-content: center; justify-items: center; gap: 0.5vw; text-align: center; background: linear-gradient(135deg, #1a1a22, #0a0a0e 70%); border-color: rgba(255, 255, 255, 0.28); }
+.cover .logo { width: 20%; margin-bottom: 1.2vw; }
+.cover strong { font-family: var(--wide); font-weight: 400; font-size: clamp(1.2rem, 2.600vw, 2.600rem); letter-spacing: 0.06em; }
+.cover em { font: 400 clamp(0.55rem, 0.8vw, 0.8rem)/1 var(--sans); font-style: normal; letter-spacing: 0.55em; text-transform: uppercase; color: var(--muted); padding-left: 0.55em; }
+.cover span { margin-top: 2.2vw; font-size: clamp(0.58rem, 0.75vw, 0.75rem); letter-spacing: 0.3em; text-transform: uppercase; color: var(--dim); }
+.prop { position: absolute; pointer-events: none; }
+.prop--cup { right: -6%; top: -46%; width: 13%; aspect-ratio: 1; border-radius: 50%; box-shadow: 14px 22px 34px rgba(0, 0, 0, 0.65);
+  background: radial-gradient(circle, #5d3f2e 0 29%, #ece9e3 30% 39%, #c9c5bd 40% 42%, #f2f0eb 43% 63%, #d2cec6 64% 67%, transparent 68%); }
+.prop--cup i { position: absolute; left: 36%; top: 34%; width: 24%; height: 26%; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: radial-gradient(circle at 50% 40%, #f4ead9, #c79f78 70%, transparent 72%); opacity: 0.85; }
+.prop--pen { left: -10%; top: -34%; width: 1.100%; height: 104%; border-radius: 99px; transform: rotate(26deg); box-shadow: 10px 12px 16px rgba(0, 0, 0, 0.6); background: linear-gradient(90deg, #26262d, #9a9aa6 45%, #17171b); }
+@media (max-width: 900px) {
+  .book-stage { perspective: 1400px; }
+  .desk { width: min(100%, 60vh); aspect-ratio: 16 / 22; transform: rotateX(12deg); }
+  .book { width: auto; aspect-ratio: auto; transform: none; }
+  .book__shadow { transform-origin: center bottom; }
+  .prop { display: none; }
+  .cover .logo { width: 16%; }
+}
+.no-motion .desk, html:not(.js) .desk { width: 100%; aspect-ratio: auto; transform: none; }
+.no-motion .book, html:not(.js) .book { position: relative; inset: auto; }
+.no-motion .cover, .no-motion .desk__light, .no-motion .prop, .no-motion .book__shadow, html:not(.js) .cover, html:not(.js) .desk__light, html:not(.js) .prop, html:not(.js) .book__shadow { display: none; }

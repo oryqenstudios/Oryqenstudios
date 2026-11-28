@@ -194,6 +194,53 @@
       });
     });
 
+    // the portfolio book: it lies closed on the desk; the section pins, the first scroll step opens the cover
+    // and every step after that turns one sheet over the spine
+    var bookMM = gsap.matchMedia();
+    bookMM.add({ wide: '(min-width: 901px)', narrow: '(max-width: 900px)' }, function (ctx) {
+      var narrow = ctx.conditions.narrow;
+      $$('[data-book]').forEach(function (sec) {
+        var pin = $('.hwork__pin', sec), desk = $('[data-desk]', sec), book = $('[data-book-el]', sec), shadow = $('.book__shadow', sec);
+        var sheets = $$('.sheet', sec), n = sheets.length;
+        var bar = $('[data-book-bar]', sec), count = $('[data-book-count]', sec), hint = $('.book__hint', sec);
+        if (!n) return;
+        sheets.forEach(function (s, i) { gsap.set(s, { rotationX: 0, rotationY: 0, z: (n - i) * 0.6, zIndex: n - i }); });
+        var total = n + 0.35;
+        var tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sec, pin: pin, start: 'top top', scrub: 0.9, anticipatePin: 1, invalidateOnRefresh: true,
+            end: function () { return '+=' + Math.round(n * window.innerHeight * 0.8); },
+            onUpdate: function (self) {
+              var turned = Math.min(n, Math.floor(self.progress * total + 0.5));
+              if (bar) bar.style.transform = 'scaleX(' + self.progress + ')';
+              if (count) count.textContent = String(Math.max(1, turned)).padStart(2, '0');
+              if (hint) hint.textContent = turned ? 'Scroll to turn the page' : 'Scroll to open the book';
+            }
+          }
+        });
+        // opening: the closed book sits centred and steeply tilted, then slides over and the view rises as the cover lifts
+        var open = { duration: 1, ease: 'power2.inOut' };
+        if (narrow) {
+          tl.fromTo(book, { yPercent: -25 }, Object.assign({ yPercent: 0 }, open), 0)
+            .fromTo(desk, { rotationX: 30, scale: 0.94 }, Object.assign({ rotationX: 12, scale: 1 }, open), 0);
+          if (shadow) tl.fromTo(shadow, { scaleY: 0.5 }, Object.assign({ scaleY: 1 }, open), 0);
+        } else {
+          tl.fromTo(book, { xPercent: -25 }, Object.assign({ xPercent: 0 }, open), 0)
+            .fromTo(desk, { rotationX: 56, scale: 0.9 }, Object.assign({ rotationX: 32, scale: 1 }, open), 0);
+          if (shadow) tl.fromTo(shadow, { scaleX: 0.5 }, Object.assign({ scaleX: 1 }, open), 0);
+        }
+        sheets.forEach(function (s, i) {
+          var turn = { duration: 1, ease: 'power2.inOut' };
+          turn[narrow ? 'rotationX' : 'rotationY'] = narrow ? 180 : -180;
+          tl.to(s, turn, i)
+            .set(s, { zIndex: i + 1, z: (i + 1) * 0.6 }, i + 0.5)                       // once past upright it joins the turned pile
+            .fromTo(s, { '--dark': 0 }, { '--dark': 0.55, duration: 0.5, ease: 'sine.in' }, i)  // the page darkens as it stands up…
+            .to(s, { '--dark': 0, duration: 0.5, ease: 'sine.out' }, i + 0.5);                  // …and clears as it lands
+        });
+        tl.to({}, { duration: 0.35 }); // a short hold on the last spread before the page moves on
+      });
+    });
+
     // process: active step + counter + progress line
     $$('[data-steps]').forEach(function (list) {
       var num = $('[data-step-num]'), line = $('[data-steps-line]', list);
