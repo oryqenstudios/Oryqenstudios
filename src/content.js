@@ -167,6 +167,363 @@ const services = [
     ],
     cta: "Let's discuss your *interior design website* project",
   },
+  // Service pages added for the five newer offerings
+  {
+    "slug": "one-page-website",
+    "nav": "One-Page Website",
+    "short": "One-page website",
+    "card": "A single, focused page that presents your business, your offer and a clear way to get in touch.",
+    "eyebrow": "One-Page Website Singapore",
+    "title": "One-Page Websites for *Focused Businesses*",
+    "lead": "A single, well-structured page that introduces your business, explains your offer and gives visitors a clear way to get in touch. Suited to new ventures, launches and campaigns.",
+    "metaTitle": "One-Page Website Design Singapore | ORYQEN STUDIOS",
+    "listEyebrow": "Who it's for",
+    "listTitle": "Built for businesses *like yours*",
+    "list": [
+      "New businesses that need a professional presence quickly",
+      "Freelancers and sole proprietors",
+      "Product, event or campaign launches",
+      "Businesses testing a new offer before investing in a full website"
+    ],
+    "features": [
+      [
+        "Single-page structure",
+        "Sections for your introduction, offer, proof and contact, in an order that makes sense."
+      ],
+      [
+        "Custom design",
+        "Designed around your brand, never a reused theme."
+      ],
+      [
+        "Mobile-first build",
+        "Designed for the phone first, then refined for larger screens."
+      ],
+      [
+        "Enquiry form",
+        "A contact form that delivers enquiries to your inbox."
+      ],
+      [
+        "WhatsApp and social links",
+        "One tap to message you or follow your profiles."
+      ],
+      [
+        "On-page SEO setup",
+        "Metadata, headings and structured data for search."
+      ],
+      [
+        "Room to grow",
+        "Built so more pages can be added later."
+      ]
+    ],
+    "benefits": [
+      "A professional presence without the scope of a full website",
+      "A shorter path from visit to enquiry",
+      "A foundation you can extend when the business grows"
+    ],
+    "examples": [
+      "oryqen-labs",
+      "cinematic"
+    ],
+    "faqs": [
+      {
+        "q": "Is one page enough for my business?",
+        "a": "For many small businesses, yes. If you have several services to explain in depth, or want to appear for many different searches, a full website suits better. We will tell you which fits."
+      },
+      {
+        "q": "Can I add pages later?",
+        "a": "Yes. A one-page website is built so further pages can be added without starting again."
+      },
+      {
+        "q": "How long does a one-page website take?",
+        "a": "Less time than a full website, as there is less to design and build. A schedule is agreed during planning."
+      }
+    ],
+    "cta": "Let's discuss your *one-page website*"
+  },
+  {
+    "slug": "online-ordering-page",
+    "nav": "Pre-Order and Online Ordering Page",
+    "short": "Pre-order and online ordering page",
+    "card": "A dedicated page where customers place pre-orders or orders with you directly.",
+    "eyebrow": "Online Ordering Page Singapore",
+    "title": "Pre-Order and Online Ordering Pages *for Your Customers*",
+    "lead": "A dedicated page where customers place orders or pre-orders with you directly, with the items, options and collection or delivery details you need.",
+    "metaTitle": "Pre-Order and Online Ordering Pages Singapore | ORYQEN STUDIOS",
+    "listEyebrow": "Who it's for",
+    "listTitle": "Built for businesses *like yours*",
+    "list": [
+      "Home-based food businesses and bakers",
+      "Cafés and F&B brands taking festive or bulk pre-orders",
+      "Florists, gift and craft businesses",
+      "Businesses moving orders off chat messages and spreadsheets"
+    ],
+    "features": [
+      [
+        "Item listings",
+        "Products with photos, descriptions, options and prices."
+      ],
+      [
+        "Order form",
+        "Customers choose items and quantities and give their details in one place."
+      ],
+      [
+        "Collection and delivery details",
+        "Dates, time slots and addresses captured up front."
+      ],
+      [
+        "Pre-order windows",
+        "Ordering opened and closed for festive seasons or limited batches."
+      ],
+      [
+        "Order notifications",
+        "Each order sent to you as soon as it is placed."
+      ],
+      [
+        "Mobile-friendly ordering",
+        "Built for customers ordering on their phones."
+      ],
+      [
+        "Payment options",
+        "Set up around how you take payment, agreed during planning."
+      ]
+    ],
+    "benefits": [
+      "Orders arrive complete, in one format",
+      "Fewer back-and-forth messages",
+      "A direct channel that carries your own brand"
+    ],
+    "examples": [
+      "daybreak-corner"
+    ],
+    "faqs": [
+      {
+        "q": "Can customers pay online?",
+        "a": "Payment is set up around how your business takes it. We agree the method with you during planning and build the page around it."
+      },
+      {
+        "q": "Can I update items and prices myself?",
+        "a": "Yes. The page can be structured so you can update items, prices and availability without technical help."
+      },
+      {
+        "q": "Can I close orders when I am fully booked?",
+        "a": "Yes. Ordering can be opened and closed, for example for festive pre-orders or limited batches."
+      }
+    ],
+    "cta": "Let's discuss your *ordering page*"
+  },
+  {
+    "slug": "booking-page",
+    "nav": "Booking Page",
+    "short": "Booking page",
+    "card": "A page for taking appointments and reservations, connected to your booking system or a simple request form.",
+    "eyebrow": "Booking Page Singapore",
+    "title": "Booking Pages for *Appointments and Reservations*",
+    "lead": "A page where customers request or make a booking without calling or messaging, connected to the booking system you already use or to a simple request form.",
+    "metaTitle": "Booking Page Design Singapore | ORYQEN STUDIOS",
+    "listEyebrow": "Who it's for",
+    "listTitle": "Built for businesses *like yours*",
+    "list": [
+      "Salons, makeup artists and beauty services",
+      "Clinics and wellness practices",
+      "Consultants, tutors and coaches",
+      "Studios, classes and workshops",
+      "Restaurants taking reservations"
+    ],
+    "features": [
+      [
+        "Service menu",
+        "Services with durations and prices where you want them shown."
+      ],
+      [
+        "Booking system integration",
+        "We embed or link the booking platform you already use."
+      ],
+      [
+        "Request form",
+        "Where no system is in place, a form collects the preferred date, time and service."
+      ],
+      [
+        "Booking guidance",
+        "Clear notes on deposits, cancellations and what to expect."
+      ],
+      [
+        "Mobile-friendly booking",
+        "Built for customers booking on their phones."
+      ],
+      [
+        "WhatsApp contact",
+        "One tap to message you with a question."
+      ],
+      [
+        "Location and hours",
+        "Maps, directions and opening hours that are easy to find."
+      ]
+    ],
+    "benefits": [
+      "Bookings come in at any hour, without a call",
+      "Customers know what to expect before they arrive",
+      "Less time spent arranging appointments by message"
+    ],
+    "examples": [
+      "ellas-ethereal"
+    ],
+    "faqs": [
+      {
+        "q": "Do I need a booking system already?",
+        "a": "No. If you use one, we connect it. If you do not, a request form collects the details and you confirm each booking yourself."
+      },
+      {
+        "q": "Can customers pay a deposit?",
+        "a": "Where your booking system supports deposits, we link to it. We confirm what is possible during planning."
+      },
+      {
+        "q": "Can I change my services and prices?",
+        "a": "Yes. The page can be structured so you can update services, prices and hours yourself."
+      }
+    ],
+    "cta": "Let's discuss your *booking page*"
+  },
+  {
+    "slug": "online-shop",
+    "nav": "Online Shop",
+    "short": "Online shop",
+    "card": "A storefront with product pages, a basket and a checkout, so customers can buy from you directly.",
+    "eyebrow": "Online Shop Design Singapore",
+    "title": "Online Shops for *Selling Direct*",
+    "lead": "A storefront with product pages, a basket and a checkout, so customers can buy from you directly on a website you own.",
+    "metaTitle": "Online Shop Design Singapore | ORYQEN STUDIOS",
+    "listEyebrow": "Who it's for",
+    "listTitle": "Built for businesses *like yours*",
+    "list": [
+      "Retail and lifestyle brands",
+      "Makers and independent labels",
+      "Businesses selling on marketplaces that want their own shop",
+      "Shops adding online sales to a physical store"
+    ],
+    "features": [
+      [
+        "Product pages",
+        "Photos, descriptions, variants and prices presented clearly."
+      ],
+      [
+        "Categories and filtering",
+        "Customers find what they want quickly."
+      ],
+      [
+        "Basket and checkout",
+        "A straightforward path from product to purchase."
+      ],
+      [
+        "Payment and delivery setup",
+        "Configured around the payment and delivery methods you use, agreed during planning."
+      ],
+      [
+        "Order notifications",
+        "You and your customer are notified when an order is placed."
+      ],
+      [
+        "Mobile-first design",
+        "Built for customers shopping on their phones."
+      ],
+      [
+        "On-page SEO setup",
+        "Product and category pages structured for search."
+      ],
+      [
+        "Product management",
+        "Set up so you can add and update products yourself."
+      ]
+    ],
+    "benefits": [
+      "A shop that carries your brand, apart from marketplace listings",
+      "A direct relationship with your customers",
+      "Room to add products and categories as you grow"
+    ],
+    "examples": [
+      "pineapple-crown",
+      "cinematic"
+    ],
+    "faqs": [
+      {
+        "q": "Which platform do you build online shops on?",
+        "a": "It depends on your products, order volume and budget. We recommend a platform during planning and explain the running costs before you commit."
+      },
+      {
+        "q": "Are there ongoing costs?",
+        "a": "Usually. Shop platforms and payment providers charge their own fees, which we set out in your quotation."
+      },
+      {
+        "q": "Can I manage products myself?",
+        "a": "Yes. The shop is set up so you can add products, change prices and track orders."
+      }
+    ],
+    "cta": "Let's discuss your *online shop*"
+  },
+  {
+    "slug": "website-care-plan",
+    "nav": "Website Care Plan",
+    "short": "Website care plan",
+    "card": "Hosting, content updates and technical checks after launch, scoped to what your website needs.",
+    "eyebrow": "Website Maintenance Singapore",
+    "title": "Website Care Plans: *Hosting and Updates*",
+    "lead": "Ongoing care for your website after launch: hosting, content updates and technical checks, scoped to what your website needs.",
+    "metaTitle": "Website Care Plan and Maintenance Singapore | ORYQEN STUDIOS",
+    "listEyebrow": "Who it's for",
+    "listTitle": "Built for businesses *like yours*",
+    "list": [
+      "Businesses without the time to maintain a website",
+      "Websites with content that changes regularly",
+      "Owners who want one point of contact when something needs attention"
+    ],
+    "features": [
+      [
+        "Hosting",
+        "Your website kept online, with its domain connected."
+      ],
+      [
+        "Domain support",
+        "Help with renewals and connection, so the address keeps working."
+      ],
+      [
+        "Content updates",
+        "Text, images, prices and pages changed when you ask."
+      ],
+      [
+        "Technical checks",
+        "Forms, links and loading speed checked after launch."
+      ],
+      [
+        "Minor improvements",
+        "Small refinements as your business changes."
+      ],
+      [
+        "One point of contact",
+        "The people who built your website look after it."
+      ]
+    ],
+    "benefits": [
+      "A website that stays current",
+      "Problems found before your customers find them",
+      "No need to learn the technical side"
+    ],
+    "examples": [],
+    "noWorkflow": true,
+    "faqs": [
+      {
+        "q": "What does a care plan cost?",
+        "a": "It depends on how much hosting, updating and checking your website needs. Scope and pricing are agreed separately from the build."
+      },
+      {
+        "q": "Do I need a care plan?",
+        "a": "No. It is optional. At handover we give you guidance on running the website yourself."
+      },
+      {
+        "q": "How do I request an update?",
+        "a": "Send us the change by email or WhatsApp and we will confirm when it is done."
+      }
+    ],
+    "cta": "Let's discuss a *care plan* for your website"
+  },
 ];
 
 const projects = [
@@ -304,12 +661,12 @@ const filters = [
 // href: where the row goes. Rows without their own page lead to the contact form.
 const offerings = [
   { title: 'Website design', text: 'Custom, responsive websites for Singapore companies, structured for usability, performance and search visibility.', href: '/website-design/', label: 'Learn more' },
-  { title: 'One-page website', text: 'A single, focused page that presents your business, your offer and a clear way to get in touch. Suited to new ventures, launches and campaigns.', href: '/contact/', label: 'Enquire' },
-  { title: 'Pre-order and online ordering page', text: 'A dedicated page where customers place pre-orders or orders with you directly, with the items, options and collection or delivery details you need.', href: '/contact/', label: 'Enquire' },
-  { title: 'Booking page', text: 'A page for taking appointments and reservations, connected to the booking system you already use or to a simple enquiry form.', href: '/contact/', label: 'Enquire' },
-  { title: 'Online shop', text: 'A storefront with product pages, a basket and a checkout, so customers can buy from you directly.', href: '/contact/', label: 'Enquire' },
+  { title: 'One-page website', text: 'A single, focused page that presents your business, your offer and a clear way to get in touch. Suited to new ventures, launches and campaigns.', href: '/one-page-website/', label: 'Learn more' },
+  { title: 'Pre-order and online ordering page', text: 'A dedicated page where customers place pre-orders or orders with you directly, with the items, options and collection or delivery details you need.', href: '/online-ordering-page/', label: 'Learn more' },
+  { title: 'Booking page', text: 'A page for taking appointments and reservations, connected to the booking system you already use or to a simple enquiry form.', href: '/booking-page/', label: 'Learn more' },
+  { title: 'Online shop', text: 'A storefront with product pages, a basket and a checkout, so customers can buy from you directly.', href: '/online-shop/', label: 'Learn more' },
   { title: 'Website redesign', text: 'A modern replacement for an outdated website: sharper design, stronger mobile usability, faster pages and a carefully managed SEO migration.', href: '/website-redesign/', label: 'Learn more' },
-  { title: 'Website care plan', sub: 'Hosting and updates', text: 'Hosting, content updates and technical checks after launch, scoped to what your website needs.', href: '/contact/', label: 'Enquire' },
+  { title: 'Website care plan', sub: 'Hosting and updates', text: 'Hosting, content updates and technical checks after launch, scoped to what your website needs.', href: '/website-care-plan/', label: 'Learn more' },
 ];
 
 const home = {
@@ -503,7 +860,8 @@ const legal = {
     ['9. Privacy', ['Our [Privacy Policy] explains how we handle personal data and forms part of these terms.']],
     ['10. Limitation of liability', ['This website is provided “as is”. To the extent permitted by law, ORYQEN STUDIOS is not liable for any loss or damage arising from the use of, or inability to use, this website or its content. Nothing in these terms excludes liability that cannot be excluded under Singapore law.']],
     ['11. Changes to these terms', ['We may update these terms from time to time. The latest version will always be on this page, with its effective date. Continued use of the website means you accept the updated terms.']],
-    ['12. Contact', ['Questions about these terms can be sent to oryqenstudios@gmail.com.']],
+    ['12. Governing law', ['These terms are governed by the laws of Singapore.']],
+    ['13. Contact', ['Questions about these terms can be sent to oryqenstudios@gmail.com.']],
   ],
 };
 

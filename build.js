@@ -558,19 +558,21 @@ function buildServices() {
         </div>
       </div>
     </section>
+    ${s.noWorkflow ? '' : `
     <section class="section">
       <div class="wrap">
         ${sectionHead('Workflow', 'How the project *runs*', 'A structured six-stage process keeps scope, feedback and timelines clear at every point.')}
         ${stepsCompact()}
         <div class="after" data-reveal>${linkArrow('Read about our full process', '/our-process/')}</div>
       </div>
-    </section>
+    </section>`}
+    ${s.examples.length ? `
     <section class="section section--tight">
       <div class="wrap">
         ${sectionHead('Relevant work', 'Example *projects*')}
         <div class="pgrid" data-stagger>${s.examples.map((slug) => pcard(projectBy(slug), 'grid')).join('')}</div>
       </div>
-    </section>
+    </section>` : ''}
     <section class="section section--tight">
       <div class="wrap split">
         ${sectionHead('FAQ', 'Common *questions*')}
