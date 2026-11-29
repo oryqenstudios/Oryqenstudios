@@ -416,8 +416,8 @@ function buildHome() {
     url: '/', title: 'ORYQEN STUDIOS | Web Design and Development in Singapore', body, cls: 'home',
     ld: [
       { '@context': 'https://schema.org', '@graph': [
-        { '@type': 'Organization', name: 'ORYQEN STUDIOS', description: 'Singapore website design and digital-experience division of Oryqen Labs.', areaServed: 'Singapore', parentOrganization: { '@type': 'Organization', name: 'Oryqen Labs' }, url: site.url, email: site.email },
-        { '@type': 'WebSite', name: 'ORYQEN STUDIOS', url: site.url },
+        { '@type': 'ProfessionalService', '@id': site.url + '/#studio', name: 'ORYQEN STUDIOS', description: 'Web design and development studio in Singapore, a division of Oryqen Labs.', areaServed: { '@type': 'Country', name: 'Singapore' }, address: { '@type': 'PostalAddress', addressCountry: 'SG' }, parentOrganization: { '@type': 'Organization', name: 'Oryqen Labs', url: 'https://oryqenlabs.dev/' }, url: site.url, email: site.email, telephone: '+6586839176', logo: site.url + '/favicon.svg', image: site.url + '/assets/img/studio.jpg', sameAs: site.socials.map((s) => s[2]), knowsAbout: c.services.map((s) => s.name || s.title) },
+        { '@type': 'WebSite', name: 'ORYQEN STUDIOS', url: site.url, publisher: { '@id': site.url + '/#studio' } },
       ] },
       faqLd(c.home.faqs),
     ],
@@ -554,7 +554,7 @@ function buildServices() {
       </div>
     </section>
     ${cta(s.cta)}`;
-    page({ url: `/${s.slug}/`, title: s.metaTitle, desc: s.lead, body, ld: faqLd(s.faqs) });
+    page({ url: `/${s.slug}/`, title: s.metaTitle, desc: s.lead, body, ld: [{ '@context': 'https://schema.org', '@type': 'Service', name: s.name || s.title, description: s.lead, url: `${site.url}/${s.slug}/`, areaServed: { '@type': 'Country', name: 'Singapore' }, provider: { '@type': 'ProfessionalService', '@id': site.url + '/#studio', name: 'ORYQEN STUDIOS', url: site.url } }, faqLd(s.faqs)] });
   });
 }
 
@@ -836,7 +836,7 @@ function buildInsights() {
 function buildLegal() {
   // A section body is a string (one paragraph) or a list of blocks: strings are paragraphs, arrays are bulleted lists.
   const blocks = (v) => [].concat(v).map((x) => (Array.isArray(x) ? `<ul>${x.map((li) => `<li>${esc(li)}</li>`).join('')}</ul>` : `<p>${esc(x).replace('[Privacy Policy]', '<a href="/privacy-policy/">Privacy Policy</a>')}</p>`)).join('\n');
-  const make = (url, title, sections, { draft = false, effective = '' } = {}) => {
+  const make = (url, title, sections, { draft = false, effective = '', desc } = {}) => {
     const body = `
     ${phead({ eyebrow: 'Legal', title, cls: 'phead--short' })}
     <section class="section section--flush">
@@ -848,13 +848,13 @@ function buildLegal() {
         </div>
       </div>
     </section>`;
-    page({ url, title: `${title} | ORYQEN STUDIOS`, body });
+    page({ url, title: `${title} | ORYQEN STUDIOS`, desc, body });
   };
-  make('/privacy-policy/', 'Privacy Policy', c.legal.privacy, { effective: c.legal.privacyEffective });
-  make('/terms-of-service/', 'Terms of Service', c.legal.terms, { effective: c.legal.termsEffective });
+  make('/privacy-policy/', 'Privacy Policy', c.legal.privacy, { effective: c.legal.privacyEffective, desc: 'How ORYQEN STUDIOS collects, uses and protects the personal data you share through this website.' });
+  make('/terms-of-service/', 'Terms of Service', c.legal.terms, { effective: c.legal.termsEffective, desc: 'The terms that apply to using the ORYQEN STUDIOS website and to enquiries and projects with the studio.' });
 
   page({
-    url: '/404/', file: '404.html', noindex: true, title: 'Page not found | ORYQEN STUDIOS',
+    url: '/404/', file: '404.html', noindex: true, title: 'Page not found | ORYQEN STUDIOS', desc: 'The page you are looking for does not exist or has been moved.',
     body: phead({ eyebrow: 'Error 404', title: 'This page has *moved on.*', lead: 'The page you are looking for does not exist or has been moved.', actions: btn('Back to Home', '/') + btn('View Our Work', '/portfolio/', 'ghost'), cls: 'phead--full' }),
   });
 }
@@ -865,5 +865,15 @@ buildContact(); buildFaq(); buildPricing(); buildInsights(); buildLegal();
 
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${written.map((u) => `  <url><loc>${site.url}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, 'favicon.svg'), logoMark.replace('<svg class="logo" viewBox="0 0 100 100" aria-hidden="true" fill="currentColor">', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#0b0b0b"/><g fill="#f4f4f2">').replace('</svg>', '</g></svg>'));
+// A plain-text summary for AI assistants and answer engines.
+fs.writeFileSync(path.join(OUT, 'llms.txt'), [
+  '# ORYQEN STUDIOS', '',
+  '> ' + site.description, '',
+  'ORYQEN STUDIOS is a web design and development studio in Singapore, and a division of Oryqen Labs. It works with businesses in any industry. Quotations are prepared case by case, so no prices are published. Payment is 50% deposit and 50% before launch.', '',
+  '## Services', ...c.services.map((s) => `- [${s.name || s.title}](${site.url}/${s.slug}/): ${s.lead}`), '',
+  '## Work', ...c.projects.map((p) => `- [${p.title || p.name}](${site.url}/projects/${p.slug}/)`), '',
+  '## About', `- [About the studio](${site.url}/about/)`, `- [Process](${site.url}/our-process/)`, `- [Pricing and packages](${site.url}/pricing/)`, `- [Frequently asked questions](${site.url}/faq/)`, `- [Insights](${site.url}/insights/)`, '',
+  '## Contact', `- Enquiry form: ${site.url}/contact/`, `- Email: ${site.email}`, `- WhatsApp: ${site.phoneDisplay}`, '',
+].join('\n'));
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
 console.log(`Built ${written.length + 1} pages into ./site`);
