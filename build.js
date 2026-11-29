@@ -416,7 +416,7 @@ function buildHome() {
     url: '/', title: 'ORYQEN STUDIOS | Web Design and Development in Singapore', body, cls: 'home',
     ld: [
       { '@context': 'https://schema.org', '@graph': [
-        { '@type': 'ProfessionalService', '@id': site.url + '/#studio', name: 'ORYQEN STUDIOS', description: 'Web design and development studio in Singapore, a division of Oryqen Labs.', areaServed: { '@type': 'Country', name: 'Singapore' }, address: { '@type': 'PostalAddress', addressCountry: 'SG' }, parentOrganization: { '@type': 'Organization', name: 'Oryqen Labs', url: 'https://oryqenlabs.dev/' }, url: site.url, email: site.email, telephone: '+6586839176', logo: site.url + '/favicon.svg', image: site.url + '/assets/img/studio.jpg', sameAs: site.socials.map((s) => s[2]), knowsAbout: c.services.map((s) => s.name || s.title) },
+        { '@type': 'ProfessionalService', '@id': site.url + '/#studio', name: 'ORYQEN STUDIOS', description: 'Web design and development studio in Singapore, a division of Oryqen Labs.', areaServed: { '@type': 'Country', name: 'Singapore' }, address: { '@type': 'PostalAddress', addressCountry: 'SG' }, parentOrganization: { '@type': 'Organization', name: 'Oryqen Labs', url: 'https://oryqenlabs.dev/' }, url: site.url, email: site.email, telephone: '+6586839176', logo: site.url + '/favicon.svg', image: site.url + '/assets/img/studio.jpg', sameAs: site.socials.map((s) => s[2]), knowsAbout: c.services.map((s) => plain(s.name || s.title)) },
         { '@type': 'WebSite', name: 'ORYQEN STUDIOS', url: site.url, publisher: { '@id': site.url + '/#studio' } },
       ] },
       faqLd(c.home.faqs),
@@ -554,7 +554,7 @@ function buildServices() {
       </div>
     </section>
     ${cta(s.cta)}`;
-    page({ url: `/${s.slug}/`, title: s.metaTitle, desc: s.lead, body, ld: [{ '@context': 'https://schema.org', '@type': 'Service', name: s.name || s.title, description: s.lead, url: `${site.url}/${s.slug}/`, areaServed: { '@type': 'Country', name: 'Singapore' }, provider: { '@type': 'ProfessionalService', '@id': site.url + '/#studio', name: 'ORYQEN STUDIOS', url: site.url } }, faqLd(s.faqs)] });
+    page({ url: `/${s.slug}/`, title: s.metaTitle, desc: s.lead, body, ld: [{ '@context': 'https://schema.org', '@type': 'Service', name: plain(s.name || s.title), description: s.lead, url: `${site.url}/${s.slug}/`, areaServed: { '@type': 'Country', name: 'Singapore' }, provider: { '@type': 'ProfessionalService', '@id': site.url + '/#studio', name: 'ORYQEN STUDIOS', url: site.url } }, faqLd(s.faqs)] });
   });
 }
 
@@ -870,7 +870,7 @@ fs.writeFileSync(path.join(OUT, 'llms.txt'), [
   '# ORYQEN STUDIOS', '',
   '> ' + site.description, '',
   'ORYQEN STUDIOS is a web design and development studio in Singapore, and a division of Oryqen Labs. It works with businesses in any industry. Quotations are prepared case by case, so no prices are published. Payment is 50% deposit and 50% before launch.', '',
-  '## Services', ...c.services.map((s) => `- [${s.name || s.title}](${site.url}/${s.slug}/): ${s.lead}`), '',
+  '## Services', ...c.services.map((s) => `- [${plain(s.name || s.title)}](${site.url}/${s.slug}/): ${s.lead}`), '',
   '## Work', ...c.projects.map((p) => `- [${p.title || p.name}](${site.url}/projects/${p.slug}/)`), '',
   '## About', `- [About the studio](${site.url}/about/)`, `- [Process](${site.url}/our-process/)`, `- [Pricing and packages](${site.url}/pricing/)`, `- [Frequently asked questions](${site.url}/faq/)`, `- [Insights](${site.url}/insights/)`, '',
   '## Contact', `- Enquiry form: ${site.url}/contact/`, `- Email: ${site.email}`, `- WhatsApp: ${site.phoneDisplay}`, '',
