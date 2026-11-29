@@ -14,6 +14,20 @@ const written = [];
 /* ---------- helpers ---------- */
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const t = (s) => esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>'); // *accent* -> <em>
+// Shorter titles for search results, by page slug. The headings on the pages themselves are unchanged.
+const searchTitles = {
+  'c-studio-interior': 'C Studio Interior: Interior Design Website',
+  'cinematic': 'Curb Ritual: Interactive Product Study',
+  'ellas-ethereal': 'Ella’s Ethereal: Makeup Artist Website',
+  'oryqen-labs': 'Oryqen Labs: Brand Exhibition Website',
+  'pineapple-crown': 'Pineapple Crown Pro: Product Launch Site',
+  'how-long-to-build-a-business-website': 'How Long Does a Business Website Take?',
+  'restaurant-website-features': 'Essential Restaurant Website Features',
+  'website-design-cost-singapore': 'Website Design Cost in Singapore',
+  'website-vs-social-media': 'Website vs Social Media for Businesses',
+  'what-is-geo-ai-search': 'What Is GEO? A Guide for Businesses',
+  'why-singapore-smes-need-a-professional-website': 'Why Singapore SMEs Need a Website',
+};
 const plain = (s) => String(s).replace(/\*/g, '');
 const pad = (n) => String(n).padStart(2, '0');
 const arrow = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -503,7 +517,7 @@ function buildProjects() {
       <img src="/assets/img/${next.img}" alt="" loading="lazy" decoding="async" aria-hidden="true">
       <div class="wrap"><p class="eyebrow">Next project</p><p class="nextp__title">${esc(next.name)} ${arrow}</p></div>
     </a>`;
-    page({ url: `/projects/${p.slug}/`, title: `${p.name} — ${p.type} | ORYQEN STUDIOS`, desc: p.summary, body });
+    page({ url: `/projects/${p.slug}/`, title: `${searchTitles[p.slug] || `${p.name} — ${p.type}`} | ORYQEN STUDIOS`, desc: p.summary, body });
   });
 }
 
@@ -829,7 +843,7 @@ function buildInsights() {
     </section>
     ${cta()}`;
     page({
-      url: `/insights/${a.slug}/`, title: `${a.title} | ORYQEN STUDIOS`, desc: a.excerpt, body: abody,
+      url: `/insights/${a.slug}/`, title: `${searchTitles[a.slug] || a.title} | ORYQEN STUDIOS`, desc: a.excerpt, body: abody,
       ld: { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, datePublished: a.iso, author: { '@type': 'Organization', name: 'ORYQEN STUDIOS' }, publisher: { '@type': 'Organization', name: 'ORYQEN STUDIOS' } },
     });
   });

@@ -192,7 +192,7 @@ const services = [
     "eyebrow": "Online Ordering Page Singapore",
     "title": "Pre-Order and Online Ordering Pages *for Your Customers*",
     "lead": "A dedicated page where customers place orders or pre-orders with you directly, with the items, options and collection or delivery details you need.",
-    "metaTitle": "Pre-Order and Online Ordering Pages Singapore | ORYQEN STUDIOS",
+    "metaTitle": "Online Ordering Pages Singapore | ORYQEN STUDIOS",
     "listEyebrow": "Who it's for",
     "listTitle": "Built for businesses *like yours*",
     "list": [
