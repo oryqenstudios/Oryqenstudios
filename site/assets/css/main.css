@@ -993,3 +993,6 @@ legend { padding: 0; font: 500 0.7rem var(--mono); letter-spacing: 0.12em; text-
 
 /* phones: keep the "View all projects" link above the book */
 @media (max-width: 900px) { .book-sec .hwork__side { display: block; } .book-sec .hwork__side p { display: none; } }
+
+/* phones: smaller floating buttons, so they cover less of the text beside them */
+@media (max-width: 600px) { .float { right: 8px; bottom: 12px; gap: 6px; } .float__s, .float .wa { width: 32px; height: 32px; } .float__s .ico { width: 15px; height: 15px; } .float .wa svg { width: 16px; height: 16px; } }
