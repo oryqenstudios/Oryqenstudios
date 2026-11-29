@@ -1054,7 +1054,7 @@ const articles = [
       ],
       [
         "p",
-        "No agency controls a search engine. Be cautious of anyone who guarantees a first-page position. What can be done is to build a website that is clear, fast and useful, keep it current, and give search engines every reason to recommend it."
+        "No studio or consultant controls a search engine. Be cautious of anyone who guarantees a first-page position. What can be done is to build a website that is clear, fast and useful, keep it current, and give search engines every reason to recommend it."
       ]
     ],
     "related": [
